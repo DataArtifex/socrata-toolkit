@@ -1,0 +1,50 @@
+hostname: data.montgomerycountymd.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:37+00:00'
+catalog_dataset_count: 471
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: dataset-information-departments
+  section: Dataset Information
+  field: Departments
+  catalog_key: Dataset-Information_Departments
+  pref_label: 'Dataset Information: Departments'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Transportation, Department of
+  - Police, Department of
+  - Public Information Office
+  - County Executive, Office of
+  - Alcohol Beverage Services
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-update-frequency
+  section: Dataset Information
+  field: Update Frequency
+  catalog_key: Dataset-Information_Update-Frequency
+  pref_label: 'Dataset Information: Update Frequency'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Multiple Times Daily
+  - Daily
+  - Weekly
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic

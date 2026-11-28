@@ -1,0 +1,248 @@
+hostname: data.nj.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:08+00:00'
+catalog_dataset_count: 116
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: asset-details-asset-collection-frequency
+  section: Asset Details
+  field: Asset Collection Frequency
+  catalog_key: Asset-Details_Asset-Collection-Frequency
+  pref_label: 'Asset Details: Asset Collection Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - On-Demand/As-Needed
+  - Quarterly
+  - Daily
+  - Weekly
+  - Monthly
+  mapping:
+    concept: collection
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: asset-details-asset-posting-frequency
+  section: Asset Details
+  field: Asset Posting Frequency
+  catalog_key: Asset-Details_Asset-Posting-Frequency
+  pref_label: 'Asset Details: Asset Posting Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - On-Demand/As-Needed
+  - Quarterly
+  - Daily
+  - Weekly
+  - Monthly
+  mapping: null
+- id: asset-details-asset-provider-organization
+  section: Asset Details
+  field: Asset Provider Organization
+  catalog_key: Asset-Details_Asset-Provider-Organization
+  pref_label: 'Asset Details: Asset Provider Organization'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Treasury
+  - Community Affairs
+  - Human Services
+  - Law & Public Safety
+  - State Police
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: asset-details-asset-start-date
+  section: Asset Details
+  field: Asset Start Date
+  catalog_key: Asset-Details_Asset-Start-Date
+  pref_label: 'Asset Details: Asset Start Date'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - 06/14/2023
+  - 03/30/2021
+  - 7/13/15
+  - 12/29/14
+  - 8/1/2025
+  mapping: null
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - ContactDataNJ@tech.nj.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Data NJ Team
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-publisher
+  section: Common Core
+  field: Publisher
+  catalog_key: Common-Core_Publisher
+  pref_label: 'Common Core: Publisher'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - NJ OIT Open Data Center
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: asset-details-geographic-coverage
+  section: Asset Details
+  field: Geographic Coverage
+  catalog_key: Asset-Details_Geographic-Coverage
+  pref_label: 'Asset Details: Geographic Coverage'
+  dataset_count: 70
+  coverage_pct: 70.0
+  sample_values:
+  - Region
+  - County
+  - State
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: asset-details-asset-end-date
+  section: Asset Details
+  field: Asset End Date
+  catalog_key: Asset-Details_Asset-End-Date
+  pref_label: 'Asset Details: Asset End Date'
+  dataset_count: 63
+  coverage_pct: 63.0
+  sample_values:
+  - Ongoing
+  - As needed
+  - 06/11/2021
+  - on going
+  - 1/1/2019 (Ongoing)
+  mapping: null
+- id: internal-tracking-asset-steward-comment
+  section: Internal Tracking
+  field: Asset Steward Comment
+  catalog_key: Internal-Tracking_Asset-Steward-Comment
+  pref_label: 'Internal Tracking: Asset Steward Comment'
+  dataset_count: 34
+  coverage_pct: 34.0
+  sample_values:
+  - None
+  - none
+  - Chris Testa - lpptestc@gw.njsp.org, Anthony Ricci - LPPRICCA@gw.njsp.org
+  - Jared Beatrice - LPP5560@gw.njsp.org, Heather Pritchett - lppprith@gw.njsp.org,
+    Brady Gibson - LPP5594@gw.njsp.org,
+  - Bruce Ciallella - bciallella@njeda.com, Richard Toro - rtoro@njeda.com, Nikia
+    Hallett - nhallett@njeda.com
+  mapping: null
+- id: initiatives-governor-s-transparency
+  section: Initiatives
+  field: Governor's Transparency
+  catalog_key: Initiatives_Governor's-Transparency
+  pref_label: 'Initiatives: Governor''s Transparency'
+  dataset_count: 23
+  coverage_pct: 23.0
+  sample_values:
+  - Pension Data
+  - Expenditure Data
+  - Revenue Data
+  - Other/Annual Data
+  - Payroll Data
+  mapping: null
+- id: asset-details-geographic-unit
+  section: Asset Details
+  field: Geographic Unit
+  catalog_key: Asset-Details_Geographic-Unit
+  pref_label: 'Asset Details: Geographic Unit'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - New Jersey
+  - NJ
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-properties-data-stewardship-organization
+  section: ADDITIONAL PROPERTIES
+  field: Data Stewardship Organization
+  catalog_key: ADDITIONAL-PROPERTIES_Data-Stewardship-Organization
+  pref_label: 'ADDITIONAL PROPERTIES: Data Stewardship Organization'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - NJ Office of Management and Budget
+  mapping:
+    concept: contact_name
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: additional-properties-type
+  section: ADDITIONAL PROPERTIES
+  field: Type
+  catalog_key: ADDITIONAL-PROPERTIES_Type
+  pref_label: 'ADDITIONAL PROPERTIES: Type'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Tabular Dataset
+  mapping:
+    concept: license
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: additional-properties-update-frequency
+  section: ADDITIONAL PROPERTIES
+  field: Update Frequency
+  catalog_key: ADDITIONAL-PROPERTIES_Update-Frequency
+  pref_label: 'ADDITIONAL PROPERTIES: Update Frequency'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Quarterly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: governors-transparency-transparency-data
+  section: Governors Transparency
+  field: Transparency Data
+  catalog_key: Governors-Transparency_Transparency-Data
+  pref_label: 'Governors Transparency: Transparency Data'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Expenditure Data
+  mapping: null

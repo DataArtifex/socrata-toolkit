@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Graceful handling of non-tabular Socrata assets (`file`, `href`) across `SocrataDataset` (`require_tabular()` guards on `get_croissant()`, `get_ddi_codebook()`, `get_code()`, and `CdifGenerator.build_data_description()`, plus clean `get_markdown()`), `DcatGenerator` (file/href `dcat:Distribution`s without SODA `DataService`), and CLI (`dataset`, `variables`, `code`).
 - Support for non-tabular Socrata assets (`file` and `href`) in `SocrataDataset` and `CdifGenerator.build_discovery()`, mapping `blobFilename`/`blobMimeType`/`blobFileSize` and `metadata.additionalAccessPoints` to `schema:DataDownload` distributions.
 - Mapping of `metadata.custom_fields` (update frequency to `dcterms:accrualPeriodicity`, ISO 8601 temporal applicability to `schema:temporalCoverage`, contact name/email to `schema:contactPoint`, publisher/agency to `schema:publisher`, and unmapped fields to `schema:additionalProperty`) and `metadata.attachments` to `schema:relatedLink`.
 - `SocrataDataset.soda_csv_url` for SoQL CSV queries (used by `get_croissant()`).
+- Graceful non-tabular asset (`file`, `href`) handling across `SocrataDataset.require_tabular()`, `get_croissant()`, `get_ddi_codebook()`, `get_code()`, `get_markdown()`, `DcatGenerator`, and CLI (`dataset`, `variables`, `metadata`, `code`).
 
 ### Changed
 - Updated `SocrataDataset.csv_download_url` to `/api/views/{id}/rows.csv?accessType=DOWNLOAD` for full-dataset exports and aligned CDIF variable `schema:name` to the display label (`var.label`) with `fieldName` in `schema:alternateName`.

@@ -1,0 +1,233 @@
+hostname: data.edmonton.ca
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:49+00:00'
+catalog_dataset_count: 1435
+sampled_datasets: 100
+resolved_views: 4
+scan_error: null
+custom_fields:
+- id: time-frame-automated-or-manual
+  section: Time Frame
+  field: Automated or Manual
+  catalog_key: Time-Frame_Automated-or-Manual
+  pref_label: 'Time Frame: Automated or Manual'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Automated
+  - Manual
+  mapping: null
+- id: general-information-primary-dataset-or-view
+  section: General Information
+  field: Primary Dataset or View
+  catalog_key: General-Information_Primary-Dataset-or-View
+  pref_label: 'General Information: Primary Dataset or View'
+  dataset_count: 97
+  coverage_pct: 97.0
+  sample_values:
+  - Primary
+  - View
+  mapping: null
+- id: time-frame-update-frequency
+  section: Time Frame
+  field: Update Frequency
+  catalog_key: Time-Frame_Update-Frequency
+  pref_label: 'Time Frame: Update Frequency'
+  dataset_count: 97
+  coverage_pct: 97.0
+  sample_values:
+  - Daily
+  - X times per day
+  - Hourly
+  - Near Real-Time
+  - When Necessary
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: general-information-internal-or-external
+  section: General Information
+  field: Internal or External
+  catalog_key: General-Information_Internal-or-External
+  pref_label: 'General Information: Internal or External'
+  dataset_count: 95
+  coverage_pct: 95.0
+  sample_values:
+  - Internally Sourced Data
+  - Externally Sourced Data
+  - External
+  - Internal
+  mapping: null
+- id: quality-indicators-duplicates-removed
+  section: Quality Indicators
+  field: Duplicates Removed
+  catalog_key: Quality-Indicators_Duplicates-Removed
+  pref_label: 'Quality Indicators: Duplicates Removed'
+  dataset_count: 71
+  coverage_pct: 71.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: quality-indicators-verified-for-accuracy
+  section: Quality Indicators
+  field: Verified for Accuracy
+  catalog_key: Quality-Indicators_Verified-for-Accuracy
+  pref_label: 'Quality Indicators: Verified for Accuracy'
+  dataset_count: 69
+  coverage_pct: 69.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: spatial-coordinate-system
+  section: Spatial
+  field: Coordinate System
+  catalog_key: Spatial_Coordinate-System
+  pref_label: 'Spatial: Coordinate System'
+  dataset_count: 50
+  coverage_pct: 50.0
+  sample_values:
+  - LL-WGS84
+  - NAD83(CSRS) / Alberta 10-TM (Resource)
+  - Geographic
+  - LL84
+  - 3TM114-83
+  mapping: null
+- id: time-frame-period-of-coverage
+  section: Time Frame
+  field: Period of Coverage
+  catalog_key: Time-Frame_Period-of-Coverage
+  pref_label: 'Time Frame: Period of Coverage'
+  dataset_count: 49
+  coverage_pct: 49.0
+  sample_values:
+  - Current
+  - 2019 onward
+  - from January 2026
+  - Near Live - Current Position
+  - Approximately Jan 1, 2019 on (current and historic notifications)
+  mapping: null
+- id: general-information-purpose
+  section: General Information
+  field: Purpose
+  catalog_key: General-Information_Purpose
+  pref_label: 'General Information: Purpose'
+  dataset_count: 46
+  coverage_pct: 46.0
+  sample_values:
+  - To share with the public, when, where, why and what Fire Response Group people
+    and and equipment have been dispatched to
+  - To provide the public with a summary of all of the traffic disruptions due to
+    traffic incidents and/or scheduled road cl
+  - To automate the messaging of when Event Parking rates will be in effect and to
+    maintain a historic record of the informa
+  - To provide the public with a mapping of the current position/location of the various
+    e-scooters throughout Edmonton.
+  - Provide a more readily machine-readable, unambiguously licensed dataset of items
+    due to Council
+  mapping: null
+- id: time-frame-date-made-public
+  section: Time Frame
+  field: Date Made Public
+  catalog_key: Time-Frame_Date-Made-Public
+  pref_label: 'Time Frame: Date Made Public'
+  dataset_count: 36
+  coverage_pct: 36.0
+  sample_values:
+  - '2021-07-22'
+  - Jul 31, 2019
+  - Feb 12, 2019
+  - Sep 20, 2019
+  - 15-NOV-2016
+  mapping:
+    concept: date_issued
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: spatial-datum
+  section: Spatial
+  field: Datum
+  catalog_key: Spatial_Datum
+  pref_label: 'Spatial: Datum'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - NAD83
+  - NAD 83
+  - LL 84
+  mapping: null
+- id: administration-job-scheduling
+  section: Administration
+  field: Job Scheduling
+  catalog_key: Administration_Job-Scheduling
+  pref_label: 'Administration: Job Scheduling'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - every 2 minutes
+  - daily
+  - Daily
+  mapping: null
+- id: time-frame-date-created
+  section: Time Frame
+  field: Date Created
+  catalog_key: Time-Frame_Date-Created
+  pref_label: 'Time Frame: Date Created'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - July 6, 2011
+  - March 25, 2013
+  mapping: null
+- id: time-frame-date-updated
+  section: Time Frame
+  field: Date Updated
+  catalog_key: Time-Frame_Date-Updated
+  pref_label: 'Time Frame: Date Updated'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - '2025-05-07'
+  - '2019-05-10'
+  - '2025-03-07'
+  mapping: null
+- id: dataset-dependencies-dataset-name-if-any
+  section: Dataset Dependencies
+  field: Dataset Name (If any)
+  catalog_key: Dataset-Dependencies_Dataset-Name-(If-any)
+  pref_label: 'Dataset Dependencies: Dataset Name (If any)'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - https://data.edmonton.ca/Environmental-Services/Weather-Data-Daily-Environment-Canada/s4ws-tdws
+  - On-street Construction and Maintenance - Roads Affected
+  mapping: null
+- id: general-information-gallery-category-google
+  section: General Information
+  field: Gallery Category (Google)
+  catalog_key: General-Information_Gallery-Category-(Google)
+  pref_label: 'General Information: Gallery Category (Google)'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Infrastructure
+  mapping: null
+- id: story-attributes-external-embed-viz
+  section: Story Attributes
+  field: External embed viz
+  catalog_key: Story-Attributes_External-embed-viz
+  pref_label: 'Story Attributes: External embed viz'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - '1'
+  mapping: null

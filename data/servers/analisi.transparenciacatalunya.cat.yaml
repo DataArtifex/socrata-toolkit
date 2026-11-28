@@ -1,0 +1,196 @@
+hostname: analisi.transparenciacatalunya.cat
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:55+00:00'
+catalog_dataset_count: 1000
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: actors-tipus-actor
+  section: Actors
+  field: Tipus actor
+  catalog_key: Actors_Tipus-actor
+  pref_label: 'Actors: Tipus actor'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Generalitat de Catalunya
+  - Universitats públiques
+  - Administració local
+  mapping: null
+- id: freq-ncia-d-actualitzaci-freq-ncia-d-actualitzaci
+  section: Freqüència d'actualització
+  field: Freqüència d'actualització
+  catalog_key: Freqüència-d'actualització_Freqüència-d'actualització
+  pref_label: 'Freqüència d''actualització: Freqüència d''actualització'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Contínua
+  - Diària
+  - Horària
+  - Setmanal
+  - Variable
+  mapping: null
+- id: idioma-dataset-name-en
+  section: Idioma
+  field: Dataset name (EN)
+  catalog_key: Idioma_Dataset-name-(EN)
+  pref_label: 'Idioma: Dataset name (EN)'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Charging station for electrical vehicles in Catalonia
+  - Meteo data of XEMA
+  - Governing body of the legal entities of the Catalonia entities register
+  - Legal entities of the Catalonia entities register
+  - Results of temporary job offers from the departments of the Administration of
+    the Generalitat
+  mapping: null
+- id: idioma-idioma
+  section: Idioma
+  field: Idioma
+  catalog_key: Idioma_Idioma
+  pref_label: 'Idioma: Idioma'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Català
+  - català
+  - Català (ca) i Castellà (es)
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: idioma-nombre-del-conjunto-de-datos-es
+  section: Idioma
+  field: Nombre del conjunto de datos (ES)
+  catalog_key: Idioma_Nombre-del-conjunto-de-datos-(ES)
+  pref_label: 'Idioma: Nombre del conjunto de datos (ES)'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Estaciones de recarga para vehículos eléctricos en Cataluña
+  - Datos meteorológicos de la XEMA
+  - Órganos de gobierno de las entidades jurídicas del Registro de entidades de Cataluña
+  - Entidades jurídicas del Registro de entidades de Cataluña
+  - Resultados de las ofertas de trabajo de carácter temporal de los departamentos
+    de la Administración de la Generalitat
+  mapping: null
+- id: informaci-de-g-nere-o-sexe-informaci-de-g-nere-o-sexe
+  section: Informació de gènere o sexe
+  field: Informació de gènere o sexe
+  catalog_key: Informació-de-gènere-o-sexe_Informació-de-gènere-o-sexe
+  pref_label: 'Informació de gènere o sexe: Informació de gènere o sexe'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - No aplicable
+  - 'No'
+  - Sí
+  mapping: null
+- id: mbit-geogr-fic-mbit-geogr-fic
+  section: Àmbit geogràfic
+  field: Àmbit geogràfic
+  catalog_key: Àmbit-geogràfic_Àmbit-geogràfic
+  pref_label: 'Àmbit geogràfic: Àmbit geogràfic'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Catalunya
+  - Conques internes de Catalunya
+  - Província de Barcelona
+  mapping: null
+- id: actors-departament
+  section: Actors
+  field: Departament
+  catalog_key: Actors_Departament
+  pref_label: 'Actors: Departament'
+  dataset_count: 96
+  coverage_pct: 96.0
+  sample_values:
+  - Territori, Habitatge i Transició Ecològica
+  - Justícia i Qualitat Democràtica
+  - Presidència
+  - Empresa i Treball
+  - Interior i Seguretat Pública
+  mapping: null
+- id: mbit-geogr-fic-informaci-geogr-fica
+  section: Àmbit geogràfic
+  field: Informació geogràfica
+  catalog_key: Àmbit-geogràfic_Informació-geogràfica
+  pref_label: 'Àmbit geogràfic: Informació geogràfica'
+  dataset_count: 92
+  coverage_pct: 92.0
+  sample_values:
+  - Coordenades
+  - Codi d'element
+  - Sense informació geogràfica
+  - Adreça postal
+  - Altres
+  mapping: null
+- id: dades-d-alt-valor-categoria
+  section: Dades d'Alt Valor
+  field: Categoria
+  catalog_key: Dades-d'Alt-Valor_Categoria
+  pref_label: 'Dades d''Alt Valor: Categoria'
+  dataset_count: 24
+  coverage_pct: 24.0
+  sample_values:
+  - Meteorologia
+  - No són dades d’alt valor
+  - Observació de la Terra i medi ambient
+  - Estadística
+  mapping: null
+- id: actors-organisme-o-instituci
+  section: Actors
+  field: Organisme o institució
+  catalog_key: Actors_Organisme-o-institució
+  pref_label: 'Actors: Organisme o institució'
+  dataset_count: 20
+  coverage_pct: 20.0
+  sample_values:
+  - METEOCAT
+  - Comissió de Garantia del Dret d’Accés a la Informació Pública
+  - Consorci AOC
+  - IDESCAT
+  mapping: null
+- id: enlla-os-relacionats-nom
+  section: Enllaços relacionats
+  field: Nom
+  catalog_key: Enllaços-relacionats_Nom
+  pref_label: 'Enllaços relacionats: Nom'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - Sobre  l'ACA. Conques internes de Catalunya i conques intercomunitàries
+  - Diari Oficial de la Generalitat de Catalunya
+  - Cercador de Punts d'Informació i Orientació professionals
+  - Nombre d’avisos i activacions dels plans de Protecció Civil de la Generalitat
+    de Catalunya
+  mapping: null
+- id: enlla-os-relacionats-url
+  section: Enllaços relacionats
+  field: URL
+  catalog_key: Enllaços-relacionats_URL
+  pref_label: 'Enllaços relacionats: URL'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - https://aca.gencat.cat/ca/laca/sobre-laca/#competencies--un-pais--dues-realitats-
+  - https://dogc.gencat.cat/ca/
+  - https://fp.gencat.cat/ca/detalls/article/Cercador-de-Punts-dInformacio-i-Orientacio-professionals
+  - https://analisi.transparenciacatalunya.cat/Seguretat/Nombre-d-avisos-i-activacions-dels-plans-de-Protec/wfei-fjk5/about_
+  mapping:
+    concept: license
+    relation: closeMatch
+    confidence: medium
+    source: heuristic

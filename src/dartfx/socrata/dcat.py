@@ -194,32 +194,65 @@ class DcatGenerator:
                         )
                     )
 
-            # Create Distribution (CSV download)
-            distribution = distribution_cls(id=socrata_ds.csv_download_url)
-            distribution.add_download_url(URIRef(socrata_ds.csv_download_url))
-            distribution.add_media_type(URIRef("http://www.iana.org/assignments/media-types/text/csv"))
+            # Create Distribution(s) and DataService (only for tabular datasets)
+            if socrata_ds.is_tabular:
+                distribution = distribution_cls(id=socrata_ds.csv_download_url)
+                distribution.add_download_url(URIRef(socrata_ds.csv_download_url))
+                distribution.add_media_type(URIRef("http://www.iana.org/assignments/media-types/text/csv"))
 
-            if active_profile == DcatProfile.AP_HVD:
-                distribution.add_access_url(URIRef(socrata_ds.csv_download_url))
-                distribution.make_hvd_compliant()
-                dataset.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)
+                if active_profile == DcatProfile.AP_HVD:
+                    distribution.add_access_url(URIRef(socrata_ds.csv_download_url))
+                    distribution.make_hvd_compliant()
+                    dataset.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)
 
-            dataset.distribution.append(distribution)
+                dataset.distribution.append(distribution)
 
-            # Create DataService (API endpoint)
-            service = service_cls(id=socrata_ds.api_endpoint_url)
-            service.endpointURL.append(URIRef(socrata_ds.api_endpoint_url))
-            service.servesDataset.append(dataset)
-            service.conformsTo.append(URIRef(socrata_ds.api_foundry_url))
+                # Create DataService (API endpoint)
+                service = service_cls(id=socrata_ds.api_endpoint_url)
+                service.endpointURL.append(URIRef(socrata_ds.api_endpoint_url))
+                service.servesDataset.append(dataset)
+                service.conformsTo.append(URIRef(socrata_ds.api_foundry_url))
 
-            service_type_uri = URIRef("https://highvaluedata.net/vocab/service_type#SocrataOpenDataAPI")
-            service.type.append(service_type_uri)
+                service_type_uri = URIRef("https://highvaluedata.net/vocab/service_type#SocrataOpenDataAPI")
+                service.type.append(service_type_uri)
 
-            if active_profile == DcatProfile.AP_HVD:
-                service.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)
+                if active_profile == DcatProfile.AP_HVD:
+                    service.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)
+
+                catalog.add_service(service)
+            elif socrata_ds.asset_type == "file" and socrata_ds.file_download_url:
+                distribution = distribution_cls(id=socrata_ds.file_download_url)
+                distribution.add_download_url(URIRef(socrata_ds.file_download_url))
+                if socrata_ds.blob_mime_type:
+                    distribution.add_media_type(
+                        URIRef(f"http://www.iana.org/assignments/media-types/{socrata_ds.blob_mime_type}")
+                    )
+                if active_profile == DcatProfile.AP_HVD:
+                    distribution.add_access_url(URIRef(socrata_ds.file_download_url))
+                    distribution.make_hvd_compliant()
+                    dataset.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)
+                dataset.distribution.append(distribution)
+            elif socrata_ds.asset_type == "href":
+                for ap in socrata_ds.additional_access_points:
+                    urls = ap.get("urls")
+                    if not isinstance(urls, dict):
+                        continue
+                    for media_or_label, url in urls.items():
+                        if not isinstance(url, str) or not url.strip():
+                            continue
+                        clean_url = url.strip()
+                        distribution = distribution_cls(id=clean_url)
+                        distribution.add_access_url(URIRef(clean_url))
+                        if "/" in str(media_or_label):
+                            distribution.add_media_type(
+                                URIRef(f"http://www.iana.org/assignments/media-types/{str(media_or_label).strip()}")
+                            )
+                        if active_profile == DcatProfile.AP_HVD:
+                            distribution.make_hvd_compliant()
+                            dataset.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)
+                        dataset.distribution.append(distribution)
 
             catalog.add_dataset(dataset)
-            catalog.add_service(service)
 
         graph = catalog.to_rdf_graph()
         if active_profile == DcatProfile.US:

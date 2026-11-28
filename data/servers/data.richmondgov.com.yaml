@@ -1,0 +1,29 @@
+hostname: data.richmondgov.com
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:44+00:00'
+catalog_dataset_count: 31
+sampled_datasets: 31
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: update-frequency-updates
+  section: Update Frequency
+  field: Updates
+  catalog_key: Update-Frequency_Updates
+  pref_label: 'Update Frequency: Updates'
+  dataset_count: 16
+  coverage_pct: 51.6
+  sample_values:
+  - Monthly
+  - None
+  - Legacy Dataset
+  - N/A - legacy dataset
+  - Bi-annual
+  mapping: null

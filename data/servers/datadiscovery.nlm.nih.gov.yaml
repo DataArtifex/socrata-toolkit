@@ -1,0 +1,134 @@
+hostname: datadiscovery.nlm.nih.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 25
+sampled_datasets: 25
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: common-core-bureau-code
+  section: Common Core
+  field: Bureau Code
+  catalog_key: Common-Core_Bureau-Code
+  pref_label: 'Common Core: Bureau Code'
+  dataset_count: 25
+  coverage_pct: 100.0
+  sample_values:
+  - 009:25
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 25
+  coverage_pct: 100.0
+  sample_values:
+  - custserv@nlm.nih.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 25
+  coverage_pct: 100.0
+  sample_values:
+  - National Library of Medicine
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-nlm-organization
+  section: Common Core
+  field: NLM Organization
+  catalog_key: Common-Core_NLM-Organization
+  pref_label: 'Common Core: NLM Organization'
+  dataset_count: 25
+  coverage_pct: 100.0
+  sample_values:
+  - User Services and Collection Division (USCD)
+  - Lister Hill National Center for Biomedical Communications (LHNCBC)
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-program-code
+  section: Common Core
+  field: Program Code
+  catalog_key: Common-Core_Program-Code
+  pref_label: 'Common Core: Program Code'
+  dataset_count: 25
+  coverage_pct: 100.0
+  sample_values:
+  - 009:041
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-homepage
+  section: Common Core
+  field: Homepage
+  catalog_key: Common-Core_Homepage
+  pref_label: 'Common Core: Homepage'
+  dataset_count: 6
+  coverage_pct: 24.0
+  sample_values:
+  - https://learn.nlm.nih.gov/
+  - https://www.nlm.nih.gov/mesh/meshhome.html
+  - https://profiles.nlm.nih.gov/
+  - https://fdanj.nlm.nih.gov/
+  mapping:
+    concept: program_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-additional-filters
+  section: Common Core
+  field: Additional Filters
+  catalog_key: Common-Core_Additional-Filters
+  pref_label: 'Common Core: Additional Filters'
+  dataset_count: 2
+  coverage_pct: 8.0
+  sample_values:
+  - '[ "NLM Products and Services" ]'
+  - '[ "NLM Products and Services", "API-Enabled Products" ]'
+  mapping: null
+- id: common-core-special-categories
+  section: Common Core
+  field: Special Categories
+  catalog_key: Common-Core_Special-Categories
+  pref_label: 'Common Core: Special Categories'
+  dataset_count: 2
+  coverage_pct: 8.0
+  sample_values:
+  - '[ "NLM Products and Services" ]'
+  mapping: null
+- id: supplemental-terms-and-conditions
+  section: Supplemental
+  field: Terms and Conditions
+  catalog_key: Supplemental_Terms-and-Conditions
+  pref_label: 'Supplemental: Terms and Conditions'
+  dataset_count: 1
+  coverage_pct: 4.0
+  sample_values:
+  - https://www.nlm.nih.gov/databases/download/terms_and_conditions_pubmed.html
+  mapping: null

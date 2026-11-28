@@ -1,0 +1,559 @@
+hostname: data.va.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 546
+sampled_datasets: 100
+resolved_views: 3
+scan_error: null
+custom_fields:
+- id: common-core-3-contact-email
+  section: Common Core 3
+  field: Contact Email
+  catalog_key: Common-Core-3_Contact-Email
+  pref_label: 'Common Core 3: Contact Email'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - VSSCDataAnalysisandReporting@va.gov
+  - ncptsd@va.gov
+  - vancvas@va.gov
+  - vaconcvas@va.gov
+  - VACONCVAS@va.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-bureau-code
+  section: Common Core 3
+  field: Bureau Code
+  catalog_key: Common-Core-3_Bureau-Code
+  pref_label: 'Common Core 3: Bureau Code'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - 029:15
+  - 029:00
+  - 029:25
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-name
+  section: Common Core 3
+  field: Contact Name
+  catalog_key: Common-Core-3_Contact-Name
+  pref_label: 'Common Core 3: Contact Name'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - VSSC Data Analysis and Reporting
+  - National Center for PTSD
+  - National Center for Veterans Analysis and Statistics
+  - Francess Ndaloma
+  - National Center for Veterans and Statistics
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-program-code
+  section: Common Core 3
+  field: Program Code
+  catalog_key: Common-Core-3_Program-Code
+  pref_label: 'Common Core 3: Program Code'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - 029:000
+  - 029:086
+  - 029:003
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-public-access-level
+  section: Common Core 3
+  field: Public Access Level
+  catalog_key: Common-Core-3_Public-Access-Level
+  pref_label: 'Common Core 3: Public Access Level'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - public
+  - Public
+  - non-public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-publisher
+  section: Common Core 3
+  field: Publisher
+  catalog_key: Common-Core-3_Publisher
+  pref_label: 'Common Core 3: Publisher'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Department of Veterans Affairs
+  - National Center for PTSD
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-va-organization
+  section: Common Core 3
+  field: VA Organization
+  catalog_key: Common-Core-3_VA-Organization
+  pref_label: 'Common Core 3: VA Organization'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Veterans Health Administration
+  - Office of Information and Technology
+  - Veterans Benefits Administration
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-license
+  section: Common Core 3
+  field: License
+  catalog_key: Common-Core-3_License
+  pref_label: 'Common Core 3: License'
+  dataset_count: 86
+  coverage_pct: 86.0
+  sample_values:
+  - https://creativecommons.org/publicdomain/zero/1.0/
+  - Public Domain
+  mapping:
+    concept: license
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-bureau-code
+  section: Common Core
+  field: Bureau Code
+  catalog_key: Common-Core_Bureau-Code
+  pref_label: 'Common Core: Bureau Code'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - 029:15
+  - 029:00
+  - 029:25
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - VSSCDataAnalysisandReporting@va.gov
+  - vancvas@va.gov
+  - vaconcvas@va.gov
+  - VACONCVAS@va.gov
+  - VACONCVAS@VA.GOV
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - VSSC Data Analysis and Reporting
+  - Mike Schwaber
+  - National Center for Veterans Analysis and Statistics
+  - Francess Ndaloma
+  - National Center for Veterans and Statistics
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-license
+  section: Common Core
+  field: License
+  catalog_key: Common-Core_License
+  pref_label: 'Common Core: License'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - https://creativecommons.org/publicdomain/zero/1.0/
+  mapping:
+    concept: license
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-program-code
+  section: Common Core
+  field: Program Code
+  catalog_key: Common-Core_Program-Code
+  pref_label: 'Common Core: Program Code'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - 029:000
+  - 029:086
+  - 029:003
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-public-access-level
+  section: Common Core
+  field: Public Access Level
+  catalog_key: Common-Core_Public-Access-Level
+  pref_label: 'Common Core: Public Access Level'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - public
+  - non-public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-publisher
+  section: Common Core
+  field: Publisher
+  catalog_key: Common-Core_Publisher
+  pref_label: 'Common Core: Publisher'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - Department of Veterans Affairs
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-va-organization
+  section: Common Core
+  field: VA Organization
+  catalog_key: Common-Core_VA-Organization
+  pref_label: 'Common Core: VA Organization'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - Veterans Health Administration
+  - Office of Information and Technology
+  - Veterans Benefits Administration
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-update-frequency
+  section: Common Core 3
+  field: Update Frequency
+  catalog_key: Common-Core-3_Update-Frequency
+  pref_label: 'Common Core 3: Update Frequency'
+  dataset_count: 21
+  coverage_pct: 21.0
+  sample_values:
+  - R/P1Y
+  - '[ "R/P1Y" ]'
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-access-level-comment
+  section: Common Core 3
+  field: Access Level Comment
+  catalog_key: Common-Core-3_Access-Level-Comment
+  pref_label: 'Common Core 3: Access Level Comment'
+  dataset_count: 18
+  coverage_pct: 18.0
+  sample_values:
+  - Public
+  - All data is within the public domain and is currently available for download.
+  mapping:
+    concept: access_rights
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-collection
+  section: Common Core
+  field: Collection
+  catalog_key: Common-Core_Collection
+  pref_label: 'Common Core: Collection'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - e30045ea-2153-40e3-91bc-23c0014ae69c
+  - 64971372-40a2-4207-937c-892283f391ba
+  - 279f1b11-a128-4135-825a-5530f04cb050
+  - 7d0e269c-91a6-4b56-9c6a-68d0e7617aab
+  - VA-VBA-MASTER-INSURANCE-001
+  mapping:
+    concept: collection
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-collection
+  section: Common Core 3
+  field: Collection
+  catalog_key: Common-Core-3_Collection
+  pref_label: 'Common Core 3: Collection'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - e30045ea-2153-40e3-91bc-23c0014ae69c
+  - 64971372-40a2-4207-937c-892283f391ba
+  - 279f1b11-a128-4135-825a-5530f04cb050
+  - 7d0e269c-91a6-4b56-9c6a-68d0e7617aab
+  - VA-VBA-MASTER-INSURANCE-001
+  mapping:
+    concept: collection
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-update-frequency
+  section: Common Core
+  field: Update Frequency
+  catalog_key: Common-Core_Update-Frequency
+  pref_label: 'Common Core: Update Frequency'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - R/P1Y
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-geographic-coverage
+  section: Common Core
+  field: Geographic Coverage
+  catalog_key: Common-Core_Geographic-Coverage
+  pref_label: 'Common Core: Geographic Coverage'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - U.S.
+  - State
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-temporal-applicability
+  section: Common Core
+  field: Temporal Applicability
+  catalog_key: Common-Core_Temporal-Applicability
+  pref_label: 'Common Core: Temporal Applicability'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 2023-10-01/2024-09-30
+  - 2022-10-01/2023-09-30
+  - 2012-12-01T05:00:00Z/2012-12-31T05:00:00Z
+  - 2010-10-01T04:00:00Z/2011-09-30T04:00:00Z
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-geographic-coverage
+  section: Common Core 3
+  field: Geographic Coverage
+  catalog_key: Common-Core-3_Geographic-Coverage
+  pref_label: 'Common Core 3: Geographic Coverage'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - U.S.
+  - State
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-temporal-applicability
+  section: Common Core 3
+  field: Temporal Applicability
+  catalog_key: Common-Core-3_Temporal-Applicability
+  pref_label: 'Common Core 3: Temporal Applicability'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 2023-10-01/2024-09-30
+  - 2022-10-01/2023-09-30
+  - 2012-12-01T05:00:00Z/2012-12-31T05:00:00Z
+  - 2010-10-01T04:00:00Z/2011-09-30T04:00:00Z
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: secretary-priorities-secretary-priorities
+  section: Secretary Priorities
+  field: Secretary Priorities
+  catalog_key: Secretary-Priorities_Secretary-Priorities
+  pref_label: 'Secretary Priorities: Secretary Priorities'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Customer Service
+  - Accountability
+  mapping: null
+- id: common-core-homepage
+  section: Common Core
+  field: Homepage
+  catalog_key: Common-Core_Homepage
+  pref_label: 'Common Core: Homepage'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - https://www.va.gov/VETDATA/docs/Datagov/FaceAmountbyProgrambyStateDecember2012.csv
+  - https://www.va.gov/VETDATA/docs/Datagov/AverageAgeByState.csv
+  mapping:
+    concept: program_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-references
+  section: Common Core
+  field: References
+  catalog_key: Common-Core_References
+  pref_label: 'Common Core: References'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - https://www.va.gov/VETDATA/docs/Datagov/TechnicalNotes_Face_Amount_by_Program_December_2012.doc
+  - https://www.va.gov/VETDATA/docs/Datagov/Technical_Notes_Average_Age_by_State.doc
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-unique-identifier
+  section: Common Core
+  field: Unique Identifier
+  catalog_key: Common-Core_Unique-Identifier
+  pref_label: 'Common Core: Unique Identifier'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - VA-VBA-INS2012-002
+  - VA-VBA-INS2011-005
+  mapping:
+    concept: alternate_identifier
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-homepage
+  section: Common Core 3
+  field: Homepage
+  catalog_key: Common-Core-3_Homepage
+  pref_label: 'Common Core 3: Homepage'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - https://www.va.gov/VETDATA/docs/Datagov/FaceAmountbyProgrambyStateDecember2012.csv
+  - https://www.va.gov/VETDATA/docs/Datagov/AverageAgeByState.csv
+  mapping:
+    concept: program_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-references
+  section: Common Core 3
+  field: References
+  catalog_key: Common-Core-3_References
+  pref_label: 'Common Core 3: References'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - https://www.va.gov/VETDATA/docs/Datagov/TechnicalNotes_Face_Amount_by_Program_December_2012.doc
+  - https://www.va.gov/VETDATA/docs/Datagov/Technical_Notes_Average_Age_by_State.doc
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-unique-identifier
+  section: Common Core 3
+  field: Unique Identifier
+  catalog_key: Common-Core-3_Unique-Identifier
+  pref_label: 'Common Core 3: Unique Identifier'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - VA-VBA-INS2012-002
+  - VA-VBA-INS2011-005
+  mapping:
+    concept: alternate_identifier
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-access-level-comment
+  section: Common Core
+  field: Access Level Comment
+  catalog_key: Common-Core_Access-Level-Comment
+  pref_label: 'Common Core: Access Level Comment'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Public
+  mapping:
+    concept: access_rights
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-described-by
+  section: Common Core
+  field: Described By
+  catalog_key: Common-Core_Described-By
+  pref_label: 'Common Core: Described By'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - https://www.va.gov/data/VAOpenDataMigration2019/Data-Dictionary-Apps-for-Ag.pdf
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-described-by
+  section: Common Core 3
+  field: Described By
+  catalog_key: Common-Core-3_Described-By
+  pref_label: 'Common Core 3: Described By'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - https://www.va.gov/data/VAOpenDataMigration2019/Data-Dictionary-Apps-for-Ag.pdf
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic

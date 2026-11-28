@@ -1,0 +1,151 @@
+hostname: data.novascotia.ca
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:51+00:00'
+catalog_dataset_count: 712
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: detailed-metadata-department
+  section: Detailed Metadata
+  field: Department
+  catalog_key: Detailed-Metadata_Department
+  pref_label: 'Detailed Metadata: Department'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Seniors and Long-term Care
+  - Service Nova Scotia
+  - Labour, Skills and Immigration
+  - Justice
+  - Opportunities and Social Development
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: detailed-metadata-frequency
+  section: Detailed Metadata
+  field: Frequency
+  catalog_key: Detailed-Metadata_Frequency
+  pref_label: 'Detailed Metadata: Frequency'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Daily
+  - Annually
+  - Monthly
+  - Quarterly
+  - Bi-Annually
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: detailed-metadata-language
+  section: Detailed Metadata
+  field: Language
+  catalog_key: Detailed-Metadata_Language
+  pref_label: 'Detailed Metadata: Language'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - eng
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: detailed-metadata-geographic-region-name
+  section: Detailed Metadata
+  field: Geographic Region Name
+  catalog_key: Detailed-Metadata_Geographic-Region-Name
+  pref_label: 'Detailed Metadata: Geographic Region Name'
+  dataset_count: 90
+  coverage_pct: 90.0
+  sample_values:
+  - Nova Scotia
+  - Health Zone
+  - Nova Scotia, Canada
+  - Province of Nova Scotia
+  - Halifax
+  mapping: null
+- id: detailed-metadata-usage-considerations
+  section: Detailed Metadata
+  field: Usage Considerations
+  catalog_key: Detailed-Metadata_Usage-Considerations
+  pref_label: 'Detailed Metadata: Usage Considerations'
+  dataset_count: 87
+  coverage_pct: 87.0
+  sample_values:
+  - Long-term care facilities licensed and funded by the Department of Seniors and
+    Long-term Care provide services for peopl
+  - For the purpose of measuring the volume of gaming activities on a consistent basis,
+    the Alcohol, Gaming, Fuel and Tobacc
+  - Current as of Oct 23, 2026
+  - Tenders that are awarded to multiple vendors or cancelled tenders are not reflected
+    in the data set. Requests For Inform
+  - Updated November 2026. The data is updated quarterly. The most up-to-date information
+    is posted on the NSAA website
+  mapping: null
+- id: detailed-metadata-time-period-coverage
+  section: Detailed Metadata
+  field: Time Period Coverage
+  catalog_key: Detailed-Metadata_Time-Period-Coverage
+  pref_label: 'Detailed Metadata: Time Period Coverage'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - Fiscal year data from 1997/1998 to 2025/2026
+  - 2010-04-01/2026-11-16
+  - 2026/2027
+  - 2009-Present
+  - April 2016 - Present
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: detailed-metadata-related-documents
+  section: Detailed Metadata
+  field: Related Documents
+  catalog_key: Detailed-Metadata_Related-Documents
+  pref_label: 'Detailed Metadata: Related Documents'
+  dataset_count: 43
+  coverage_pct: 43.0
+  sample_values:
+  - http://novascotia.ca/dhw/ccs/documents/nursing-homes-and-residential-care-directories.pdf
+  - This information is reported in the Annual Gaming Report prepared by the Alcohol,
+    Gaming, Fuel and Tobacco Division of S
+  - http://www.novascotia.ca/tenders/tenders/ns-tenders.aspx?date=1
+  - 'Technical Training Enrolment Form (TTEF): https://novascotia.ca/lae/apprenticeship/InitialQuestions.aspx?AppType=Online&'
+  - NSMES acute toxicity deaths classification.pdf, Numbers and rates of substance-related
+    fatalities in Nova Scotia_Data Di
+  mapping: null
+- id: detailed-metadata-spatial
+  section: Detailed Metadata
+  field: Spatial
+  catalog_key: Detailed-Metadata_Spatial
+  pref_label: 'Detailed Metadata: Spatial'
+  dataset_count: 16
+  coverage_pct: 16.0
+  sample_values:
+  - Extent is West -66.288241, East -59.903732, North 46.843586, South 43.731548
+  - Served through the Nova Scotia Geospatial Infrastucture
+  - Nova Scotia
+  - Lower Left Extent = N 43°00', E -66° 30', Upper Right Extent = N 47° 30', -59°00'
+    UTM NAD83 (CSRS)
+  - X, Y coordinates in GCS_North_American_1983 Projection and Datum (Geographic Coordinate
+    System)
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic

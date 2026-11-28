@@ -254,6 +254,8 @@ class SocrataServer(BaseModel):
     custodian: dict[str, Any] = Field(default_factory=dict)
     geocoverage: dict[str, Any] = Field(default_factory=dict)
     domains: list[str] = Field(default_factory=list)
+    _custom_fields_profile: Any = PrivateAttr(default=None)
+    _custom_fields_profile_loaded: bool = PrivateAttr(default=False)
 
     def model_post_init(self, __context: Any) -> None:
         # set metadata for known servers
@@ -289,6 +291,16 @@ class SocrataServer(BaseModel):
     @property
     def host_url(self) -> str:
         return f"https://{self.host}"
+
+    @property
+    def custom_fields_profile(self) -> Any:
+        """Lazily load the extended per-server custom-fields profile if available."""
+        if not self._custom_fields_profile_loaded:
+            from .custom_fields import load_server_profile
+
+            self._custom_fields_profile = load_server_profile(self.host)
+            self._custom_fields_profile_loaded = True
+        return self._custom_fields_profile
 
     def get_dataset_info(self, dataset_id: str, refresh: bool = False) -> dict[str, Any]:
         # check if in memory cache
@@ -449,6 +461,28 @@ class SocrataDataset(BaseModel):
         return self._data.get("description")
 
     @property
+    def custom_fields(self) -> dict[str, dict[str, Any]]:
+        """Return ``metadata.custom_fields`` as a normalized two-level dictionary."""
+        metadata = self._data.get("metadata")
+        if not isinstance(metadata, dict):
+            return {}
+        raw = metadata.get("custom_fields")
+        if not isinstance(raw, dict):
+            return {}
+        result: dict[str, dict[str, Any]] = {}
+        for section, fields in raw.items():
+            if isinstance(fields, dict):
+                result[str(section)] = {str(k): v for k, v in fields.items()}
+        return result
+
+    def get_custom_field(self, section: str, field: str) -> Any:
+        """Return a specific custom field value by section and field name, or None."""
+        sec = self.custom_fields.get(section)
+        if not sec:
+            return None
+        return sec.get(field)
+
+    @property
     def landing_page(self) -> str:
         # category = self._data.get("category").replace(" ", "-")
         # name = self._data.get("name").replace(" ", "-")
@@ -580,16 +614,6 @@ class SocrataDataset(BaseModel):
         return []
 
     @property
-    def custom_fields(self) -> dict[str, dict[str, Any]]:
-        metadata = self._data.get("metadata")
-        if not isinstance(metadata, dict):
-            return {}
-        cf = metadata.get("custom_fields")
-        if isinstance(cf, dict):
-            return {str(k): v for k, v in cf.items() if isinstance(v, dict)}
-        return {}
-
-    @property
     def attachments(self) -> list[dict[str, Any]]:
         metadata = self._data.get("metadata")
         if not isinstance(metadata, dict):
@@ -599,8 +623,17 @@ class SocrataDataset(BaseModel):
             return [a for a in att if isinstance(a, dict)]
         return []
 
+    def require_tabular(self, operation: str) -> None:
+        """Raise ValueError if this asset is not a tabular dataset."""
+        if not self.is_tabular:
+            raise ValueError(
+                f"{operation} requires a tabular dataset (assetType='dataset'); "
+                f"got assetType={self.asset_type!r} for '{self.id}'."
+            )
+
     def get_code(self, environment: str, options: dict[str, Any] | None = None, *_args: Any, **_kwargs: Any) -> str:
         """Generates code/script for a given environment."""
+        self.require_tabular("Client code generation")
         return render_code_template(
             host=self.server.host,
             dataset_id=self.id,
@@ -649,6 +682,7 @@ class SocrataDataset(BaseModel):
     def get_croissant(
         self, include_computed: bool = False, include_codes: bool = True, max_codes: int = 100
     ) -> mlc.Metadata:
+        self.require_tabular("Croissant metadata")
         context = mlc.Context()
         context.is_live_dataset = True
         # selected variables
@@ -763,6 +797,7 @@ class SocrataDataset(BaseModel):
         Returns:
             str: XML codebook
         """
+        self.require_tabular("DDI-Codebook metadata")
         uid = f"socrata_{self.server.host}_{self.id}"
         urn = f"urn:socrata:{self.server.host}:{self.id}"
         xml = (
@@ -902,7 +937,7 @@ class SocrataDataset(BaseModel):
             md += f"###### [View online]({self.landing_page})\n\n"
         if self.description:
             md += f"{markdownify(self.description)}\n\n"
-        if not sections or "variables" in sections:
+        if (not sections or "variables" in sections) and self.is_tabular and self.variables:
             md += "\n## Variables\n\n"
             md += "| Name | Label | Type | Info |\n"
             md += "|---|---|---|---|\n"

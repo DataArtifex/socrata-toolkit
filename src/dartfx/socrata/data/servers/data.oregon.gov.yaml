@@ -1,0 +1,201 @@
+hostname: data.oregon.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:12+00:00'
+catalog_dataset_count: 542
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: dataset-information-agency-name
+  section: Dataset Information
+  field: Agency Name
+  catalog_key: Dataset-Information_Agency-Name
+  pref_label: 'Dataset Information: Agency Name'
+  dataset_count: 94
+  coverage_pct: 94.0
+  sample_values:
+  - Construction Contractors Board
+  - Oregon Liquor & Cannabis Commission
+  - OLCC Liquor Applications Received
+  - Oregon Liquor& Cannabis Commission
+  - Oregon Medical Board
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-data-change-frequency
+  section: Dataset Information
+  field: Data Change Frequency
+  catalog_key: Dataset-Information_Data-Change-Frequency
+  pref_label: 'Dataset Information: Data Change Frequency'
+  dataset_count: 94
+  coverage_pct: 94.0
+  sample_values:
+  - Daily
+  - As needed
+  - Annually
+  - Weekly
+  - Monthly
+  mapping:
+    concept: data_change_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-data-publishing-frequency
+  section: Dataset Information
+  field: Data Publishing Frequency
+  catalog_key: Dataset-Information_Data-Publishing-Frequency
+  pref_label: 'Dataset Information: Data Publishing Frequency'
+  dataset_count: 94
+  coverage_pct: 94.0
+  sample_values:
+  - Daily
+  - As needed
+  - Annually
+  - Weekly
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-information-data-dictionary
+  section: Dataset Information
+  field: Data Dictionary
+  catalog_key: Dataset-Information_Data-Dictionary
+  pref_label: 'Dataset Information: Data Dictionary'
+  dataset_count: 92
+  coverage_pct: 92.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  - Yes, see attachments..
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-agency-url
+  section: Dataset Information
+  field: Agency URL
+  catalog_key: Dataset-Information_Agency-URL
+  pref_label: 'Dataset Information: Agency URL'
+  dataset_count: 41
+  coverage_pct: 41.0
+  sample_values:
+  - https://www.oregon.gov/ccb
+  - www.oregon.gov/olcc
+  - https://www.oregon.gov/omb
+  - https://www.oregon.gov/dsl/WW/Pages/Waterways.aspx
+  - https://www.oregon.gov/das/OSCIO/Pages/Index.aspx
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-notes
+  section: Dataset Information
+  field: Notes
+  catalog_key: Dataset-Information_Notes
+  pref_label: 'Dataset Information: Notes'
+  dataset_count: 17
+  coverage_pct: 17.0
+  sample_values:
+  - Beginning on 12/11/2025.
+  - 'Learn more about this inventory, educational tools, resources, and much more,
+    when you visit Oregon’s Open Data Program '
+  - 2023 - Automation of MS365 form input to dataset table implemented in Dec. 2023
+    for public dataset.
+  - 'For disease-specific information and prevention recommendations, please visit:
+    https://www.oregon.gov/oha/PH/DiseasesCon'
+  - Missing records for a given quarter may indicate that an agreement was not yet
+    in effect, ended, was renewed under a new
+  mapping: null
+- id: dataset-information-geographic-coverage
+  section: Dataset Information
+  field: Geographic Coverage
+  catalog_key: Dataset-Information_Geographic-Coverage
+  pref_label: 'Dataset Information: Geographic Coverage'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - Oregon
+  - N/A
+  - Statewide
+  - State
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-record-unit
+  section: Dataset Information
+  field: Record Unit
+  catalog_key: Dataset-Information_Record-Unit
+  pref_label: 'Dataset Information: Record Unit'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - Data Governance & Transparency (DGT)
+  - EIS (Enterprise Information Services)
+  - 'Enterprise Information Services: Data, Governance & Transparency'
+  - Corporation Division
+  - Animal Health
+  mapping: null
+- id: dataset-information-geographic-granularity
+  section: Dataset Information
+  field: Geographic Granularity
+  catalog_key: Dataset-Information_Geographic-Granularity
+  pref_label: 'Dataset Information: Geographic Granularity'
+  dataset_count: 9
+  coverage_pct: 9.0
+  sample_values:
+  - N/A
+  - All 36 Oregon Counties
+  - State
+  - Oregon Community College
+  - Metro (M), Non-metro urban (U), Suburban or Small City (S), Rural (R)
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-data-limitations
+  section: Dataset Information
+  field: Data Limitations
+  catalog_key: Dataset-Information_Data-Limitations
+  pref_label: 'Dataset Information: Data Limitations'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - Beginning on 11/14/2025.
+  - 'Agencies that have requested an exemption for reporting at this time, and have
+    been approved by the Chief Data Officer, '
+  - Surveillance data do not capture every case of a disease or condition. Of the
+    total number of people infected, only a su
+  - Only Notaries who have opted in to be publicly displayed
+  - See annual data dictionaries\website reports attached for more details about this
+    dataset. .
+  mapping:
+    concept: rights_statement
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: automation-automated
+  section: Automation
+  field: Automated?
+  catalog_key: Automation_Automated?
+  pref_label: 'Automation: Automated?'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - 'No'
+  mapping: null

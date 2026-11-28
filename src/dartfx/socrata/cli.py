@@ -15,6 +15,15 @@ from rich.table import Table
 
 from dartfx.socrata.__about__ import __version__
 from dartfx.socrata.cdif import CdifGenerator, resolve_serialization_flavor
+from dartfx.socrata.custom_fields import (
+    ServerCustomFieldsProfile,
+    load_concept_scheme,
+    load_server_profile,
+    render_custom_fields_markdown,
+    save_server_profile,
+    scan_known_servers,
+    scan_server_custom_fields,
+)
 from dartfx.socrata.dcat import DcatGenerator, DcatProfile
 from dartfx.socrata.socrata import (
     CODE_ENVIRONMENTS,
@@ -348,6 +357,10 @@ def info(
             online = False
             error_message = str(e)
 
+    profile = server_client.custom_fields_profile
+    custom_fields_count = len(profile.custom_fields) if profile else 0
+    mapped_fields_count = sum(1 for f in profile.custom_fields if f.mapping is not None) if profile else 0
+
     info_data: dict[str, Any] = {
         "hostname": resolved_host,
         "name": server_client.name,
@@ -358,6 +371,9 @@ def info(
         "spatial": server_client.spatial,
         "discovery_api": f"https://{resolved_host}/api/catalog/v1",
     }
+    if profile:
+        info_data["custom_fields_count"] = custom_fields_count
+        info_data["mapped_custom_fields_count"] = mapped_fields_count
     if error_message:
         info_data["error"] = error_message
 
@@ -380,11 +396,18 @@ def info(
     pub_str = ", ".join(server_client.publisher) if server_client.publisher else resolved_host
     spatial_str = ", ".join(server_client.spatial) if server_client.spatial else "Not specified"
 
+    cf_line = (
+        f"[bold cyan]Custom Fields:[/] {custom_fields_count} documented ({mapped_fields_count} mapped)\n"
+        if profile
+        else ""
+    )
+
     panel_text = (
         f"[bold cyan]Portal Name:[/] {server_client.name}\n"
         f"[bold cyan]Hostname:[/] [link={server_client.host_url}]{resolved_host}[/link]\n"
         f"[bold cyan]Status:[/] {status_str}\n"
         f"[bold cyan]Catalog Datasets:[/] {count_str}\n"
+        f"{cf_line}"
         f"[bold cyan]Publisher:[/] {pub_str}\n"
         f"[bold cyan]Spatial Coverage:[/] {spatial_str}\n"
         f"[bold cyan]Discovery API:[/] https://{resolved_host}/api/catalog/v1\n"
@@ -634,8 +657,6 @@ def show_dataset(
         return
 
     # Table format: Overview Panel + Variables Table
-    records_str = f"{dataset.get_record_count():,}" if dataset.get_record_count() is not None else "Unknown"
-    vars_str = str(dataset.get_variable_count())
     pub_date = dataset.publication_date.strftime("%Y-%m-%d %H:%M") if dataset.publication_date else "-"
     mod_date = (
         dataset.rows_updated_at.strftime("%Y-%m-%d %H:%M")
@@ -647,20 +668,45 @@ def show_dataset(
     if len(desc_str) > 300:
         desc_str = desc_str[:297] + "..."
 
+    distribution_lines = ""
+    if dataset.is_tabular:
+        records_str = f"{dataset.get_record_count():,}" if dataset.get_record_count() is not None else "Unknown"
+        vars_str = str(dataset.get_variable_count())
+        distribution_lines = (
+            f"[bold cyan]API Endpoint:[/] [link={dataset.api_endpoint_url}]{dataset.api_endpoint_url}[/link]\n"
+            f"[bold cyan]CSV Download:[/] [link={dataset.csv_download_url}]{dataset.csv_download_url}[/link]\n"
+            f"[bold cyan]License:[/] {dataset.license}\n"
+            f"[bold cyan]Records:[/] {records_str}   [bold cyan]Variables:[/] {vars_str}\n"
+        )
+    else:
+        if dataset.file_download_url:
+            distribution_lines += (
+                f"[bold cyan]File Download:[/] [link={dataset.file_download_url}]{dataset.file_download_url}[/link]\n"
+            )
+        elif dataset.additional_access_points:
+            distribution_lines += f"[bold cyan]Access Points:[/] {len(dataset.additional_access_points)}\n"
+        distribution_lines += f"[bold cyan]License:[/] {dataset.license}\n"
+
     summary_text = (
         f"[bold cyan]Title:[/] {dataset.name}\n"
-        f"[bold cyan]ID:[/] {dataset.id}\n"
+        f"[bold cyan]ID:[/] {dataset.id}   [bold cyan]Asset Type:[/] {dataset.asset_type or 'unknown'}\n"
         f"[bold cyan]Portal:[/] {server_client.host}\n"
         f"[bold cyan]Landing Page:[/] [link={dataset.landing_page}]{dataset.landing_page}[/link]\n"
-        f"[bold cyan]API Endpoint:[/] [link={dataset.api_endpoint_url}]{dataset.api_endpoint_url}[/link]\n"
-        f"[bold cyan]CSV Download:[/] [link={dataset.csv_download_url}]{dataset.csv_download_url}[/link]\n"
-        f"[bold cyan]License:[/] {dataset.license}\n"
-        f"[bold cyan]Records:[/] {records_str}   [bold cyan]Variables:[/] {vars_str}\n"
+        f"{distribution_lines}"
         f"[bold cyan]Published:[/] {pub_date}   [bold cyan]Last Modified:[/] {mod_date}\n"
         f"[bold cyan]Tags:[/] {tags_str}\n\n"
         f"[bold cyan]Description:[/] {desc_str}"
     )
     panel = Panel(summary_text, title=f"Dataset: {dataset.name} ({dataset.id})", border_style="cyan")
+
+    if not dataset.is_tabular:
+        if out_path:
+            fc = Console(record=True, width=120)
+            fc.print(panel)
+            _write_or_print(fc.export_text(), out_path, "Dataset overview saved to:")
+        else:
+            console.print(panel)
+        return
 
     table = Table(title=f"Columns / Variables for {dataset.id}")
     table.add_column("#", style="dim", justify="right")
@@ -729,6 +775,12 @@ def list_variables(
         except Exception as e:
             console.print(f"[bold red]Error fetching dataset:[/] {e}")
             raise typer.Exit(code=1) from e
+
+    if not dataset.is_tabular:
+        console.print(
+            f"[bold yellow]Asset '{identifier}' has assetType '{dataset.asset_type}' and no tabular columns.[/]"
+        )
+        raise typer.Exit(code=1)
 
     exclude_hidden = not include_hidden
     exclude_computed = not include_computed and not include_hidden
@@ -1193,7 +1245,6 @@ def generate_code(
         try:
             try:
                 dataset = SocrataDataset(server=server_client, id=identifier)
-                code_text = dataset.get_code(target_env, options=code_options)
             except Exception:
                 code_text = render_code_template(
                     host=server_client.host,
@@ -1201,6 +1252,8 @@ def generate_code(
                     environment=target_env,
                     options=code_options,
                 )
+            else:
+                code_text = dataset.get_code(target_env, options=code_options)
         except Exception as e:
             console.print(f"[bold red]Code generation error:[/] {e}")
             raise typer.Exit(code=1) from e
@@ -1211,6 +1264,236 @@ def generate_code(
         _write_or_print(code_text, out_path, f"{target_env} script saved to:")
     else:
         typer.echo(code_text.rstrip("\n"))
+
+
+custom_fields_app = typer.Typer(
+    name="custom-fields",
+    help="Inspect, scan, and map Socrata portal custom fields.",
+    no_args_is_help=True,
+)
+app.add_typer(custom_fields_app, name="custom-fields")
+
+
+@custom_fields_app.command(name="concepts")
+def list_custom_field_concepts(
+    format: Annotated[OutputFormat, typer.Option("--format", "-f", help="Output format")] = OutputFormat.TABLE,
+    json_output: Annotated[bool, typer.Option("--json", help="Output as JSON")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown", "--md", help="Output as Markdown")] = False,
+    output: Annotated[str | None, typer.Option("--output", "-o", help="Write output to a file")] = None,
+    file: Annotated[Path | None, typer.Option("--file", help="Path to custom concepts.yaml")] = None,
+) -> None:
+    """List the top-level SKOS ConceptScheme for Socrata custom fields."""
+    scheme = load_concept_scheme(file)
+    effective_format = OutputFormat.JSON if json_output else (OutputFormat.MARKDOWN if markdown_output else format)
+    ext = (
+        "json"
+        if effective_format == OutputFormat.JSON
+        else ("md" if effective_format in (OutputFormat.MARKDOWN, OutputFormat.MD) else "txt")
+    )
+    out_path = _resolve_output_path(output, "custom-fields.concepts", ext)
+
+    if effective_format == OutputFormat.JSON:
+        json_str = scheme.model_dump_json(indent=2)
+        if out_path:
+            _write_or_print(json_str, out_path, "Concepts saved to:")
+        else:
+            console.print_json(json_str)
+        return
+
+    if effective_format in (OutputFormat.MARKDOWN, OutputFormat.MD):
+        md_lines = [
+            f"# {scheme.concept_scheme.pref_label}",
+            "",
+            "| Concept ID | Preferred Label | Broader | DCAT | CDIF | Croissant | DDI |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for c in scheme.concepts:
+            sm = c.standard_mappings
+            md_lines.append(
+                f"| `{c.id}` | {c.pref_label} | `{c.broader or '-'}` | "
+                f"`{sm.dcat or '-'}` | `{sm.cdif or '-'}` | `{sm.croissant or '-'}` | `{sm.ddi or '-'}` |"
+            )
+        _write_or_print("\n".join(md_lines), out_path, "Concepts saved to:")
+        return
+
+    table = Table(title=f"{scheme.concept_scheme.pref_label} ({len(scheme.concepts)} concepts)")
+    table.add_column("ID", style="cyan")
+    table.add_column("Preferred Label", style="green")
+    table.add_column("Broader", style="magenta")
+    table.add_column("DCAT", style="yellow")
+    table.add_column("CDIF", style="blue")
+    for c in scheme.concepts:
+        table.add_row(
+            c.id,
+            c.pref_label,
+            c.broader or "-",
+            c.standard_mappings.dcat or "-",
+            c.standard_mappings.cdif or "-",
+        )
+
+    if out_path:
+        fc = Console(record=True, width=140)
+        fc.print(table)
+        _write_or_print(fc.export_text(), out_path, "Concepts saved to:")
+    else:
+        console.print(table)
+
+
+@custom_fields_app.command(name="show")
+def show_server_custom_fields(
+    hostname: Annotated[str, typer.Argument(help="Socrata server hostname (e.g. data.sfgov.org)")],
+    format: Annotated[OutputFormat, typer.Option("--format", "-f", help="Output format")] = OutputFormat.TABLE,
+    json_output: Annotated[bool, typer.Option("--json", help="Output as JSON")] = False,
+    markdown_output: Annotated[bool, typer.Option("--markdown", "--md", help="Output as Markdown")] = False,
+    output: Annotated[str | None, typer.Option("--output", "-o", help="Write output to a file")] = None,
+    profiles_dir: Annotated[Path | None, typer.Option("--profiles-dir", help="Custom profiles directory")] = None,
+) -> None:
+    """Show the documented custom-field profile and SKOS mappings for a server."""
+    profile = load_server_profile(hostname, profiles_dir=profiles_dir)
+    if profile is None:
+        console.print(
+            f"[bold yellow]No custom-field profile found for {hostname}.[/] "
+            f"Run `socrata custom-fields scan {hostname} --save` to generate one."
+        )
+        raise typer.Exit(code=1)
+
+    effective_format = OutputFormat.JSON if json_output else (OutputFormat.MARKDOWN if markdown_output else format)
+    ext = (
+        "json"
+        if effective_format == OutputFormat.JSON
+        else ("md" if effective_format in (OutputFormat.MARKDOWN, OutputFormat.MD) else "txt")
+    )
+    out_path = _resolve_output_path(output, f"custom-fields.{hostname}", ext)
+
+    if effective_format == OutputFormat.JSON:
+        json_str = profile.model_dump_json(indent=2)
+        if out_path:
+            _write_or_print(json_str, out_path, "Server profile saved to:")
+        else:
+            console.print_json(json_str)
+        return
+
+    if effective_format in (OutputFormat.MARKDOWN, OutputFormat.MD):
+        md_lines = [
+            f"# Custom Fields Profile: {profile.hostname}",
+            "",
+            f"- **Sampled Datasets**: {profile.sampled_datasets}",
+            f"- **Custom Fields**: {len(profile.custom_fields)}",
+            "",
+            "| Section | Field | Count | Coverage | FAIR Concept | Relation |",
+            "|---|---|---:|---:|---|---|",
+        ]
+        for cf in profile.custom_fields:
+            concept_str = f"`{cf.mapping.concept}`" if cf.mapping else "-"
+            rel_str = cf.mapping.relation.value if cf.mapping else "-"
+            md_lines.append(
+                f"| {cf.section} | {cf.field} | {cf.dataset_count} | {cf.coverage_pct}% | {concept_str} | {rel_str} |"
+            )
+        _write_or_print("\n".join(md_lines), out_path, "Server profile saved to:")
+        return
+
+    table = Table(title=f"Custom Fields for {profile.hostname} ({len(profile.custom_fields)} fields)")
+    table.add_column("Section", style="cyan")
+    table.add_column("Field", style="green")
+    table.add_column("Count", justify="right")
+    table.add_column("Coverage", justify="right")
+    table.add_column("FAIR Concept", style="magenta")
+    table.add_column("Sample Values", style="dim")
+
+    for cf in profile.custom_fields:
+        concept_str = f"{cf.mapping.concept} ({cf.mapping.relation.value})" if cf.mapping else "-"
+        samples_str = "; ".join(cf.sample_values[:2])
+        if len(samples_str) > 60:
+            samples_str = samples_str[:57] + "..."
+        table.add_row(
+            cf.section,
+            cf.field,
+            str(cf.dataset_count),
+            f"{cf.coverage_pct}%",
+            concept_str,
+            samples_str or "-",
+        )
+
+    if out_path:
+        fc = Console(record=True, width=140)
+        fc.print(table)
+        _write_or_print(fc.export_text(), out_path, "Server profile saved to:")
+    else:
+        console.print(table)
+
+
+@custom_fields_app.command(name="scan")
+def scan_custom_fields_cmd(
+    hostname: Annotated[str | None, typer.Argument(help="Socrata server hostname to scan")] = None,
+    all_servers: Annotated[bool, typer.Option("--all", help="Scan all known servers from servers.yaml")] = False,
+    limit: Annotated[int, typer.Option("--limit", "-l", help="Sample datasets per server from Catalog API")] = 100,
+    max_views: Annotated[int, typer.Option("--max-views", help="Max View API fetches per server")] = 8,
+    workers: Annotated[int, typer.Option("--workers", help="Parallel worker threads for --all")] = 8,
+    save: Annotated[bool, typer.Option("--save", help="Save per-server YAML profile(s)")] = False,
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="Output directory for server profiles")] = Path(
+        "data/servers"
+    ),
+    markdown: Annotated[Path | None, typer.Option("--markdown", help="Write summary Markdown report path")] = None,
+    format: Annotated[OutputFormat, typer.Option("--format", "-f", help="Output format")] = OutputFormat.TABLE,
+) -> None:
+    """Live-scan Socrata portal(s) to discover and document custom fields."""
+    if not all_servers and not hostname:
+        console.print("[bold red]Error:[/] Provide a HOSTNAME or pass --all.")
+        raise typer.Exit(code=1)
+
+    scheme = load_concept_scheme()
+    profiles: list[ServerCustomFieldsProfile]
+    if all_servers:
+        with console.status(f"[bold green]Scanning {len(SERVERS)} known Socrata portals..."):
+            profiles = scan_known_servers(
+                sample_limit=limit,
+                max_view_fetches=max_views,
+                max_workers=workers,
+                scheme=scheme,
+            )
+    else:
+        assert hostname is not None
+        with console.status(f"[bold green]Scanning {hostname}..."):
+            profiles = [
+                scan_server_custom_fields(
+                    hostname,
+                    sample_limit=limit,
+                    max_view_fetches=max_views,
+                    scheme=scheme,
+                )
+            ]
+
+    if save:
+        pkg_servers_dir = Path(__file__).resolve().parent / "data" / "servers"
+        sync_pkg = out_dir.resolve() == (Path(__file__).resolve().parents[3] / "data" / "servers").resolve()
+        for prof in profiles:
+            save_server_profile(prof, out_dir)
+            if sync_pkg:
+                save_server_profile(prof, pkg_servers_dir)
+        console.print(f"[bold green]✓ Saved {len(profiles)} server profile(s) to[/] {out_dir}")
+
+    if markdown:
+        md_text = render_custom_fields_markdown(profiles, scheme)
+        markdown.parent.mkdir(parents=True, exist_ok=True)
+        markdown.write_text(md_text, encoding="utf-8")
+        console.print(f"[bold green]✓ Summary report saved to[/] {markdown}")
+
+    if format == OutputFormat.JSON:
+        payload = [p.model_dump(mode="json") for p in profiles]
+        console.print_json(json.dumps(payload, indent=2))
+        return
+
+    table = Table(title=f"Socrata Custom Fields Scan ({len(profiles)} portal(s))")
+    table.add_column("Hostname", style="cyan")
+    table.add_column("Status", style="green")
+    table.add_column("Sampled", justify="right")
+    table.add_column("Custom Fields", justify="right")
+    table.add_column("Mapped", justify="right")
+    for p in profiles:
+        status = "OK" if not p.scan_error else f"[red]{p.scan_error[:35]}[/red]"
+        mapped_cnt = sum(1 for f in p.custom_fields if f.mapping is not None)
+        table.add_row(p.hostname, status, str(p.sampled_datasets), str(len(p.custom_fields)), str(mapped_cnt))
+    console.print(table)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,99 @@
+hostname: data.energystar.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 53
+sampled_datasets: 53
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: common-core-bureau-code
+  section: Common Core
+  field: Bureau Code
+  catalog_key: Common-Core_Bureau-Code
+  pref_label: 'Common Core: Bureau Code'
+  dataset_count: 53
+  coverage_pct: 100.0
+  sample_values:
+  - 020:00
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 53
+  coverage_pct: 100.0
+  sample_values:
+  - certification@energystar.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 53
+  coverage_pct: 100.0
+  sample_values:
+  - EPA ENERGY STAR program
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-program-code
+  section: Common Core
+  field: Program Code
+  catalog_key: Common-Core_Program-Code
+  pref_label: 'Common Core: Program Code'
+  dataset_count: 53
+  coverage_pct: 100.0
+  sample_values:
+  - 020:033
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-publisher
+  section: Common Core
+  field: Publisher
+  catalog_key: Common-Core_Publisher
+  pref_label: 'Common Core: Publisher'
+  dataset_count: 53
+  coverage_pct: 100.0
+  sample_values:
+  - U.S. Environmental Protection Agency
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-license
+  section: Common Core
+  field: License
+  catalog_key: Common-Core_License
+  pref_label: 'Common Core: License'
+  dataset_count: 52
+  coverage_pct: 98.1
+  sample_values:
+  - https://edg.epa.gov/EPA_Data_License.html
+  mapping:
+    concept: license
+    relation: exactMatch
+    confidence: high
+    source: heuristic

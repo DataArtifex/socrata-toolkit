@@ -1,0 +1,143 @@
+hostname: data.sf.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:45+00:00'
+catalog_dataset_count: 673
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: department-metrics-publishing-department
+  section: Department Metrics
+  field: Publishing Department
+  catalog_key: Department-Metrics_Publishing-Department
+  pref_label: 'Department Metrics: Publishing Department'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Municipal Transportation Agency
+  - Emergency Management
+  - Public Works
+  - Technology
+  - GSA - City Administrator's Office
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-details-data-change-frequency
+  section: Publishing Details
+  field: Data change frequency
+  catalog_key: Publishing-Details_Data-change-frequency
+  pref_label: 'Publishing Details: Data change frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Daily
+  - Multiple times per hour
+  - As needed
+  - Hourly
+  - Monthly
+  mapping:
+    concept: data_change_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-details-publishing-frequency
+  section: Publishing Details
+  field: Publishing frequency
+  catalog_key: Publishing-Details_Publishing-frequency
+  pref_label: 'Publishing Details: Publishing frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Daily
+  - Multiple times per hour
+  - Weekly
+  - Hourly
+  - As needed
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: internal-management-inventory-id
+  section: Internal Management
+  field: Inventory ID
+  catalog_key: Internal-Management_Inventory-ID
+  pref_label: 'Internal Management: Inventory ID'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - MTA-0059
+  - DEM-0010
+  - DPW-0059
+  - TIS-0112
+  - TIS-0006
+  mapping:
+    concept: alternate_identifier
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: detailed-descriptive-geographic-unit
+  section: Detailed Descriptive
+  field: Geographic unit
+  catalog_key: Detailed-Descriptive_Geographic-unit
+  pref_label: 'Detailed Descriptive: Geographic unit'
+  dataset_count: 39
+  coverage_pct: 39.0
+  sample_values:
+  - Intersection or street segment
+  - Street address
+  - Parcel (block/lot)
+  - Other
+  - Latitude/longitude
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-details-geographic-unit
+  section: Publishing Details
+  field: Geographic unit
+  catalog_key: Publishing-Details_Geographic-unit
+  pref_label: 'Publishing Details: Geographic unit'
+  dataset_count: 32
+  coverage_pct: 32.0
+  sample_values:
+  - Latitude/longitude
+  - Not applicable
+  - Intersection or street segment
+  - Street address
+  - Parcel (block/lot)
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: geospatial-api-pre-release-enabled
+  section: Geospatial API Pre-release
+  field: Enabled
+  catalog_key: Geospatial-API-Pre-release_Enabled
+  pref_label: 'Geospatial API Pre-release: Enabled'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - 'true'
+  mapping: null
+- id: publishing-details-is-self-service
+  section: Publishing Details
+  field: Is self-service
+  catalog_key: Publishing-Details_Is-self-service
+  pref_label: 'Publishing Details: Is self-service'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 'Yes'
+  mapping: null

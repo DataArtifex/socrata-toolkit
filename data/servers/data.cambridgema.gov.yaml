@@ -1,0 +1,95 @@
+hostname: data.cambridgema.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:26+00:00'
+catalog_dataset_count: 291
+sampled_datasets: 100
+resolved_views: 3
+scan_error: null
+custom_fields:
+- id: maintenance-plan-estimated-update-frequency
+  section: Maintenance Plan
+  field: Estimated Update Frequency
+  catalog_key: Maintenance-Plan_Estimated-Update-Frequency
+  pref_label: 'Maintenance Plan: Estimated Update Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Weekly
+  - Daily
+  - Monthly
+  - As Needed
+  - Historical Data
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: civic-innovation-problem-statements-related-to-this-data
+  section: Civic Innovation
+  field: Problem Statements Related to this Data
+  catalog_key: Civic-Innovation_Problem-Statements-Related-to-this-Data
+  pref_label: 'Civic Innovation: Problem Statements Related to this Data'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - How are tobacco shops geographically distributed within the city of Cambridge?
+  - Are tents being used primarily for public purposes or private purposes?
+  - How are business outside of Cambridge having an impact on the local economy?
+  - How are swimming pools in the city of Cambridge adhering to environmentally sound
+    practices?
+  - What can the dataset suggest about the costs and benefits of implementing solar
+    power?
+  mapping: null
+- id: specific-limitations-limitations
+  section: Specific Limitations
+  field: Limitations
+  catalog_key: Specific-Limitations_Limitations
+  pref_label: 'Specific Limitations: Limitations'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Personal contact information for short-term rental operators is not available.
+    This dataset only contains records from c
+  - Only completed applications are listed in this dataset.
+  - This is not an exhaustive list of civic innovation challenges, nor of datasets
+    that might be useful for civic innovation
+  - Entries involving no motorists, bicyclists or pedestrians are most commonly hit
+    and run crashes involving unoccupied veh
+  - Cases here represent only those instances where a city inspector found evidence
+    of a violation.
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: maintenance-plan-maintenance-plan-details
+  section: Maintenance Plan
+  field: Maintenance Plan Details
+  catalog_key: Maintenance-Plan_Maintenance-Plan-Details
+  pref_label: 'Maintenance Plan: Maintenance Plan Details'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - ETL from viewpoint
+  - Data is updated most weekdays
+  - Logs are typically updated M-F for the previous business day(s)
+  - Weekly checks for approximately monthly underlying data updates.
+  - Street sweeping schedule is updated annually.
+  mapping: null
+- id: data-provenance-data-origins
+  section: Data Provenance
+  field: Data Origins
+  catalog_key: Data-Provenance_Data-Origins
+  pref_label: 'Data Provenance: Data Origins'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Modern Pest (contractor)
+  mapping: null

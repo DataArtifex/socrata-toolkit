@@ -1,0 +1,25 @@
+hostname: data.vermont.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:18+00:00'
+catalog_dataset_count: 174
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: data-bytes
+  section: Data
+  field: Bytes
+  catalog_key: Data_Bytes
+  pref_label: 'Data: Bytes'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - 130 MB
+  mapping: null

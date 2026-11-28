@@ -719,10 +719,7 @@ class CdifGenerator:
         max_codes: int = 20,
     ) -> CdifDataDescriptionDataset:
         """Build a CDIF Data Description profile model (``CdifDataDescriptionDataset``)."""
-        if not dataset.is_tabular:
-            raise ValueError(
-                f"CDIF Data Description profile requires a tabular dataset; got assetType={dataset.asset_type!r}."
-            )
+        dataset.require_tabular("CDIF Data Description profile")
         kwargs = self._build_dataset_common_kwargs(dataset, CDIF_DATA_DESCRIPTION_PROFILE_URI)
         variables = dataset.get_variables(
             exclude_hidden=not include_computed,

@@ -1,0 +1,162 @@
+hostname: datos.gov.co
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:52+00:00'
+catalog_dataset_count: 8480
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: informaci-n-de-datos-cobertura-geogr-fica
+  section: Información de Datos
+  field: Cobertura Geográfica
+  catalog_key: Información-de-Datos_Cobertura-Geográfica
+  pref_label: 'Información de Datos: Cobertura Geográfica'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Nacional
+  - Municipal
+  - Departamental
+  mapping: null
+- id: informaci-n-de-datos-idioma
+  section: Información de Datos
+  field: Idioma
+  catalog_key: Información-de-Datos_Idioma
+  pref_label: 'Información de Datos: Idioma'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Español
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: informaci-n-de-la-entidad-departamento
+  section: Información de la Entidad
+  field: Departamento
+  catalog_key: Información-de-la-Entidad_Departamento
+  pref_label: 'Información de la Entidad: Departamento'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Bogotá D.C.
+  - Santander
+  - Risaralda
+  - Antioquia
+  - Cauca
+  mapping: null
+- id: informaci-n-de-la-entidad-divipola-municipio
+  section: Información de la Entidad
+  field: DIVIPOLA Municipio
+  catalog_key: Información-de-la-Entidad_DIVIPOLA-Municipio
+  pref_label: 'Información de la Entidad: DIVIPOLA Municipio'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - '11001'
+  - '68001'
+  - '66170'
+  - '5142'
+  - '19001'
+  mapping: null
+- id: informaci-n-de-la-entidad-municipio
+  section: Información de la Entidad
+  field: Municipio
+  catalog_key: Información-de-la-Entidad_Municipio
+  pref_label: 'Información de la Entidad: Municipio'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Bogotá D.C.
+  - Bucaramanga
+  - Dosquebradas
+  - Caracolí
+  - Popayán
+  mapping: null
+- id: informaci-n-de-la-entidad-nombre-de-la-entidad
+  section: Información de la Entidad
+  field: Nombre de la Entidad
+  catalog_key: Información-de-la-Entidad_Nombre-de-la-Entidad
+  pref_label: 'Información de la Entidad: Nombre de la Entidad'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Instituto de Hidrología, Meteorología y Estudios Ambientales - IDEAM, Bogotá D.C.
+  - Departamento Nacional de Planeación - DNP, Bogotá D.C.
+  - Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, Bogotá D.C.
+  - Ministerio de Minas y Energía - MinEnergía, Bogotá D.C.
+  - Procuraduría General de la Nación - PGN, Bogotá D.C.
+  mapping: null
+- id: informaci-n-de-la-entidad-orden
+  section: Información de la Entidad
+  field: Orden
+  catalog_key: Información-de-la-Entidad_Orden
+  pref_label: 'Información de la Entidad: Orden'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Nacional
+  - Territorial
+  mapping: null
+- id: informaci-n-de-datos-frecuencia-de-actualizaci-n
+  section: Información de Datos
+  field: Frecuencia de Actualización
+  catalog_key: Información-de-Datos_Frecuencia-de-Actualización
+  pref_label: 'Información de Datos: Frecuencia de Actualización'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Diaria
+  - Mensual
+  - Semanal
+  - Anual
+  - Trimestral
+  mapping: null
+- id: informaci-n-de-la-entidad-sector
+  section: Información de la Entidad
+  field: Sector
+  catalog_key: Información-de-la-Entidad_Sector
+  pref_label: 'Información de la Entidad: Sector'
+  dataset_count: 97
+  coverage_pct: 97.0
+  sample_values:
+  - Ambiente y Desarrollo Sostenible
+  - Planeación
+  - Minas y Energía
+  - Organismos de Control
+  - Justicia y Derecho
+  mapping: null
+- id: informaci-n-de-la-entidad-rea-o-dependencia
+  section: Información de la Entidad
+  field: Área o dependencia
+  catalog_key: Información-de-la-Entidad_Área-o-dependencia
+  pref_label: 'Información de la Entidad: Área o dependencia'
+  dataset_count: 56
+  coverage_pct: 56.0
+  sample_values:
+  - Subdirección de Meteorología
+  - Subdirección de Banco de Programas y Proyectos de Inversión Nacional
+  - Subdirección
+  - Subdirección de Información y
+  - Subdirección de I
+  mapping: null
+- id: informaci-n-de-datos-fecha-de-corte-de-los-datos
+  section: Información de Datos
+  field: Fecha de corte de los datos
+  catalog_key: Información-de-Datos_Fecha-de-corte-de-los-datos
+  pref_label: 'Información de Datos: Fecha de corte de los datos'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - 26 de noviembre de 2026
+  - 15 de noviembre de 2026
+  - 31 de marzo de 2026
+  mapping: null

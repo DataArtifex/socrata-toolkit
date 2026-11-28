@@ -1,0 +1,117 @@
+hostname: open.piercecountywa.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:42+00:00'
+catalog_dataset_count: 887
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: publishing-dataset-start-year
+  section: Publishing
+  field: Dataset Start Year
+  catalog_key: Publishing_Dataset-Start-Year
+  pref_label: 'Publishing: Dataset Start Year'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - '2018'
+  - NA
+  - '2013'
+  - '2014'
+  - '2019'
+  mapping: null
+- id: publishing-department
+  section: Publishing
+  field: Department
+  catalog_key: Publishing_Department
+  pref_label: 'Publishing: Department'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Finance
+  - Planning and Public Works
+  - Human Services
+  - Emergency Management
+  - Human Resources
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-terms-of-use
+  section: Publishing
+  field: Terms of Use
+  catalog_key: Publishing_Terms-of-Use
+  pref_label: 'Publishing: Terms of Use'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - https://internal.open.piercecountywa.gov/stories/s/t3r8-e9ff
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-update-frequency
+  section: Publishing
+  field: Update Frequency
+  catalog_key: Publishing_Update-Frequency
+  pref_label: 'Publishing: Update Frequency'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Monthly
+  - Ad Hoc/One-time
+  - Quarterly
+  - Annually
+  - Weekly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-strategic-objective
+  section: Publishing
+  field: Strategic Objective
+  catalog_key: Publishing_Strategic-Objective
+  pref_label: 'Publishing: Strategic Objective'
+  dataset_count: 70
+  coverage_pct: 70.0
+  sample_values:
+  - Accountability for Results
+  - Jobs and Entrepreneurship
+  - Safer Communities
+  - Better Behavioral Health
+  - Greater Accountability for Results
+  mapping: null
+- id: publishing-priority-areas
+  section: Publishing
+  field: Priority Areas
+  catalog_key: Publishing_Priority-Areas
+  pref_label: 'Publishing: Priority Areas'
+  dataset_count: 69
+  coverage_pct: 69.0
+  sample_values:
+  - Effective Government
+  - Entrepreneurial Climate
+  - Vibrant Communities
+  - Communities That Are Safe for All
+  mapping: null
+- id: data-procedure-dataset-start-year
+  section: Data Procedure
+  field: Dataset Start Year
+  catalog_key: Data-Procedure_Dataset-Start-Year
+  pref_label: 'Data Procedure: Dataset Start Year'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - '2014'
+  - '2015'
+  mapping: null

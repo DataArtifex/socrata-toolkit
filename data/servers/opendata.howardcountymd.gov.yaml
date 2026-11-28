@@ -1,0 +1,83 @@
+hostname: opendata.howardcountymd.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:31+00:00'
+catalog_dataset_count: 125
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: additional-metadata-frequency
+  section: Additional Metadata
+  field: Frequency
+  catalog_key: Additional-Metadata_Frequency
+  pref_label: 'Additional Metadata: Frequency'
+  dataset_count: 31
+  coverage_pct: 31.0
+  sample_values:
+  - Monthly
+  - Yearly
+  - Annually
+  - Semi-Annually
+  - Quarterly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: additional-metadata-publisher
+  section: Additional Metadata
+  field: Publisher
+  catalog_key: Additional-Metadata_Publisher
+  pref_label: 'Additional Metadata: Publisher'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - Howard County, Maryland
+  - Howard County, MD
+  - Howard County, MD.
+  - Department of Community Resources and Services
+  - Howard County Government
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-metadata-contributor
+  section: Additional Metadata
+  field: Contributor
+  catalog_key: Additional-Metadata_Contributor
+  pref_label: 'Additional Metadata: Contributor'
+  dataset_count: 27
+  coverage_pct: 27.0
+  sample_values:
+  - Department of Public Works
+  - Department of Inspections, Licenses & Permits
+  - Police Department
+  - County Administration
+  - Vital Statistics Administration, Maryland Department of Health
+  mapping: null
+- id: additional-metadata-coverage
+  section: Additional Metadata
+  field: Coverage
+  catalog_key: Additional-Metadata_Coverage
+  pref_label: 'Additional Metadata: Coverage'
+  dataset_count: 27
+  coverage_pct: 27.0
+  sample_values:
+  - January 2015 - Present
+  - 2010 - Present
+  - Current
+  - 2015-Current
+  - 2014-2020
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic

@@ -1,0 +1,143 @@
+hostname: data.bts.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 153
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: common-core-3-bureau-code
+  section: Common Core 3
+  field: Bureau Code
+  catalog_key: Common-Core-3_Bureau-Code
+  pref_label: 'Common Core 3: Bureau Code'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - 021:00
+  - 021:04
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-email
+  section: Common Core 3
+  field: Contact Email
+  catalog_key: Common-Core-3_Contact-Email
+  pref_label: 'Common Core 3: Contact Email'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - bts@dot.gov
+  - btsborder@dot.gov
+  - BTSAviationFacts@dot.gov
+  - btsstatestats@dot.gov
+  - btsaviationfacts@dot.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-name
+  section: Common Core 3
+  field: Contact Name
+  catalog_key: Common-Core-3_Contact-Name
+  pref_label: 'Common Core 3: Contact Name'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Bureau of Transportation Statistics
+  - BTS Border Crossing Program
+  - BTS Aviation Facts and Figures Program
+  - BTS Monthly Transportation Statistics Program
+  - BTS Aviation Facts and Figures
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-language
+  section: Common Core 3
+  field: Language
+  catalog_key: Common-Core-3_Language
+  pref_label: 'Common Core 3: Language'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - en-US
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-program-code
+  section: Common Core 3
+  field: Program Code
+  catalog_key: Common-Core-3_Program-Code
+  pref_label: 'Common Core 3: Program Code'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - 021:053
+  - 021:000
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-publisher
+  section: Common Core 3
+  field: Publisher
+  catalog_key: Common-Core-3_Publisher
+  pref_label: 'Common Core 3: Publisher'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Bureau of Transportation Statistics
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-public-access-level
+  section: Common Core 3
+  field: Public Access Level
+  catalog_key: Common-Core-3_Public-Access-Level
+  pref_label: 'Common Core 3: Public Access Level'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-phone
+  section: Common Core
+  field: Phone
+  catalog_key: Common-Core_Phone
+  pref_label: 'Common Core: Phone'
+  dataset_count: 9
+  coverage_pct: 9.0
+  sample_values:
+  - 202-366-DATA(3282)
+  mapping: null
+- id: common-core-3-restriction-status
+  section: Common Core 3
+  field: Restriction Status
+  catalog_key: Common-Core-3_Restriction-Status
+  pref_label: 'Common Core 3: Restriction Status'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Public
+  mapping: null

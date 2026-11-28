@@ -1,0 +1,69 @@
+hostname: data.brla.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:21+00:00'
+catalog_dataset_count: 240
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: dataset-information-source-department
+  section: Dataset Information
+  field: Source Department
+  catalog_key: Dataset-Information_Source-Department
+  pref_label: 'Dataset Information: Source Department'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Police Department
+  - Public Works
+  - Information Services
+  - Purchasing
+  - Animal Control and Rescue Center
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-update-frequency
+  section: Dataset Information
+  field: Update Frequency
+  catalog_key: Dataset-Information_Update-Frequency
+  pref_label: 'Dataset Information: Update Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Weekly
+  - Daily
+  - Periodically
+  - Monthly
+  - Quarterly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-data-dictionary
+  section: Dataset Information
+  field: Data Dictionary
+  catalog_key: Dataset-Information_Data-Dictionary
+  pref_label: 'Dataset Information: Data Dictionary'
+  dataset_count: 64
+  coverage_pct: 64.0
+  sample_values:
+  - https://city.brla.gov/gis/metadata/ROAD_CLOSURE.html
+  - https://city.brla.gov/gis/metadata/JURISDICTION.html
+  - https://city.brla.gov/gis/metadata/SUBJECT_PROPERTY.html
+  - https://city.brla.gov/gis/metadata/SEWER_GREASE_TRAP.html
+  - https://city.brla.gov/gis/metadata/ECONOMIC_TIF_DISTRICT.html
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic

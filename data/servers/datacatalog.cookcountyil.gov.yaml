@@ -1,0 +1,277 @@
+hostname: datacatalog.cookcountyil.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:28+00:00'
+catalog_dataset_count: 533
+sampled_datasets: 100
+resolved_views: 4
+scan_error: null
+custom_fields:
+- id: publishing-details-publishing-frequency
+  section: Publishing Details
+  field: Publishing frequency
+  catalog_key: Publishing-Details_Publishing-frequency
+  pref_label: 'Publishing Details: Publishing frequency'
+  dataset_count: 68
+  coverage_pct: 68.0
+  sample_values:
+  - Daily
+  - As needed
+  - Bi-weekly
+  - Weekly
+  - Quarterly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-publishing-department
+  section: Department
+  field: Publishing Department
+  catalog_key: Department_Publishing-Department
+  pref_label: 'Department: Publishing Department'
+  dataset_count: 66
+  coverage_pct: 66.0
+  sample_values:
+  - Bureau of Technology Geographic Information Services
+  - Cook County Medical Examiner
+  - Data Department
+  - Medical Examiner
+  - Bureau of Technology Data Services
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publishing-details-data-change-frequency
+  section: Publishing Details
+  field: Data change frequency
+  catalog_key: Publishing-Details_Data-change-frequency
+  pref_label: 'Publishing Details: Data change frequency'
+  dataset_count: 61
+  coverage_pct: 61.0
+  sample_values:
+  - Streaming
+  - As needed
+  - Bi-weekly
+  - Bi-annually
+  - Annually
+  mapping:
+    concept: data_change_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: metadata-update-frequency
+  section: Metadata
+  field: Update Frequency
+  catalog_key: Metadata_Update-Frequency
+  pref_label: 'Metadata: Update Frequency'
+  dataset_count: 51
+  coverage_pct: 51.0
+  sample_values:
+  - As Needed
+  - Yearly
+  - Quarterly
+  - Monthly
+  - No updates
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: detailed-descriptive-geographic-unit
+  section: Detailed Descriptive
+  field: Geographic unit
+  catalog_key: Detailed-Descriptive_Geographic-unit
+  pref_label: 'Detailed Descriptive: Geographic unit'
+  dataset_count: 31
+  coverage_pct: 31.0
+  sample_values:
+  - Street Address
+  - Parcel
+  - Not applicable
+  - Other
+  - Neighborhood
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: detailed-descriptive-geographic-coverage
+  section: Detailed Descriptive
+  field: Geographic coverage
+  catalog_key: Detailed-Descriptive_Geographic-coverage
+  pref_label: 'Detailed Descriptive: Geographic coverage'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - Countywide
+  - Cook County without City of Chicago
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: detailed-descriptive-temporal-coverage
+  section: Detailed Descriptive
+  field: Temporal coverage
+  catalog_key: Detailed-Descriptive_Temporal-coverage
+  pref_label: 'Detailed Descriptive: Temporal coverage'
+  dataset_count: 24
+  coverage_pct: 24.0
+  sample_values:
+  - August 2014 - Present
+  - 1999-Present
+  - 2020-present
+  - 2025-present
+  - 2015-present
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: source-details-source-system
+  section: Source Details
+  field: Source System
+  catalog_key: Source-Details_Source-System
+  pref_label: 'Source Details: Source System'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - iasWorld
+  - iasWorld, Smartfile
+  - iasWorld, Various County and 3rd-Party Data
+  - Heights Crematory records
+  - iasWorld, Various 3rd-Party Data, CCAO Commercial Valuations Department
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: detailed-descriptive-ordinance
+  section: Detailed Descriptive
+  field: Ordinance
+  catalog_key: Detailed-Descriptive_Ordinance
+  pref_label: 'Detailed Descriptive: Ordinance'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - Sec. 38-118
+  - Sec. 30-828; Sec. 30-858
+  - Sec. 30-392
+  - Section 30-548; Section 30-561
+  - Sec. 2-585. - Limitations of contributions to candidates and elected officials.
+  mapping: null
+- id: detailed-descriptive-ordinance-link
+  section: Detailed Descriptive
+  field: Ordinance Link
+  catalog_key: Detailed-Descriptive_Ordinance-Link
+  pref_label: 'Detailed Descriptive: Ordinance Link'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - https://library.municode.com/il/cook_county/codes/code_of_ordinances?nodeId=PTIGEOR_CH38HEHUSE_ARTVIMEEX_DIV1GE_S38-118D
+  - 'CCDD: https://library.municode.com/il/cook_county/codes/code_of_ordinances?nodeId=PTIGEOR_CH30EN_ARTVISOWARE_DIV3SOWAFA_'
+  - https://library.municode.com/il/cook_county/codes/code_of_ordinances?nodeId=PTIGEOR_CH30EN_ARTIIIAI_DIV2AIPO_SDIISMPAMA_
+  - 'Asbestos: https://library.municode.com/il/cook_county/codes/code_of_ordinances?nodeId=PTIGEOR_CH30EN_ARTVASRESU_DIV1AS_S'
+  - https://library.municode.com/il/cook_county/codes/code_of_ordinances?nodeId=PTIGEOR_CH2AD_ARTVIIET_DIV2COETCO_SDIICOETCO
+  mapping: null
+- id: detailed-descriptive-data-notes
+  section: Detailed Descriptive
+  field: Data notes
+  catalog_key: Detailed-Descriptive_Data-notes
+  pref_label: 'Detailed Descriptive: Data notes'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - Facility and Building are notated separately because one facility may contain
+    many buildings (each of which requires the
+  - Values are assessed, not market.
+  - 'Detailed MBE/WBE Codes: African American = 6 or AA; Caucasian Female = 7 or CF;
+    Asian (or Asian American/Pacific Islande'
+  - All rows will have an IDOT District of 1 (located in northeastern Illinois and
+    including Cook County). We have chosen to
+  - Source data does not differentiate between gender and sex assigned at birth. For
+    clarity and brevity, metadata descripti
+  mapping: null
+- id: detailed-descriptive-ordinance-text
+  section: Detailed Descriptive
+  field: Ordinance Text
+  catalog_key: Detailed-Descriptive_Ordinance-Text
+  pref_label: 'Detailed Descriptive: Ordinance Text'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 'As of July 1, 2014, no person shall engage in the business of operating a clean
+    construction and demolition debris fill '
+  - A temporary reprocessing activities permit shall be required for the reprocessing,
+    storage, transport and/or final usage
+  - An asbestos removal permit shall be required for all activities including, but
+    not limited to, the cutting, trimming, fi
+  - 'The Auditor shall follow up on audit recommendations as practical to determine
+    if corrective action has been taken. The '
+  mapping: null
+- id: metadata-dataset-owner
+  section: Metadata
+  field: Dataset Owner
+  catalog_key: Metadata_Dataset-Owner
+  pref_label: 'Metadata: Dataset Owner'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Performance Management Office
+  mapping: null
+- id: metadata-dataset-source
+  section: Metadata
+  field: Dataset Source
+  catalog_key: Metadata_Dataset-Source
+  pref_label: 'Metadata: Dataset Source'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Various Offices and Elected Officials
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: metadata-dataset-update-frequency
+  section: Metadata
+  field: Dataset Update Frequency
+  catalog_key: Metadata_Dataset-Update-Frequency
+  pref_label: 'Metadata: Dataset Update Frequency'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Quarterly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: metadata-frequency-of-data
+  section: Metadata
+  field: Frequency of Data
+  catalog_key: Metadata_Frequency-of-Data
+  pref_label: 'Metadata: Frequency of Data'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Quarterly
+  mapping: null
+- id: test-dept
+  section: Test
+  field: dept
+  catalog_key: Test_dept
+  pref_label: 'Test: dept'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - iasWorld, Various 3rd-Party Data
+  mapping: null

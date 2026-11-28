@@ -1,0 +1,125 @@
+hostname: data.smcgov.org
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:45+00:00'
+catalog_dataset_count: 488
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: departments-department
+  section: Departments
+  field: Department
+  catalog_key: Departments_Department
+  pref_label: 'Departments: Department'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Human Resources
+  - County Managers Office
+  - Health System
+  - Emergency Management
+  - District Attorney
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: shared-vision-2025-category
+  section: Shared Vision 2025
+  field: Category
+  catalog_key: Shared-Vision-2025_Category
+  pref_label: 'Shared Vision 2025: Category'
+  dataset_count: 38
+  coverage_pct: 38.0
+  sample_values:
+  - Collaborative Community
+  - Healthy and Safe Community
+  - Environmentally Conscious Community
+  - Livable Community
+  mapping: null
+- id: dimensions-temporal
+  section: Dimensions
+  field: Temporal
+  catalog_key: Dimensions_Temporal
+  pref_label: 'Dimensions: Temporal'
+  dataset_count: 31
+  coverage_pct: 31.0
+  sample_values:
+  - 20150531 -
+  - 2016 -
+  - 2012 - 2025
+  - 2011 -
+  - '2014'
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dimensions-spatial
+  section: Dimensions
+  field: Spatial
+  catalog_key: Dimensions_Spatial
+  pref_label: 'Dimensions: Spatial'
+  dataset_count: 21
+  coverage_pct: 21.0
+  sample_values:
+  - 37.813722, -122.572911 37.081677, -121.987989
+  - 37.705670, -122.602051 37.428821, -122.145483
+  - 37.734806, -122.561730 37.092460, -122.101200
+  - -122.540683,37.020795 -121.867684,37.694280
+  - 37.627219, -122.649672 37.114591, -122.106586
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: updates-update-period
+  section: Updates
+  field: Update period
+  catalog_key: Updates_Update-period
+  pref_label: 'Updates: Update period'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - Daily
+  - Annually
+  - Quarterly
+  mapping: null
+- id: performance-management-benchmark-met
+  section: Performance Management
+  field: Benchmark met
+  catalog_key: Performance-Management_Benchmark-met
+  pref_label: 'Performance Management: Benchmark met'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: performance-management-target-met
+  section: Performance Management
+  field: Target met
+  catalog_key: Performance-Management_Target-met
+  pref_label: 'Performance Management: Target met'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 'Yes'
+  mapping: null
+- id: performance-management-measure-id
+  section: Performance Management
+  field: Measure ID
+  catalog_key: Performance-Management_Measure-ID
+  pref_label: 'Performance Management: Measure ID'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - New
+  mapping: null

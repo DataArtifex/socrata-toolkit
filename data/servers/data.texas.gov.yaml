@@ -1,0 +1,103 @@
+hostname: data.texas.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:13+00:00'
+catalog_dataset_count: 814
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: dataset-category-agency
+  section: Dataset Category
+  field: Agency
+  catalog_key: Dataset-Category_Agency
+  pref_label: 'Dataset Category: Agency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Texas Alcoholic Beverage Commission
+  - Texas Department of Agriculture
+  - Texas Real Estate Commission
+  - Collin Central Appraisal District
+  - Texas Department of Insurance
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-category-category-tile
+  section: Dataset Category
+  field: Category Tile
+  catalog_key: Dataset-Category_Category-Tile
+  pref_label: 'Dataset Category: Category Tile'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Government and Taxes
+  - Agriculture
+  - Permits and Licensing
+  - Business and Economy
+  - Social Services
+  mapping: null
+- id: publishing-information-update-frequency
+  section: Publishing Information
+  field: Update Frequency
+  catalog_key: Publishing-Information_Update-Frequency
+  pref_label: 'Publishing Information: Update Frequency'
+  dataset_count: 56
+  coverage_pct: 56.0
+  sample_values:
+  - Daily
+  - Weekly
+  - Multiple per day
+  - Monthly
+  - Semiannually
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: microsite-tags
+  section: Microsite
+  field: Tags
+  catalog_key: Microsite_Tags
+  pref_label: 'Microsite: Tags'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - Social Services
+  - Government and Taxes
+  - Business and Economy
+  mapping: null
+- id: publishing-information-publishing-notes
+  section: Publishing Information
+  field: Publishing Notes
+  catalog_key: Publishing-Information_Publishing-Notes
+  pref_label: 'Publishing Information: Publishing Notes'
+  dataset_count: 9
+  coverage_pct: 9.0
+  sample_values:
+  - Updates will end after 90 days from end of the program year.
+  - Daily updates will end 90 days after the close of the program year, after which
+    this dataset will remain published but w
+  - Data ranges from the current Fiscal Year to the 5 Fiscal Years prior, which begin
+    on September 1 and end on August 31.
+  - Data ranges from January 1, 2000 to present.
+  - 'Updated: Monday-Friday, excluding holidays, after 4pm Central'
+  mapping: null
+- id: microsite-microsite
+  section: Microsite
+  field: Microsite
+  catalog_key: Microsite_Microsite
+  pref_label: 'Microsite: Microsite'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Texas Comptroller of Public Accounts
+  mapping: null

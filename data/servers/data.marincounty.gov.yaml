@@ -1,0 +1,191 @@
+hostname: data.marincounty.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:36+00:00'
+catalog_dataset_count: 40
+sampled_datasets: 40
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: dataset-information-data-source
+  section: Dataset Information
+  field: Data Source
+  catalog_key: Dataset-Information_Data-Source
+  pref_label: 'Dataset Information: Data Source'
+  dataset_count: 40
+  coverage_pct: 100.0
+  sample_values:
+  - SQL Database
+  - Spreadsheet, CSV
+  - 'Report: PDF, Other Electronic'
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-information-department
+  section: Dataset Information
+  field: Department
+  catalog_key: Dataset-Information_Department
+  pref_label: 'Dataset Information: Department'
+  dataset_count: 40
+  coverage_pct: 100.0
+  sample_values:
+  - County Sheriff
+  - Community Development
+  - County Counsel
+  - Parks and Open Space
+  - Treasurer-Tax Collector
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-update-frequency
+  section: Dataset Information
+  field: Update Frequency
+  catalog_key: Dataset-Information_Update-Frequency
+  pref_label: 'Dataset Information: Update Frequency'
+  dataset_count: 40
+  coverage_pct: 100.0
+  sample_values:
+  - Every Few Hours
+  - Weekly
+  - Daily
+  - Monthly
+  - Yearly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-geographic-coverage
+  section: Dataset Information
+  field: Geographic Coverage
+  catalog_key: Dataset-Information_Geographic-Coverage
+  pref_label: 'Dataset Information: Geographic Coverage'
+  dataset_count: 16
+  coverage_pct: 40.0
+  sample_values:
+  - Other
+  - Countywide
+  - Other Area(s) in County
+  - Unincorporated Areas Only
+  - Not Applicable
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: internal-public-access-level
+  section: 'Internal:'
+  field: Public Access Level
+  catalog_key: Internal:_Public-Access-Level
+  pref_label: 'Internal:: Public Access Level'
+  dataset_count: 12
+  coverage_pct: 30.0
+  sample_values:
+  - Public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-geographic-granularity
+  section: Dataset Information
+  field: Geographic Granularity
+  catalog_key: Dataset-Information_Geographic-Granularity
+  pref_label: 'Dataset Information: Geographic Granularity'
+  dataset_count: 8
+  coverage_pct: 20.0
+  sample_values:
+  - Street Address
+  - Other
+  - Latitude/Longitude
+  - Not Applicable
+  - Census Tract
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-related-documents
+  section: Dataset Information
+  field: Related Documents
+  catalog_key: Dataset-Information_Related-Documents
+  pref_label: 'Dataset Information: Related Documents'
+  dataset_count: 3
+  coverage_pct: 7.5
+  sample_values:
+  - https://data.census.gov/cedsci/table?q=DP03&g=0500000US06041&tid=ACSDP1Y2018.DP03
+  - https://data.census.gov/cedsci/table?q=B19083&g=0500000US06041&tid=ACSDT1Y2018.B19083,
+    https://data.census.gov/cedsci/ta
+  - BOS letters.
+  mapping: null
+- id: dataset-information-data-notes
+  section: Dataset Information
+  field: Data Notes
+  catalog_key: Dataset-Information_Data-Notes
+  pref_label: 'Dataset Information: Data Notes'
+  dataset_count: 2
+  coverage_pct: 5.0
+  sample_values:
+  - Updated May through September only.  Then a splash page on Cty website.
+  - CSV's currently compiled from MUNIS reports.
+  mapping: null
+- id: internal-endpoint-api-read
+  section: 'Internal:'
+  field: Endpoint, API Read
+  catalog_key: Internal:_Endpoint,-API-Read
+  pref_label: 'Internal:: Endpoint, API Read'
+  dataset_count: 2
+  coverage_pct: 5.0
+  sample_values:
+  - tbd
+  - mw3d-ud6d
+  mapping: null
+- id: internal-endpoint-api-write
+  section: 'Internal:'
+  field: Endpoint, API Write
+  catalog_key: Internal:_Endpoint,-API-Write
+  pref_label: 'Internal:: Endpoint, API Write'
+  dataset_count: 2
+  coverage_pct: 5.0
+  sample_values:
+  - tbd
+  - rp6f-b7dy
+  mapping: null
+- id: dataset-information-program-link
+  section: Dataset Information
+  field: Program Link
+  catalog_key: Dataset-Information_Program-Link
+  pref_label: 'Dataset Information: Program Link'
+  dataset_count: 1
+  coverage_pct: 2.5
+  sample_values:
+  - https://www.marincounty.org/depts/ad/delegated-agreements
+  mapping:
+    concept: program_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: internal-public-access-level-comment
+  section: 'Internal:'
+  field: Public Access Level Comment
+  catalog_key: Internal:_Public-Access-Level-Comment
+  pref_label: 'Internal:: Public Access Level Comment'
+  dataset_count: 1
+  coverage_pct: 2.5
+  sample_values:
+  - na
+  mapping:
+    concept: access_rights
+    relation: closeMatch
+    confidence: medium
+    source: heuristic

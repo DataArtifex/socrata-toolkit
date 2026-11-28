@@ -1,0 +1,47 @@
+hostname: data.kcmo.org
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:33+00:00'
+catalog_dataset_count: 195
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: source-information-update-frequency
+  section: Source Information
+  field: Update Frequency
+  catalog_key: Source-Information_Update-Frequency
+  pref_label: 'Source Information: Update Frequency'
+  dataset_count: 41
+  coverage_pct: 41.0
+  sample_values:
+  - daily/nightly
+  - weekly
+  - monthly
+  - archived, no further updates
+  - as needed
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: source-information-original-format
+  section: Source Information
+  field: Original Format
+  catalog_key: Source-Information_Original-Format
+  pref_label: 'Source Information: Original Format'
+  dataset_count: 35
+  coverage_pct: 35.0
+  sample_values:
+  - csv
+  - other
+  - Excel
+  - Access (accdb)
+  - ESRI geodatabase
+  mapping: null

@@ -1,0 +1,64 @@
+hostname: data.honolulu.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:30+00:00'
+catalog_dataset_count: 72
+sampled_datasets: 72
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: additional-metadata-publishing-agency
+  section: Additional Metadata
+  field: Publishing Agency
+  catalog_key: Additional-Metadata_Publishing-Agency
+  pref_label: 'Additional Metadata: Publishing Agency'
+  dataset_count: 36
+  coverage_pct: 50.0
+  sample_values:
+  - HPD - Honolulu Police Department
+  - DIT - Department of Information Technology
+  - HOSD - Honolulu Ocean Safety Department
+  - MDO - Managing Director's Office
+  - HESD - Honolulu Emergency Services Department
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: additional-metadata-update-frequency
+  section: Additional Metadata
+  field: Update Frequency
+  catalog_key: Additional-Metadata_Update-Frequency
+  pref_label: 'Additional Metadata: Update Frequency'
+  dataset_count: 36
+  coverage_pct: 50.0
+  sample_values:
+  - Daily
+  - Monthly
+  - As Needed
+  - Quarterly
+  - Annually
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-metadata-update-interface
+  section: Additional Metadata
+  field: Update Interface
+  catalog_key: Additional-Metadata_Update-Interface
+  pref_label: 'Additional Metadata: Update Interface'
+  dataset_count: 36
+  coverage_pct: 50.0
+  sample_values:
+  - External Source
+  - API Update
+  - File Upload
+  - Import from URL
+  mapping: null

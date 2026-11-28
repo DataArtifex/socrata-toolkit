@@ -1,5 +1,9 @@
 import json
 
+import pytest
+
+from dartfx.socrata import SocrataDataset
+
 
 def test_sfo_311(sfo_dataset_311, tmp_path):
     metadata = sfo_dataset_311.get_croissant(max_codes=10)
@@ -28,3 +32,16 @@ def test_nyc_311(nyc_dataset_311, tmp_path):
 
     with open(tmp_path / "nyc_311.croissant.json", "w") as f:
         json.dump(metadata.to_json(), f, indent=4, default=str)
+
+
+def test_croissant_rejects_non_tabular_asset(sfo_server) -> None:
+    sfo_server.memory_cache["file-croissant"] = {
+        "id": "file-croissant",
+        "assetType": "file",
+        "name": "Uploaded XML",
+        "blobFilename": "export.xml",
+        "blobMimeType": "application/xml",
+    }
+    ds = SocrataDataset(server=sfo_server, id="file-croissant")
+    with pytest.raises(ValueError, match="tabular dataset"):
+        ds.get_croissant()

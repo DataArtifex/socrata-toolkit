@@ -1,0 +1,377 @@
+hostname: data.transportation.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 612
+sampled_datasets: 100
+resolved_views: 4
+scan_error: null
+custom_fields:
+- id: common-core-3-bureau-code
+  section: Common Core 3
+  field: Bureau Code
+  catalog_key: Common-Core-3_Bureau-Code
+  pref_label: 'Common Core 3: Bureau Code'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - 021:04
+  - 021:17
+  - 021:27
+  - 021:18
+  - 021:00
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-email
+  section: Common Core 3
+  field: Contact Email
+  catalog_key: Common-Core-3_Contact-Email
+  pref_label: 'Common Core 3: Contact Email'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - LIST-OST-S-60-TOC-Mailing-Admins@dot.gov
+  - FMCSA.CDO@dot.gov
+  - List-FRA-SAFETEAM@dot.gov
+  - NHTSA-Datahub@dot.gov
+  - data.itsjpo@dot.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-name
+  section: Common Core 3
+  field: Contact Name
+  catalog_key: Common-Core-3_Contact-Name
+  pref_label: 'Common Core 3: Contact Name'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Transportation Operations Center Admin
+  - FMCSA CDO Office
+  - Office of Research, Data and Innovation
+  - NHTSA-Datahub
+  - ITS JPO
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-publisher
+  section: Common Core 3
+  field: Publisher
+  catalog_key: Common-Core-3_Publisher
+  pref_label: 'Common Core 3: Publisher'
+  dataset_count: 92
+  coverage_pct: 92.0
+  sample_values:
+  - US Department of Transportation
+  - Federal Motor Carrier Safety Administration
+  - Federal Railroad Administration
+  - National Highway Traffic Safety Administration
+  - Bureau of Transportation Statistics
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-rights
+  section: Common Core 3
+  field: Rights
+  catalog_key: Common-Core-3_Rights
+  pref_label: 'Common Core 3: Rights'
+  dataset_count: 78
+  coverage_pct: 78.0
+  sample_values:
+  - public
+  - CC0 1.0
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-program-code
+  section: Common Core 3
+  field: Program Code
+  catalog_key: Common-Core-3_Program-Code
+  pref_label: 'Common Core 3: Program Code'
+  dataset_count: 64
+  coverage_pct: 64.0
+  sample_values:
+  - 021:058
+  - 021:036
+  - 021:031
+  - 021:042
+  - 021:053
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-language
+  section: Common Core 3
+  field: Language
+  catalog_key: Common-Core-3_Language
+  pref_label: 'Common Core 3: Language'
+  dataset_count: 58
+  coverage_pct: 58.0
+  sample_values:
+  - en-US
+  - en
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-designation-indicator
+  section: Common Core 3
+  field: Designation Indicator
+  catalog_key: Common-Core-3_Designation-Indicator
+  pref_label: 'Common Core 3: Designation Indicator'
+  dataset_count: 22
+  coverage_pct: 22.0
+  sample_values:
+  - Controlled by DOT NHTSA
+  - Controlled by DOT FHWA
+  - Controlled by DOT FTA
+  mapping: null
+- id: common-core-3-restriction-status
+  section: Common Core 3
+  field: Restriction Status
+  catalog_key: Common-Core-3_Restriction-Status
+  pref_label: 'Common Core 3: Restriction Status'
+  dataset_count: 22
+  coverage_pct: 22.0
+  sample_values:
+  - Public
+  mapping: null
+- id: common-core-3-geographic-name
+  section: Common Core 3
+  field: Geographic Name
+  catalog_key: Common-Core-3_Geographic-Name
+  pref_label: 'Common Core 3: Geographic Name'
+  dataset_count: 21
+  coverage_pct: 21.0
+  sample_values:
+  - USA
+  - Maryland highway network
+  - United States
+  - United States, Puerto Rico
+  mapping: null
+- id: common-core-3-public-access-level
+  section: Common Core 3
+  field: Public Access Level
+  catalog_key: Common-Core-3_Public-Access-Level
+  pref_label: 'Common Core 3: Public Access Level'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-theme
+  section: Common Core 3
+  field: Theme
+  catalog_key: Common-Core-3_Theme
+  pref_label: 'Common Core 3: Theme'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - Transportation
+  mapping: null
+- id: common-core-extensions-agencydataseriesurl
+  section: Common Core Extensions
+  field: agencyDataSeriesURL
+  catalog_key: Common-Core-Extensions_agencyDataSeriesURL
+  pref_label: 'Common Core Extensions: agencyDataSeriesURL'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - https://www.fhwa.dot.gov/policyinformation/weeklyreports/
+  - https://github.com/FHWA/HPMS/blob/2024-HPMS/README_2024_HPMS_All.md
+  - https://www.fhwa.dot.gov/policyinformation/hpms.cfm
+  - https://www.fhwa.dot.gov/policyinformation/statistics.cfm
+  - https://www.fhwa.dot.gov/policyinformation/motorfueldata.cfm
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-extensions-agencyprogramurl
+  section: Common Core Extensions
+  field: agencyProgramURL
+  catalog_key: Common-Core-Extensions_agencyProgramURL
+  pref_label: 'Common Core Extensions: agencyProgramURL'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - https://www.fhwa.dot.gov/policyinformation/
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-temporal-applicability
+  section: Common Core 3
+  field: Temporal Applicability
+  catalog_key: Common-Core-3_Temporal-Applicability
+  pref_label: 'Common Core 3: Temporal Applicability'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - R/2002-01-01/P1M
+  - '2024'
+  - '2025'
+  - 2000/2025
+  - 1999/2025
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-cui-banner-marking
+  section: Common Core 3
+  field: CUI Banner Marking
+  catalog_key: Common-Core-3_CUI-Banner-Marking
+  pref_label: 'Common Core 3: CUI Banner Marking'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - Not Applicable
+  mapping: null
+- id: common-core-3-cui-restriction
+  section: Common Core 3
+  field: CUI Restriction
+  catalog_key: Common-Core-3_CUI-Restriction
+  pref_label: 'Common Core 3: CUI Restriction'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - Not Applicable
+  mapping: null
+- id: common-core-extensions-analysisunit
+  section: Common Core Extensions
+  field: analysisUnit
+  catalog_key: Common-Core-Extensions_analysisUnit
+  pref_label: 'Common Core Extensions: analysisUnit'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Gallons
+  - RoadwaySegment
+  - Roadway Segment
+  - VMT
+  mapping: null
+- id: common-core-extensions-categorydesignation
+  section: Common Core Extensions
+  field: categoryDesignation
+  catalog_key: Common-Core-Extensions_categoryDesignation
+  pref_label: 'Common Core Extensions: categoryDesignation'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Research
+  - Research/Administrative
+  - Administrative
+  mapping: null
+- id: common-core-official-website
+  section: Common Core
+  field: Official Website
+  catalog_key: Common-Core_Official-Website
+  pref_label: 'Common Core: Official Website'
+  dataset_count: 6
+  coverage_pct: 6.0
+  sample_values:
+  - https://railroads.dot.gov/crossing-and-inventory-data/grade-crossing-inventory/crossing-inventory-dashboards-data-downlo
+  - https://railroads.dot.gov/accident-and-incident-reporting/highwayrail-grade-crossing-incidents/highwayrail-grade-crossin
+  - https://railroads.dot.gov/accident-and-incident-reporting/train-accident-reports/train-accident-reports
+  - https://railroads.dot.gov/accident-and-incident-reporting/casualty-reporting/casualties-and-other-incidents
+  - https://railroads.dot.gov/crossing-and-inventory-data/grade-crossing-inventory/crossing-inventory
+  mapping:
+    concept: program_url
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-geographic-coverage
+  section: Common Core 3
+  field: Geographic Coverage
+  catalog_key: Common-Core-3_Geographic-Coverage
+  pref_label: 'Common Core 3: Geographic Coverage'
+  dataset_count: 6
+  coverage_pct: 6.0
+  sample_values:
+  - -179.1489, 17.8833, -65.2207, 71.3652
+  - -179.1489, 17.8833, -65.2207, 71.3904
+  - -124.7717, 17.8813, -65.2210, 49.3844
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-described-by
+  section: Common Core 3
+  field: Described By
+  catalog_key: Common-Core-3_Described-By
+  pref_label: 'Common Core 3: Described By'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/
+  - https://github.com/FHWA/HPMS/blob/main/HPMS_Metadata/2025/README_2025_HPMS_All.md
+  - https://www.fhwa.dot.gov/policyinformation/hss/500-series-guidebook/
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-phone
+  section: Common Core
+  field: Phone
+  catalog_key: Common-Core_Phone
+  pref_label: 'Common Core: Phone'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - 202-366-DATA(3282)
+  mapping: null
+- id: common-core-extensions-collectioninstrument
+  section: Common Core Extensions
+  field: collectionInstrument
+  catalog_key: Common-Core-Extensions_collectionInstrument
+  pref_label: 'Common Core Extensions: collectionInstrument'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - State DOTs
+  mapping:
+    concept: collection
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-update-frequency
+  section: Common Core
+  field: Update Frequency
+  catalog_key: Common-Core_Update-Frequency
+  pref_label: 'Common Core: Update Frequency'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - R/P1M
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic

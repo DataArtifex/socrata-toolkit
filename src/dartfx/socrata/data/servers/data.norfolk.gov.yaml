@@ -1,0 +1,45 @@
+hostname: data.norfolk.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:40+00:00'
+catalog_dataset_count: 105
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: updates-update-frequency
+  section: Updates
+  field: Update Frequency
+  catalog_key: Updates_Update-Frequency
+  pref_label: 'Updates: Update Frequency'
+  dataset_count: 44
+  coverage_pct: 44.0
+  sample_values:
+  - Daily
+  - Weekly
+  - Yearly
+  - Monthly
+  - Finalized
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: updates-update-workflow
+  section: Updates
+  field: Update Workflow
+  catalog_key: Updates_Update-Workflow
+  pref_label: 'Updates: Update Workflow'
+  dataset_count: 42
+  coverage_pct: 42.0
+  sample_values:
+  - Automated
+  - Partially Automated
+  - Manual
+  mapping: null

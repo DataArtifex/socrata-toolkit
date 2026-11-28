@@ -1,0 +1,70 @@
+hostname: opendata.fcc.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 56
+sampled_datasets: 56
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: common-core-bureau-code
+  section: Common Core
+  field: Bureau Code
+  catalog_key: Common-Core_Bureau-Code
+  pref_label: 'Common Core: Bureau Code'
+  dataset_count: 56
+  coverage_pct: 100.0
+  sample_values:
+  - '356:00'
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-program-code
+  section: Common Core
+  field: Program Code
+  catalog_key: Common-Core_Program-Code
+  pref_label: 'Common Core: Program Code'
+  dataset_count: 56
+  coverage_pct: 100.0
+  sample_values:
+  - 000:000
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 30
+  coverage_pct: 53.6
+  sample_values:
+  - Andrew Nebus
+  - Steven Rosenberg
+  - Patrick Newcomb
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-point
+  section: Common Core
+  field: Contact Point
+  catalog_key: Common-Core_Contact-Point
+  pref_label: 'Common Core: Contact Point'
+  dataset_count: 25
+  coverage_pct: 44.6
+  sample_values:
+  - Steven.Rosenberg@fcc.gov
+  - Andrew Nebus
+  mapping: null

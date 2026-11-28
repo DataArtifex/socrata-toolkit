@@ -1,0 +1,259 @@
+hostname: data.ramseycounty.us
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:43+00:00'
+catalog_dataset_count: 385
+sampled_datasets: 100
+resolved_views: 4
+scan_error: null
+custom_fields:
+- id: publication-information-department
+  section: Publication Information
+  field: Department
+  catalog_key: Publication-Information_Department
+  pref_label: 'Publication Information: Department'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Finance
+  - Financial Assistance Services
+  - Public Health
+  - Housing Stability
+  - Policy & Administrative Strategy
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publication-information-frequency
+  section: Publication Information
+  field: Frequency
+  catalog_key: Publication-Information_Frequency
+  pref_label: 'Publication Information: Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Monthly
+  - Weekly
+  - As Needed
+  - Not Updated (Historic)
+  - Quarterly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-details-domain
+  section: Dataset Details
+  field: Domain
+  catalog_key: Dataset-Details_Domain
+  pref_label: 'Dataset Details: Domain'
+  dataset_count: 18
+  coverage_pct: 18.0
+  sample_values:
+  - Finance and Budget
+  - Community Health
+  - Criminal Justice
+  - Portal Administration
+  - Recreation
+  mapping: null
+- id: dataset-details-geographic-coverage
+  section: Dataset Details
+  field: Geographic Coverage
+  catalog_key: Dataset-Details_Geographic-Coverage
+  pref_label: 'Dataset Details: Geographic Coverage'
+  dataset_count: 18
+  coverage_pct: 18.0
+  sample_values:
+  - Other
+  - State-wide
+  - County-wide
+  - Not Applicable
+  - Metro-wide
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publication-information-business-data-steward
+  section: Publication Information
+  field: Business Data Steward
+  catalog_key: Publication-Information_Business-Data-Steward
+  pref_label: 'Publication Information: Business Data Steward'
+  dataset_count: 18
+  coverage_pct: 18.0
+  sample_values:
+  - Dushani Dye
+  - Steve Kuhn
+  - Max Holdhusen
+  - Nancie Pass
+  - Kristine Grill
+  mapping:
+    concept: contact_name
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-details-temporal-coverage
+  section: Dataset Details
+  field: Temporal Coverage
+  catalog_key: Dataset-Details_Temporal-Coverage
+  pref_label: 'Dataset Details: Temporal Coverage'
+  dataset_count: 17
+  coverage_pct: 17.0
+  sample_values:
+  - January 2017- present
+  - 2017 to present
+  - '2019'
+  - 2015- present
+  - Month
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publication-information-primary-data-contact
+  section: Publication Information
+  field: Primary Data Contact
+  catalog_key: Publication-Information_Primary-Data-Contact
+  pref_label: 'Publication Information: Primary Data Contact'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - opendatahelpdesk@co.ramsey.mn.us
+  - michael.p.sullivan@co.ramsey.mn.us
+  - Community Corrections
+  - Jeff Olson
+  - Bekele adamu
+  mapping: null
+- id: dataset-details-temporal-granularity
+  section: Dataset Details
+  field: Temporal Granularity
+  catalog_key: Dataset-Details_Temporal-Granularity
+  pref_label: 'Dataset Details: Temporal Granularity'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - Week
+  - Day
+  - Instant
+  - Month
+  - Year
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-details-source-system
+  section: Dataset Details
+  field: Source System
+  catalog_key: Dataset-Details_Source-System
+  pref_label: 'Dataset Details: Source System'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - Aspen
+  - Aspen and MS Excel Spreadsheets
+  - TriTech Inform CAD SQL Database
+  - VESTA Aurora Analytics
+  - RCECC CAD
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-details-geographic-granularity
+  section: Dataset Details
+  field: Geographic Granularity
+  catalog_key: Dataset-Details_Geographic-Granularity
+  pref_label: 'Dataset Details: Geographic Granularity'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Other
+  - County
+  - Address
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-details-lineage
+  section: Dataset Details
+  field: Lineage
+  catalog_key: Dataset-Details_Lineage
+  pref_label: 'Dataset Details: Lineage'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Data is extracted from Aspen, redacting private accounts entries.
+  - Initial estimate data is maintained by Finance in a spreadsheet.  Approved, amended,
+    and expended numbers are tracked in
+  - Data extracted monthly from Aspen and appended to existing file.
+  - 'Property tax levy and fund balance are managed in Finance spreadsheets.  Other
+    revenue sources are managed in Aspen and '
+  - Filter for incidents entered into pending or active queue, remove all LAW incidents
+    with Child Abuse, Criminal Sexual Co
+  mapping: null
+- id: dataset-details-temporal-coverage-time-period
+  section: Dataset Details
+  field: Temporal Coverage (Time Period)
+  catalog_key: Dataset-Details_Temporal-Coverage-(Time-Period)
+  pref_label: 'Dataset Details: Temporal Coverage (Time Period)'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - January 2019 through previous month.
+  - March 2019-Present
+  - 5/31/2022
+  - 5/11/2023 –
+  - 2021-Present
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-details-homepage-url
+  section: Dataset Details
+  field: Homepage URL
+  catalog_key: Dataset-Details_Homepage-URL-
+  pref_label: 'Dataset Details: Homepage URL'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - https://www.ramseycounty.us/your-government/leadership/county-attorneys-office/divisions-units/human-services-legal-divi
+  mapping:
+    concept: program_url
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-details-usage-notes
+  section: Dataset Details
+  field: Usage Notes
+  catalog_key: Dataset-Details_Usage-Notes
+  pref_label: 'Dataset Details: Usage Notes'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - None. This dataset is public domain under the Minnesota Government Data Practices
+    Act (Minnesota Statutes Chapter 13). I
+  mapping: null
+- id: dataset-details-homepage-url
+  section: Dataset Details
+  field: "Homepage URL\t"
+  catalog_key: null
+  pref_label: "Dataset Details: Homepage URL\t"
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - https://www.ramseycounty.us/your-government/leadership/county-attorneys-office/divisions-units/human-services-legal-divi
+  mapping:
+    concept: program_url
+    relation: closeMatch
+    confidence: medium
+    source: heuristic

@@ -1,0 +1,47 @@
+hostname: data.providenceri.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:43+00:00'
+catalog_dataset_count: 148
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: data-management-data-owner
+  section: Data Management
+  field: Data Owner
+  catalog_key: Data-Management_Data-Owner
+  pref_label: 'Data Management: Data Owner'
+  dataset_count: 47
+  coverage_pct: 47.0
+  sample_values:
+  - City of Providence
+  - Providence Police Department
+  - City of Providence Finance Department
+  - Retirement
+  - Tax Assessor
+  mapping: null
+- id: data-management-update-frequency
+  section: Data Management
+  field: Update Frequency
+  catalog_key: Data-Management_Update-Frequency
+  pref_label: 'Data Management: Update Frequency'
+  dataset_count: 44
+  coverage_pct: 44.0
+  sample_values:
+  - Weekly
+  - Weekly, Over 365 Days Old
+  - Daily
+  - Monthly
+  - Yearly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic

@@ -1,0 +1,58 @@
+hostname: data.pa.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:12+00:00'
+catalog_dataset_count: 352
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: data-management-business-owner
+  section: Data Management
+  field: Business Owner
+  catalog_key: Data-Management_Business-Owner
+  pref_label: 'Data Management: Business Owner'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Office of Administration (OA)
+  - Department of Transportation (PDOT)
+  - Department of Revenue (DOR)
+  - Department of Agriculture (DAG)
+  - Department of Health (DOH)
+  mapping: null
+- id: data-management-update-frequency
+  section: Data Management
+  field: Update Frequency
+  catalog_key: Data-Management_Update-Frequency
+  pref_label: 'Data Management: Update Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Other
+  - Ad Hoc
+  - Daily
+  - Weekly
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-management-release-level
+  section: Data Management
+  field: Release Level
+  catalog_key: Data-Management_Release-Level
+  pref_label: 'Data Management: Release Level'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - Provisional
+  - Preliminary
+  mapping: null

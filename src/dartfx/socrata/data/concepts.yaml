@@ -1,0 +1,519 @@
+# Top-level SKOS ConceptScheme for Socrata Custom Fields -> FAIR Standards Crosswalk
+# Each concept defines standard mappings (DCAT, CDIF, Croissant, DDI-Codebook) and
+# heuristic match patterns for discovering and mapping portal-specific custom fields.
+
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: >-
+    Top-level SKOS-style concept scheme for crosswalking portal-specific Socrata
+    custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: "0.1.0"
+
+concepts:
+  - id: license
+    uri: https://vocab.dataartifex.org/socrata/concepts/license
+    pref_label: License
+    alt_labels:
+      - Licence
+      - Data License
+    definition: Legal document giving official permission to use, reuse, or redistribute the dataset.
+    broader: rights_and_access
+    standard_mappings:
+      dcat: dct:license
+      cdif: schema:license
+      croissant: license
+      ddi: stdyDscr/dataAccs/useStmt/conditions
+    match_patterns:
+      sections:
+        - common core
+        - licensing
+        - license
+        - rights
+      fields:
+        - license
+        - licence
+        - data license
+        - license type
+        - license url
+        - license name
+
+  - id: access_rights
+    uri: https://vocab.dataartifex.org/socrata/concepts/access_rights
+    pref_label: Access Rights
+    alt_labels:
+      - Access Level
+      - Public Access Level
+      - Data Classification
+    definition: Information about who can access the resource or an indication of its security or public access status.
+    broader: rights_and_access
+    standard_mappings:
+      dcat: dct:accessRights / dcat-us:accessRestriction
+      cdif: schema:conditionsOfAccess
+      croissant: null
+      ddi: stdyDscr/dataAccs/useStmt
+    match_patterns:
+      sections:
+        - common core
+        - access
+        - security
+      fields:
+        - access level
+        - public access level
+        - access rights
+        - accesslevel
+        - data classification
+        - confidentiality
+
+  - id: rights_statement
+    uri: https://vocab.dataartifex.org/socrata/concepts/rights_statement
+    pref_label: Rights Statement
+    alt_labels:
+      - Disclaimer
+      - Terms of Use
+      - Usage Limitations
+    definition: Statement about intellectual property rights, disclaimers, or conditions of use not covered by a formal license.
+    broader: rights_and_access
+    standard_mappings:
+      dcat: dct:rights
+      cdif: schema:conditionsOfAccess
+      croissant: null
+      ddi: stdyDscr/dataAccs/useStmt/disclaimer
+    match_patterns:
+      sections:
+        - common core
+        - rights
+        - legal
+      fields:
+        - rights
+        - disclaimer
+        - terms of use
+        - usage limitations
+        - use constraints
+        - limitations
+
+  - id: update_frequency
+    uri: https://vocab.dataartifex.org/socrata/concepts/update_frequency
+    pref_label: Update Frequency
+    alt_labels:
+      - Accrual Periodicity
+      - Publishing Frequency
+      - Refresh Rate
+    definition: The frequency with which the dataset is updated or new records are published.
+    broader: maintenance
+    standard_mappings:
+      dcat: dct:accrualPeriodicity
+      cdif: schema:publishingPrinciples
+      croissant: null
+      ddi: stdyDscr/method/dataColl/frequenc
+    match_patterns:
+      sections:
+        - common core
+        - update
+        - publishing details
+        - publishing
+      fields:
+        - update frequency
+        - publishing frequency
+        - accrual periodicity
+        - accrualperiodicity
+        - refresh rate
+        - frequency of update
+        - update schedule
+
+  - id: data_change_frequency
+    uri: https://vocab.dataartifex.org/socrata/concepts/data_change_frequency
+    pref_label: Data Change Frequency
+    alt_labels:
+      - Underlying Data Change Frequency
+    definition: How frequently the underlying source data changes, distinct from portal publishing cadence.
+    broader: maintenance
+    standard_mappings:
+      dcat: dct:accrualPeriodicity
+      cdif: schema:publishingPrinciples
+      croissant: null
+      ddi: stdyDscr/method/dataColl/frequenc
+    match_patterns:
+      sections:
+        - publishing details
+        - update
+      fields:
+        - data change frequency
+        - change frequency
+
+  - id: contact_name
+    uri: https://vocab.dataartifex.org/socrata/concepts/contact_name
+    pref_label: Contact Name
+    alt_labels:
+      - Point of Contact
+      - Contact Person
+      - Data Steward
+    definition: Name of the person or organizational role responsible for answering questions about the dataset.
+    broader: provenance
+    standard_mappings:
+      dcat: dcat:contactPoint
+      cdif: schema:contributor
+      croissant: null
+      ddi: stdyDscr/citation/rspStmt/contact
+    match_patterns:
+      sections:
+        - common core
+        - contact
+        - contact information
+      fields:
+        - contact name
+        - contact person
+        - point of contact
+        - data steward
+        - maintainer
+
+  - id: contact_email
+    uri: https://vocab.dataartifex.org/socrata/concepts/contact_email
+    pref_label: Contact Email
+    alt_labels:
+      - Email
+      - Maintainer Email
+    definition: Email address for the dataset contact point or data steward.
+    broader: provenance
+    standard_mappings:
+      dcat: dcat:contactPoint
+      cdif: schema:contributor
+      croissant: null
+      ddi: stdyDscr/citation/rspStmt/contact
+    match_patterns:
+      sections:
+        - common core
+        - contact
+        - contact information
+      fields:
+        - contact email
+        - contact e-mail
+        - email
+        - maintainer email
+        - point of contact email
+
+  - id: publisher_unit
+    uri: https://vocab.dataartifex.org/socrata/concepts/publisher_unit
+    pref_label: Publisher Unit / Agency
+    alt_labels:
+      - Agency
+      - Department
+      - Publishing Department
+      - Publisher
+    definition: The specific government agency, department, or organizational unit that publishes or maintains the dataset.
+    broader: provenance
+    standard_mappings:
+      dcat: dct:publisher / dct:creator
+      cdif: schema:creator / schema:contributor
+      croissant: creator
+      ddi: stdyDscr/citation/prodStmt/producer
+    match_patterns:
+      sections:
+        - common core
+        - dataset information
+        - department metrics
+        - agency
+        - organization
+      fields:
+        - agency
+        - department
+        - publishing department
+        - publisher
+        - issuing agency
+        - organization
+        - bureau
+        - division
+        - ministry
+
+  - id: bureau_code
+    uri: https://vocab.dataartifex.org/socrata/concepts/bureau_code
+    pref_label: Bureau Code
+    alt_labels:
+      - OMB Bureau Code
+    definition: Federal or administrative bureau code identifying the publishing sub-agency (e.g., US OMB bureauCode).
+    broader: identification
+    standard_mappings:
+      dcat: dcat-us:bureauCode
+      cdif: schema:identifier
+      croissant: null
+      ddi: stdyDscr/citation/prodStmt/producer
+    match_patterns:
+      sections:
+        - common core
+      fields:
+        - bureau code
+        - bureaucode
+
+  - id: program_code
+    uri: https://vocab.dataartifex.org/socrata/concepts/program_code
+    pref_label: Program Code
+    alt_labels:
+      - Federal Program Code
+    definition: Code identifying the primary government program associated with the dataset (e.g., US OMB programCode).
+    broader: identification
+    standard_mappings:
+      dcat: dcat-us:programCode
+      cdif: schema:identifier
+      croissant: null
+      ddi: stdyDscr/citation/prodStmt/producer
+    match_patterns:
+      sections:
+        - common core
+      fields:
+        - program code
+        - programcode
+
+  - id: temporal_coverage
+    uri: https://vocab.dataartifex.org/socrata/concepts/temporal_coverage
+    pref_label: Temporal Coverage
+    alt_labels:
+      - Temporal Applicability
+      - Time Period
+      - Date Range
+    definition: The time period or date range covered by the observations or records in the dataset.
+    broader: coverage
+    standard_mappings:
+      dcat: dct:temporal
+      cdif: schema:temporalCoverage
+      croissant: null
+      ddi: stdyDscr/stdyInfo/sumDscr/timePrd
+    match_patterns:
+      sections:
+        - common core
+        - temporal
+        - coverage
+        - time
+      fields:
+        - temporal applicability
+        - temporal coverage
+        - temporal
+        - time period
+        - date range
+        - coverage period
+        - period covered
+
+  - id: spatial_coverage
+    uri: https://vocab.dataartifex.org/socrata/concepts/spatial_coverage
+    pref_label: Spatial Coverage
+    alt_labels:
+      - Spatial
+      - Geographic Coverage
+    definition: The geographic region or spatial extent covered by the dataset.
+    broader: coverage
+    standard_mappings:
+      dcat: dct:spatial
+      cdif: schema:spatialCoverage
+      croissant: null
+      ddi: stdyDscr/stdyInfo/sumDscr/geogCover
+    match_patterns:
+      sections:
+        - common core
+        - spatial
+        - geographic
+        - coverage
+      fields:
+        - spatial
+        - spatial coverage
+        - geographic coverage
+        - geography
+        - location
+
+  - id: geographic_unit
+    uri: https://vocab.dataartifex.org/socrata/concepts/geographic_unit
+    pref_label: Geographic Unit
+    alt_labels:
+      - Granularity
+      - Geographic Granularity
+    definition: The lowest level of geographic aggregation or spatial unit represented by records (e.g., census tract, parcel).
+    broader: coverage
+    standard_mappings:
+      dcat: dct:spatial
+      cdif: schema:spatialCoverage
+      croissant: null
+      ddi: stdyDscr/stdyInfo/sumDscr/geogUnit
+    match_patterns:
+      sections:
+        - publishing details
+        - geographic
+        - spatial
+      fields:
+        - geographic unit
+        - geographic granularity
+        - spatial granularity
+        - granularity
+
+  - id: date_issued
+    uri: https://vocab.dataartifex.org/socrata/concepts/date_issued
+    pref_label: Date Issued / Made Public
+    alt_labels:
+      - Issued
+      - Date Made Public
+      - Release Date
+    definition: Date of formal issuance or initial public release of the dataset.
+    broader: maintenance
+    standard_mappings:
+      dcat: dct:issued
+      cdif: schema:datePublished
+      croissant: date_published
+      ddi: stdyDscr/citation/distStmt/distDate
+    match_patterns:
+      sections:
+        - common core
+        - update
+        - dates
+      fields:
+        - issued
+        - date made public
+        - release date
+        - date issued
+        - date published
+        - first published
+
+  - id: language
+    uri: https://vocab.dataartifex.org/socrata/concepts/language
+    pref_label: Language
+    alt_labels:
+      - Idioma
+    definition: Language(s) of the dataset content and metadata.
+    broader: identification
+    standard_mappings:
+      dcat: dct:language
+      cdif: schema:inLanguage
+      croissant: null
+      ddi: xml:lang
+    match_patterns:
+      sections:
+        - common core
+        - general
+      fields:
+        - language
+        - idioma
+        - lang
+
+  - id: program_url
+    uri: https://vocab.dataartifex.org/socrata/concepts/program_url
+    pref_label: Program URL / Homepage
+    alt_labels:
+      - Homepage
+      - Program Link
+    definition: Web page for the originating program, initiative, or dataset homepage outside the portal.
+    broader: provenance
+    standard_mappings:
+      dcat: foaf:page
+      cdif: schema:relatedLink
+      croissant: null
+      ddi: stdyDscr/othrStdyMat
+    match_patterns:
+      sections:
+        - common core
+        - publishing details
+      fields:
+        - homepage
+        - program link
+        - program url
+        - landing page
+        - website
+
+  - id: documentation_url
+    uri: https://vocab.dataartifex.org/socrata/concepts/documentation_url
+    pref_label: Documentation URL
+    alt_labels:
+      - Described By
+      - Data Dictionary
+      - References
+    definition: URL pointing to external technical documentation, data dictionary, or schema specification.
+    broader: identification
+    standard_mappings:
+      dcat: foaf:page / dct:conformsTo
+      cdif: schema:relatedLink
+      croissant: null
+      ddi: docDscr
+    match_patterns:
+      sections:
+        - common core
+        - documentation
+      fields:
+        - described by
+        - describedby
+        - data dictionary
+        - documentation
+        - references
+        - reference
+        - codebook
+
+  - id: methodology
+    uri: https://vocab.dataartifex.org/socrata/concepts/methodology
+    pref_label: Methodology / Data Collection
+    alt_labels:
+      - Data Collection
+      - Collection Method
+    definition: Description of how the data were collected, compiled, or processed.
+    broader: provenance
+    standard_mappings:
+      dcat: dct:provenance
+      cdif: schema:measurementTechnique
+      croissant: null
+      ddi: stdyDscr/method/dataColl
+    match_patterns:
+      sections:
+        - data collection
+        - methodology
+        - provenance
+      fields:
+        - data collection
+        - collection method
+        - methodology
+        - collection mode
+        - source
+
+  - id: alternate_identifier
+    uri: https://vocab.dataartifex.org/socrata/concepts/alternate_identifier
+    pref_label: Alternate Identifier
+    alt_labels:
+      - Inventory ID
+      - Unique Identifier
+    definition: Secondary or internal catalog/inventory identifier assigned to the dataset by the publishing agency.
+    broader: identification
+    standard_mappings:
+      dcat: dct:identifier
+      cdif: schema:sameAs
+      croissant: null
+      ddi: stdyDscr/citation/titlStmt/IDNo
+    match_patterns:
+      sections:
+        - common core
+        - internal management
+        - identification
+      fields:
+        - inventory id
+        - unique identifier
+        - dataset id
+        - internal id
+        - external id
+        - identifier
+
+  - id: collection
+    uri: https://vocab.dataartifex.org/socrata/concepts/collection
+    pref_label: Collection / Is Part Of
+    alt_labels:
+      - Is Part Of
+      - System of Records
+    definition: Parent collection, series, or system of records of which this dataset is a member.
+    broader: identification
+    standard_mappings:
+      dcat: dct:isPartOf
+      cdif: schema:isPartOf
+      croissant: null
+      ddi: stdyDscr/citation/serStmt
+    match_patterns:
+      sections:
+        - common core
+        - collection
+      fields:
+        - is part of
+        - ispartof
+        - collection
+        - system of records
+        - series

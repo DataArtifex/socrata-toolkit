@@ -1,0 +1,69 @@
+hostname: data.illinois.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 297
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: organizations-organization
+  section: Organizations
+  field: Organization
+  catalog_key: Organizations_Organization
+  pref_label: 'Organizations: Organization'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - City of Rockford
+  - Winnebago County
+  - Capital Development Board
+  - Department of Innovation and Technology
+  - Department of Labor
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-management-maintainer
+  section: Data Management
+  field: Maintainer
+  catalog_key: Data-Management_Maintainer
+  pref_label: 'Data Management: Maintainer'
+  dataset_count: 82
+  coverage_pct: 82.0
+  sample_values:
+  - Capital Development Board
+  - IDOL
+  - State Data Practice
+  - Illinois Secretary of State
+  - Department of Revenue
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-management-maintainer-email
+  section: Data Management
+  field: Maintainer Email
+  catalog_key: Data-Management_Maintainer-Email
+  pref_label: 'Data Management: Maintainer Email'
+  dataset_count: 70
+  coverage_pct: 70.0
+  sample_values:
+  - opendata@rockfordil.gov
+  - CMS.ITAP.Support@illinois.gov
+  - kimberly.a.flesch@illinois.gov
+  - doit.sdp.support@illinois.gov
+  - publicdata@ilsos.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic

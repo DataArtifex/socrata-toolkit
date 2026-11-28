@@ -1,0 +1,206 @@
+hostname: data.act.gov.au
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:54+00:00'
+catalog_dataset_count: 383
+sampled_datasets: 100
+resolved_views: 4
+scan_error: null
+custom_fields:
+- id: contributing-agency-contact-email
+  section: Contributing Agency
+  field: Contact Email
+  catalog_key: Contributing-Agency_Contact-Email
+  pref_label: 'Contributing Agency: Contact Email'
+  dataset_count: 68
+  coverage_pct: 68.0
+  sample_values:
+  - Text
+  - acintel@act.gov.au
+  - CED.DataManagement@act.gov.au
+  - ACIntel@act.gov.au
+  - ACSRR@act.gov.au
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: contributing-agency-directorate
+  section: Contributing Agency
+  field: Directorate
+  catalog_key: Contributing-Agency_Directorate
+  pref_label: 'Contributing Agency: Directorate'
+  dataset_count: 68
+  coverage_pct: 68.0
+  sample_values:
+  - Health and Community Services
+  - City and Environment
+  - Transport Canberra and City Services
+  - Chief Minister, Treasury and Economic Development
+  - Digital Canberra
+  mapping: null
+- id: contributing-agency-agency-name
+  section: Contributing Agency
+  field: Agency Name
+  catalog_key: Contributing-Agency_Agency-Name
+  pref_label: 'Contributing Agency: Agency Name'
+  dataset_count: 49
+  coverage_pct: 49.0
+  sample_values:
+  - Text
+  - Access Canberra
+  - City Services
+  - Transport Canberra
+  - ACT Government
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: contributing-agency-program-website
+  section: Contributing Agency
+  field: Program Website
+  catalog_key: Contributing-Agency_Program-Website
+  pref_label: 'Contributing Agency: Program Website'
+  dataset_count: 35
+  coverage_pct: 35.0
+  sample_values:
+  - health.act.gov.au/hps
+  - https://www.accesscanberra.act.gov.au/app/services/licence/
+  - https://www.accesscanberra.act.gov.au/app/services/pest_weed_control_operators/
+  - https://www.accesscanberra.act.gov.au/business-and-work/real-estate-and-property/assistant-agent-registrations
+  - https://www.accesscanberra.act.gov.au/business-and-work/real-estate-and-property/licensing-for-business-real-estate-and-
+  mapping:
+    concept: program_url
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-set-coverage-geospatial-coverage
+  section: Data Set Coverage
+  field: Geospatial Coverage
+  catalog_key: Data-Set-Coverage_Geospatial-Coverage
+  pref_label: 'Data Set Coverage: Geospatial Coverage'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - Australian Capital Territory
+  - ACT only
+  - Australian Capital Territory (ACT)
+  - ACT
+  - All of ACT
+  mapping:
+    concept: spatial_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: data-set-coverage-temporal-coverage
+  section: Data Set Coverage
+  field: Temporal Coverage
+  catalog_key: Data-Set-Coverage_Temporal-Coverage
+  pref_label: 'Data Set Coverage: Temporal Coverage'
+  dataset_count: 19
+  coverage_pct: 19.0
+  sample_values:
+  - Snapshot at point in time
+  - 2012 until current
+  - 2019 onward
+  - July 2021 -
+  - 1 Jul 2016, to the end of the most recent month
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-set-coverage-update-regularity
+  section: Data Set Coverage
+  field: Update Regularity
+  catalog_key: Data-Set-Coverage_Update-Regularity
+  pref_label: 'Data Set Coverage: Update Regularity'
+  dataset_count: 18
+  coverage_pct: 18.0
+  sample_values:
+  - Annual
+  - Monthly
+  - Updated every weeknight
+  - Daily
+  - Updated weekdays at approx. 5:30 pm
+  mapping: null
+- id: data-set-coverage-update-frequency
+  section: Data Set Coverage
+  field: Update Frequency
+  catalog_key: Data-Set-Coverage_Update-Frequency
+  pref_label: 'Data Set Coverage: Update Frequency'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - Hourly
+  - Daily
+  - Monthly
+  - Weekdays
+  - Weekly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: related-data-data-dictionary
+  section: Related Data
+  field: Data Dictionary
+  catalog_key: Related-Data_Data-Dictionary
+  pref_label: 'Related Data: Data Dictionary'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - ACT Health Data Repository
+  - https://www.transport.act.gov.au/contact-us/information-for-developers
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: contributing-agency-agency-program
+  section: Contributing Agency
+  field: Agency Program
+  catalog_key: Contributing-Agency_Agency-Program
+  pref_label: 'Contributing Agency: Agency Program'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Text
+  - ACT and Queanbeyan-Palerang Household Travel Survey (ACTQP HTS)
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: data-set-coverage-granularity
+  section: Data Set Coverage
+  field: Granularity
+  catalog_key: Data-Set-Coverage_Granularity
+  pref_label: 'Data Set Coverage: Granularity'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - Medium-Fine
+  - Suburb / Split suburb collection zones
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: related-data-related-data-set
+  section: Related Data
+  field: Related Data Set
+  catalog_key: Related-Data_Related-Data-Set
+  pref_label: 'Related Data: Related Data Set'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - https://www.tenders.act.gov.au/contract/search
+  mapping: null

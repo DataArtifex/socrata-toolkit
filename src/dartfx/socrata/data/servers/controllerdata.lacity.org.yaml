@@ -1,0 +1,97 @@
+hostname: controllerdata.lacity.org
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:35+00:00'
+catalog_dataset_count: 87
+sampled_datasets: 87
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: update-information-refresh-rate
+  section: Update Information
+  field: Refresh Rate
+  catalog_key: Update-Information_Refresh-Rate
+  pref_label: 'Update Information: Refresh Rate'
+  dataset_count: 51
+  coverage_pct: 58.6
+  sample_values:
+  - Everyday Monday To Friday
+  - bi-weekly
+  - Monthly
+  - monthly
+  - Annual
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-department
+  section: Department
+  field: Department
+  catalog_key: Department_Department
+  pref_label: 'Department: Department'
+  dataset_count: 43
+  coverage_pct: 49.4
+  sample_values:
+  - Controller
+  - Neighborhood Empowerment
+  - Los Angeles City Controller
+  - Department of Water and Power
+  - Water and Power
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-division
+  section: Department
+  field: Division
+  catalog_key: Department_Division
+  pref_label: 'Department: Division'
+  dataset_count: 40
+  coverage_pct: 46.0
+  sample_values:
+  - FMS
+  - Payroll
+  - Funding
+  - GAAP
+  - Financial Reporting
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-system
+  section: Department
+  field: System
+  catalog_key: Department_System
+  pref_label: 'Department: System'
+  dataset_count: 36
+  coverage_pct: 41.4
+  sample_values:
+  - FMS
+  - PaySR
+  - CAFR
+  - N/A
+  - Financial Reporting
+  mapping:
+    concept: collection
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-owner-data-owner
+  section: Data Owner
+  field: Data Owner
+  catalog_key: Data-Owner_Data-Owner
+  pref_label: 'Data Owner: Data Owner'
+  dataset_count: 3
+  coverage_pct: 3.4
+  sample_values:
+  - Controller's Office
+  mapping: null

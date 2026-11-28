@@ -472,3 +472,54 @@ def test_cli_dataset_not_found() -> None:
     result = runner.invoke(app, ["dataset", "non-existent-id", "-s", "data.sf.gov"])
     assert result.exit_code != 0
     assert "Error fetching dataset" in result.stdout
+
+
+def test_cli_non_tabular_asset_handling(monkeypatch: pytest.MonkeyPatch) -> None:
+    file_view = {
+        "id": "file-cli1",
+        "assetType": "file",
+        "name": "CLI File Asset",
+        "blobFilename": "report.pdf",
+        "blobMimeType": "application/pdf",
+        "grants": [{"type": "viewer", "flags": ["public"]}],
+    }
+
+    class MockResponse:
+        status_code = 200
+        text = json.dumps(file_view)
+
+        @staticmethod
+        def json():
+            return file_view
+
+    monkeypatch.setattr("requests.get", lambda *_args, **_kwargs: MockResponse())
+
+    # dataset overview works cleanly without variables table
+    res_ds = runner.invoke(app, ["dataset", "file-cli1", "-s", "data.sf.gov"])
+    assert res_ds.exit_code == 0
+    assert "CLI File Asset" in res_ds.stdout
+    assert "Columns / Variables" not in res_ds.stdout
+    assert "File Download" in res_ds.stdout
+
+    # variables command exits cleanly with message
+    res_vars = runner.invoke(app, ["variables", "file-cli1", "-s", "data.sf.gov"])
+    assert res_vars.exit_code != 0
+    assert "no tabular columns" in res_vars.stdout
+
+    # cdif-discovery works cleanly
+    res_cdif = runner.invoke(app, ["metadata", "file-cli1", "-f", "cdif-discovery", "-s", "data.sf.gov"])
+    assert res_cdif.exit_code == 0
+
+    # croissant and ddi fail gracefully with a clear tabular-dataset message
+    res_croissant = runner.invoke(app, ["metadata", "file-cli1", "-f", "croissant", "-s", "data.sf.gov"])
+    assert res_croissant.exit_code != 0
+    assert "tabular dataset" in res_croissant.stdout
+
+    res_ddi = runner.invoke(app, ["metadata", "file-cli1", "-f", "ddi", "-s", "data.sf.gov"])
+    assert res_ddi.exit_code != 0
+    assert "tabular dataset" in res_ddi.stdout
+
+    # code fails gracefully rather than silently generating SODA code for a file asset
+    res_code = runner.invoke(app, ["code", "file-cli1", "-e", "python", "-s", "data.sf.gov"])
+    assert res_code.exit_code != 0
+    assert "tabular dataset" in res_code.stdout

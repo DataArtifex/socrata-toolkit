@@ -1,0 +1,156 @@
+hostname: data.cityofnewyork.us
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:39+00:00'
+catalog_dataset_count: 2422
+sampled_datasets: 100
+resolved_views: 3
+scan_error: null
+custom_fields:
+- id: dataset-information-agency
+  section: Dataset Information
+  field: Agency
+  catalog_key: Dataset-Information_Agency
+  pref_label: 'Dataset Information: Agency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Department of Buildings (DOB)
+  - Office of Technology and Innovation (OTI)
+  - Department of Transportation (DOT)
+  - Department of Health and Mental Hygiene (DOHMH)
+  - Taxi and Limousine Commission (TLC)
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-automation
+  section: Update
+  field: Automation
+  catalog_key: Update_Automation
+  pref_label: 'Update: Automation'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: update-update-frequency
+  section: Update
+  field: Update Frequency
+  catalog_key: Update_Update-Frequency
+  pref_label: 'Update: Update Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Daily
+  - Annually
+  - Every weekday
+  - As needed
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-date-made-public
+  section: Update
+  field: Date Made Public
+  catalog_key: Update_Date-Made-Public
+  pref_label: 'Update: Date Made Public'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - 6/28/2016
+  - 12/31/2021
+  - 9/15/2025
+  - 12/4/2018
+  - 7/13/2017
+  mapping:
+    concept: date_issued
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-data-change-frequency
+  section: Update
+  field: Data Change Frequency
+  catalog_key: Update_Data-Change-Frequency
+  pref_label: 'Update: Data Change Frequency'
+  dataset_count: 31
+  coverage_pct: 31.0
+  sample_values:
+  - As needed
+  - Hourly
+  - Several times per minute each day
+  - Daily
+  - As Needed
+  mapping:
+    concept: data_change_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-collection-data-collection
+  section: Data Collection
+  field: Data Collection
+  catalog_key: Data-Collection_Data-Collection
+  pref_label: 'Data Collection: Data Collection'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - DOB NOW Elevator Permits Data
+  - Motor Vehicle Collisions
+  - HPD Charge Data
+  - CCRB Complaints Database
+  - Department of Finance Digital Tax Map
+  mapping:
+    concept: methodology
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-update-frequency-details
+  section: Update
+  field: Update Frequency Details
+  catalog_key: Update_Update-Frequency-Details
+  pref_label: 'Update: Update Frequency Details'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - Updates are made annually, with the possibility of ad hoc updates if needed.
+  - The publishing frequency is based on the submission of new proposed sites by the
+    vendor.  The frequency can range from m
+  - The underlying data changes second-to-second in the system of record.
+  - Data may be sporadic during winter (off-season)
+  - 'DOF Tax Map Unit (TMU) makes daily edits to the Tax Map that can be observed
+    on DOF''s Property Information Portal. Note:'
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: legislative-compliance-geo-coding-attached
+  section: Legislative Compliance
+  field: Geo coding Attached?
+  catalog_key: Legislative-Compliance_Geo-coding-Attached?
+  pref_label: 'Legislative Compliance: Geo coding Attached?'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - 'No'
+  mapping: null
+- id: legislative-compliance-geo-coding-attached
+  section: Legislative Compliance
+  field: Geo-coding Attached?
+  catalog_key: null
+  pref_label: 'Legislative Compliance: Geo-coding Attached?'
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - 'No'
+  mapping: null

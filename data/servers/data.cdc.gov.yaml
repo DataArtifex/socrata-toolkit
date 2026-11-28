@@ -1,0 +1,705 @@
+hostname: data.cdc.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 1098
+sampled_datasets: 100
+resolved_views: 6
+scan_error: null
+custom_fields:
+- id: common-core-bureau-code
+  section: Common Core
+  field: Bureau Code
+  catalog_key: Common-Core_Bureau-Code
+  pref_label: 'Common Core: Bureau Code'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - 009:20
+  - 009:00
+  - 009:38
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - nssp@cdc.gov
+  - nrevss@cdc.gov
+  - cfa@cdc.gov
+  - cdcinfo@cdc.gov
+  - Nrevss@cdc.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Gbedegnon Azondekon
+  - Surveillance and Analytics Team
+  - Center for Forecasting and Outbreak Analytics
+  - National Center for Health Statistics
+  - National Syndromic Surveillance Program
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-program-code
+  section: Common Core
+  field: Program Code
+  catalog_key: Common-Core_Program-Code
+  pref_label: 'Common Core: Program Code'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - 009:037
+  - 009:026
+  - 009:038
+  - 009:020
+  - 009:028
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-bureau-code
+  section: Common Core 3
+  field: Bureau Code
+  catalog_key: Common-Core-3_Bureau-Code
+  pref_label: 'Common Core 3: Bureau Code'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - 009:20
+  - 009:00
+  - 009:38
+  mapping:
+    concept: bureau_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-email
+  section: Common Core 3
+  field: Contact Email
+  catalog_key: Common-Core-3_Contact-Email
+  pref_label: 'Common Core 3: Contact Email'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - nssp@cdc.gov
+  - nrevss@cdc.gov
+  - cfa@cdc.gov
+  - cdcinfo@cdc.gov
+  - Nrevss@cdc.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-contact-name
+  section: Common Core 3
+  field: Contact Name
+  catalog_key: Common-Core-3_Contact-Name
+  pref_label: 'Common Core 3: Contact Name'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - Gbedegnon Azondekon
+  - Surveillance and Analytics Team
+  - Center for Forecasting and Outbreak Analytics
+  - National Center for Health Statistics
+  - National Syndromic Surveillance Program
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-program-code
+  section: Common Core 3
+  field: Program Code
+  catalog_key: Common-Core-3_Program-Code
+  pref_label: 'Common Core 3: Program Code'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - 009:037
+  - 009:026
+  - 009:038
+  - 009:020
+  - 009:028
+  mapping:
+    concept: program_code
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-geographic-coverage
+  section: Common Core
+  field: Geographic Coverage
+  catalog_key: Common-Core_Geographic-Coverage
+  pref_label: 'Common Core: Geographic Coverage'
+  dataset_count: 76
+  coverage_pct: 76.0
+  sample_values:
+  - US
+  - U.S.
+  - RESP-NET Sites
+  - RSV-NET Sites
+  - COVID-NET Sites
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-suggested-citation
+  section: Data Quality
+  field: Suggested Citation
+  catalog_key: Data-Quality_Suggested-Citation
+  pref_label: 'Data Quality: Suggested Citation'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - Centers for Disease Control and Prevention. Percent positivity of respiratory
+    viruses by nucleic acid amplification test
+  - Centers for Disease Control and Prevention, Center for Forecasting and Outbreak
+    Analytics, Epidemic Trend based on Rt [d
+  - National Center for Health Statistics. Provisional Percent of Deaths for COVID-19,
+    Influenza, and RSV by Select Characte
+  - 'Centers for Disease Control and Prevention, Respiratory Virus Response . (2023).
+    2023 Respiratory Virus Response - NSSP '
+  - Centers for Disease Control and Prevention, Respiratory Virus Response. (2024).
+    NSSP Emergency Department Visits - COVID
+  mapping: null
+- id: common-core-homepage
+  section: Common Core
+  field: Homepage
+  catalog_key: Common-Core_Homepage
+  pref_label: 'Common Core: Homepage'
+  dataset_count: 65
+  coverage_pct: 65.0
+  sample_values:
+  - https://data.cdc.gov/Laboratory-Surveillance/Percent-Positivity-of-Respiratory-Syncytial-Virus-/3cxc-4k8q
+  - https://covid.cdc.gov/covid-data-tracker/#trends
+  - https://www.cdc.gov/resp-net/dashboard/index.html
+  - https://www.cdc.gov/rsv/php/surveillance/rsv-net.html
+  - https://www.cdc.gov/covid/php/covid-net/index.html
+  mapping:
+    concept: program_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-geographic-name
+  section: Common Core 3
+  field: Geographic Name
+  catalog_key: Common-Core-3_Geographic-Name
+  pref_label: 'Common Core 3: Geographic Name'
+  dataset_count: 65
+  coverage_pct: 65.0
+  sample_values:
+  - US
+  - U.S.
+  - RESP-NET Sites
+  - RSV-NET Sites
+  - COVID-NET Sites
+  mapping: null
+- id: common-core-publisher
+  section: Common Core
+  field: Publisher
+  catalog_key: Common-Core_Publisher
+  pref_label: 'Common Core: Publisher'
+  dataset_count: 63
+  coverage_pct: 63.0
+  sample_values:
+  - CDC
+  - National Center for Health Statistics
+  - National Center for Immunization and Respiratory Diseases (NCIRD)
+  - CDC NWSS
+  - Centers for Disease Control and Prevention
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-update-frequency
+  section: Common Core
+  field: Update Frequency
+  catalog_key: Common-Core_Update-Frequency
+  pref_label: 'Common Core: Update Frequency'
+  dataset_count: 52
+  coverage_pct: 52.0
+  sample_values:
+  - Weekly
+  - R/P1W
+  - R/P1M
+  - R/P1Y
+  - Annual R/P1Y
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-geospatial-resolution
+  section: Data Quality
+  field: Geospatial Resolution
+  catalog_key: Data-Quality_Geospatial-Resolution
+  pref_label: 'Data Quality: Geospatial Resolution'
+  dataset_count: 52
+  coverage_pct: 52.0
+  sample_values:
+  - National, HHS Region, State
+  - Nation
+  - State/territory, national
+  - U.S. State and Territory
+  - Jurisdiction
+  mapping:
+    concept: spatial_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: common-core-public-access-level
+  section: Common Core
+  field: Public Access Level
+  catalog_key: Common-Core_Public-Access-Level
+  pref_label: 'Common Core: Public Access Level'
+  dataset_count: 51
+  coverage_pct: 51.0
+  sample_values:
+  - public
+  - non-public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-publisher
+  section: Common Core 3
+  field: Publisher
+  catalog_key: Common-Core-3_Publisher
+  pref_label: 'Common Core 3: Publisher'
+  dataset_count: 51
+  coverage_pct: 51.0
+  sample_values:
+  - CDC
+  - National Center for Health Statistics
+  - National Center for Immunization and Respiratory Diseases (NCIRD)
+  - CDC NWSS
+  - Centers for Disease Control and Prevention
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-language
+  section: Common Core
+  field: Language
+  catalog_key: Common-Core_Language
+  pref_label: 'Common Core: Language'
+  dataset_count: 46
+  coverage_pct: 46.0
+  sample_values:
+  - English
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-public-access-level
+  section: Common Core 3
+  field: Public Access Level
+  catalog_key: Common-Core-3_Public-Access-Level
+  pref_label: 'Common Core 3: Public Access Level'
+  dataset_count: 46
+  coverage_pct: 46.0
+  sample_values:
+  - public
+  - non-public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-footnotes
+  section: Data Quality
+  field: Footnotes
+  catalog_key: Data-Quality_Footnotes
+  pref_label: 'Data Quality: Footnotes'
+  dataset_count: 44
+  coverage_pct: 44.0
+  sample_values:
+  - 'Adenovirus: Adenovirus detections reported to NREVSS from respiratory specimen
+    testing (for example, nasopharyngeal swab'
+  - Percent positivity is calculated by dividing the number of positive nucleic acid
+    amplification tests (NAATs), also known
+  - The data represent SARS-CoV-2 Nucleic Acid Amplification Test (NAAT) results,
+    which include reverse transcriptase-polyme
+  - https://data.cdc.gov/dataset/DQS-Health-United-States-Dataset-Footnote-Lookup/9xt5-u42s
+  - 'Note: Because IIS data are intended to capture all vaccinations administered
+    within a jurisdiction rather than a sample,'
+  mapping: null
+- id: common-core-3-restriction-status
+  section: Common Core 3
+  field: Restriction Status
+  catalog_key: Common-Core-3_Restriction-Status
+  pref_label: 'Common Core 3: Restriction Status'
+  dataset_count: 41
+  coverage_pct: 41.0
+  sample_values:
+  - public
+  - Public
+  mapping: null
+- id: common-core-3-update-frequency
+  section: Common Core 3
+  field: Update Frequency
+  catalog_key: Common-Core-3_Update-Frequency
+  pref_label: 'Common Core 3: Update Frequency'
+  dataset_count: 40
+  coverage_pct: 40.0
+  sample_values:
+  - Weekly
+  - R/P1W
+  - Monthly
+  - Annually
+  - Four Weeks
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-language
+  section: Common Core 3
+  field: Language
+  catalog_key: Common-Core-3_Language
+  pref_label: 'Common Core 3: Language'
+  dataset_count: 38
+  coverage_pct: 38.0
+  sample_values:
+  - English
+  mapping:
+    concept: language
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-temporal-applicability
+  section: Common Core
+  field: Temporal Applicability
+  catalog_key: Common-Core_Temporal-Applicability
+  pref_label: 'Common Core: Temporal Applicability'
+  dataset_count: 37
+  coverage_pct: 37.0
+  sample_values:
+  - Data from 2019-07-06 to present
+  - '2027-07-23'
+  - 2020-12-06/2024-02-04
+  - 07/23/2027
+  - 2022-12-31/2024-02-17
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-geographic-unit-of-analysis
+  section: Data Quality
+  field: Geographic Unit of Analysis
+  catalog_key: Data-Quality_Geographic-Unit-of-Analysis
+  pref_label: 'Data Quality: Geographic Unit of Analysis'
+  dataset_count: 32
+  coverage_pct: 32.0
+  sample_values:
+  - National; HHS Region; State
+  - State, National
+  - Nation
+  - National, State
+  - State
+  mapping:
+    concept: geographic_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: common-core-3-temporal-applicability
+  section: Common Core 3
+  field: Temporal Applicability
+  catalog_key: Common-Core-3_Temporal-Applicability
+  pref_label: 'Common Core 3: Temporal Applicability'
+  dataset_count: 28
+  coverage_pct: 28.0
+  sample_values:
+  - Data from 2019-07-06 to present
+  - '2027-07-23'
+  - 2020-12-06/2024-02-04
+  - 07/23/2027
+  - 2022-12-31/2024-02-17
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-analytical-methods-reference
+  section: Data Quality
+  field: Analytical Methods Reference
+  catalog_key: Data-Quality_Analytical-Methods-Reference
+  pref_label: 'Data Quality: Analytical Methods Reference'
+  dataset_count: 17
+  coverage_pct: 17.0
+  sample_values:
+  - https://www.cdc.gov/mmwr/volumes/72/wr/mm7219e1.htm  https://academic.oup.com/jid/article/216/3/345/3860464
+    https://www.
+  - https://academic.oup.com/jid/article/216/3/345/3860464; https://www.cdc.gov/mmwr/volumes/72/wr/mm7214a1.htm
+  - https://www.cdc.gov/mmwr/volumes/72/wr/mm7205e2.htm#suggestedcitation; https://www.cdc.gov/mmwr/volumes/72/wr/mm7219e1.h
+  - N/A
+  - https://www.cdc.gov/nchs/hus/sources-definitions.htm
+  mapping:
+    concept: documentation_url
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: common-core-issued
+  section: Common Core
+  field: Issued
+  catalog_key: Common-Core_Issued
+  pref_label: 'Common Core: Issued'
+  dataset_count: 15
+  coverage_pct: 15.0
+  sample_values:
+  - '2020-05-01'
+  - N/A
+  - '2026-11-24'
+  - 7/23/2023
+  - 7/27/2023
+  mapping:
+    concept: date_issued
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-access-level-comment
+  section: Common Core
+  field: Access Level Comment
+  catalog_key: Common-Core_Access-Level-Comment
+  pref_label: 'Common Core: Access Level Comment'
+  dataset_count: 9
+  coverage_pct: 9.0
+  sample_values:
+  - N/A
+  - 'For users with SAMS access, use NHSN-ServiceNow to submit questions to the NHSN
+    Help Desk, available here: https://servi'
+  mapping:
+    concept: access_rights
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: common-core-described-by
+  section: Common Core
+  field: Described By
+  catalog_key: Common-Core_Described-By
+  pref_label: 'Common Core: Described By'
+  dataset_count: 9
+  coverage_pct: 9.0
+  sample_values:
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Su/9tjt-seye
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Su/cchw-gdwa
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Pa/wrev-kwxu
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Se/ix4g-rt8v
+  - https://data.cdc.gov/dataset/2022-Final-Assisted-Reproductive-Technology-ART-Su/cchw-gdwa
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-references
+  section: Common Core
+  field: References
+  catalog_key: Common-Core_References
+  pref_label: 'Common Core: References'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - https://www.cdc.gov/ncird/surveillance/respiratory-illnesses/index.html#companion-guide
+  - https://covid.cdc.gov/covid-data-tracker/
+  - 'NHSN Hospital Respiratory Data (HRD) Reporting: https://www.cdc.gov/nhsn/psc/hospital-respiratory-reporting.html  NHSN
+    H'
+  - 'NHSN Long-Term Care Respiratory Pathogens and Vaccination (RPV) Reporting: https://www.cdc.gov/nhsn/ltc/weekly-covid-vac'
+  - NHSN Hospital Respiratory Data (HRD) Reporting: https://www.cdc.gov/nhsn/psc/hospital-respiratory-reporting.html NHSN
+    Ho
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-described-by
+  section: Common Core 3
+  field: Described By
+  catalog_key: Common-Core-3_Described-By
+  pref_label: 'Common Core 3: Described By'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - https://data.cdc.gov/dataset/2022-Final-Assisted-Reproductive-Technology-ART-Su/9tjt-seye
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Su/cchw-gdwa
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Se/ix4g-rt8v
+  - https://data.cdc.gov/dataset/2020-Final-Assisted-Reproductive-Technology-ART-Pa/wrev-kwxu
+  - https://chronicdata.cdc.gov/Behavioral-Risk-Factors/Behavioral-Risk-Factor-Surveillance-System-BRFSS-H/iuq5-y9ct
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-status
+  section: Common Core 3
+  field: Status
+  catalog_key: Common-Core-3_Status
+  pref_label: 'Common Core 3: Status'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - Completed
+  - In-Progress
+  - Archived
+  mapping: null
+- id: common-core-collection
+  section: Common Core
+  field: Collection
+  catalog_key: Common-Core_Collection
+  pref_label: 'Common Core: Collection'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - 'Yes'
+  - N/A
+  mapping:
+    concept: collection
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-geographic-coverage
+  section: Common Core 3
+  field: Geographic Coverage
+  catalog_key: Common-Core-3_Geographic-Coverage
+  pref_label: 'Common Core 3: Geographic Coverage'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - National, State, Health Service Area (HSA)
+  - United States
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-glossary-methodology
+  section: Dataset Information
+  field: Glossary/Methodology
+  catalog_key: Dataset-Information_Glossary/Methodology
+  pref_label: 'Dataset Information: Glossary/Methodology'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - 'Data are submitted to CDC daily and processed typically within 24 hours using
+    condition-specific inclusion criteria and '
+  - http://arpsp.cdc.gov/resources/AR_DataMethodology_2026.pdf
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: common-core-data-standard
+  section: Common Core
+  field: Data Standard
+  catalog_key: Common-Core_Data-Standard
+  pref_label: 'Common Core: Data Standard'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - N/A
+  mapping: null
+- id: common-core-footnotes
+  section: Common Core
+  field: Footnotes
+  catalog_key: Common-Core_Footnotes
+  pref_label: 'Common Core: Footnotes'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Number of deaths reported in this table are the total number of deaths received
+    and coded as of the date of analysis, an
+  mapping: null
+- id: common-core-isqualitydata
+  section: Common Core
+  field: IsQualityData
+  catalog_key: Common-Core_IsQualityData
+  pref_label: 'Common Core: IsQualityData'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - N/A
+  mapping: null
+- id: common-core-primary-it-investment-uii
+  section: Common Core
+  field: Primary IT Investment UII
+  catalog_key: Common-Core_Primary-IT-Investment-UII
+  pref_label: 'Common Core: Primary IT Investment UII'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - N/A
+  mapping: null
+- id: common-core-system-of-records
+  section: Common Core
+  field: System of Records
+  catalog_key: Common-Core_System-of-Records
+  pref_label: 'Common Core: System of Records'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - N/A
+  mapping:
+    concept: collection
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-3-source
+  section: Common Core 3
+  field: Source
+  catalog_key: Common-Core-3_Source
+  pref_label: 'Common Core 3: Source'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - https://www.cdc.gov/cfa-modeling-and-forecasting/rt-estimates
+  mapping:
+    concept: methodology
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-geographic-coverage
+  section: Data Quality
+  field: Geographic Coverage
+  catalog_key: Data-Quality_Geographic-Coverage
+  pref_label: 'Data Quality: Geographic Coverage'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - United States, Puerto Rico
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic

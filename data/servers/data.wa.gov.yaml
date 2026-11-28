@@ -1,0 +1,236 @@
+hostname: data.wa.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:18+00:00'
+catalog_dataset_count: 1080
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: temporal-period-of-time
+  section: Temporal
+  field: Period of Time
+  catalog_key: Temporal_Period-of-Time
+  pref_label: 'Temporal: Period of Time'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - This will be a continuing creel summary
+  - This is a growing list focused on more recent fisheries.
+  - Timeline varies by project
+  - Data retrieval starts in 2016
+  - This is a growing list as new and existing projects start using the centralized
+    WDFW freshwater creel database.
+  mapping: null
+- id: temporal-posting-frequency
+  section: Temporal
+  field: Posting Frequency
+  catalog_key: Temporal_Posting-Frequency
+  pref_label: 'Temporal: Posting Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - nightly
+  - twice daily
+  - Daily
+  - Every 3 hours
+  - Nightly
+  mapping: null
+- id: notes-1
+  section: Notes
+  field: '1.'
+  catalog_key: Notes_1.-
+  pref_label: 'Notes: 1.'
+  dataset_count: 35
+  coverage_pct: 35.0
+  sample_values:
+  - 'Terms of use: These data are released to the public domain, conditioned on acceptance
+    of the statutorily imposed limitat'
+  - This dataset contains a list of all campaign finance reports (C3 and C4) for the
+    last 10 years including attached schedu
+  - Updated nightly as of 1/10/2014.
+  - 'L&I Contractor Insurance Data is updated thee times per day: 8:00 a.m., 12:15
+    p.m., 5:15 p.m.'
+  - 'L&I Contractor Contractor Data is updated thee times per day: 7:30 a.m., 12:15
+    p.m., 5:15 p.m.'
+  mapping: null
+- id: notes-2
+  section: Notes
+  field: '2.'
+  catalog_key: Notes_2.-
+  pref_label: 'Notes: 2.'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - 'Condition of release: This publication constitutes a list of individuals prepared
+    by the Washington State Public Disclos'
+  - ContractorLicenseNumber field is the unique identifier
+  - Data Disclaimer - http://www.ecology.wa.gov/copyright.html
+  - 'Contact Us: https://www.doh.wa.gov/AboutUs/ProgramsandServices/HealthSystemsQualityAssurance/ContactUs#heading28603'
+  - 'Disclaimer: In the interest of transparency, the Board has made a copy of the
+    selected portions of the database availabl'
+  mapping: null
+- id: identification-originator
+  section: Identification
+  field: Originator
+  catalog_key: Identification_Originator
+  pref_label: 'Identification: Originator'
+  dataset_count: 20
+  coverage_pct: 20.0
+  sample_values:
+  - WDFW
+  - Shorelands & Environmental Assistance (SEA) Program
+  - Washington State Board of Accountancy
+  - Public Disclosure Commission
+  - State of Washington Open Data Program
+  mapping: null
+- id: identification-metadata-language
+  section: Identification
+  field: Metadata Language
+  catalog_key: Identification_Metadata-Language
+  pref_label: 'Identification: Metadata Language'
+  dataset_count: 18
+  coverage_pct: 18.0
+  sample_values:
+  - English
+  mapping:
+    concept: language
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: notes-3
+  section: Notes
+  field: '3.'
+  catalog_key: Notes_3.-
+  pref_label: 'Notes: 3.'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - UBI may have multiple records associated with it
+  - 'Profession-Specific Guidance: https://www.doh.wa.gov/LicensesPermitsandCertificates/ProfessionsNewReneworUpdate'
+  - Please review the 2026-report-card-assessment-change-qa.pdf to learn about the
+    changes to assessment reporting.
+  - For more information on the highly capable program, please visit https://ospi.k12.wa.us/student-success/learning-alterna
+  - 'The Fuel Type of ‘Unpowered’ may be assigned to vehicles of any Primary Use Class.
+    These are most likely vehicles being '
+  mapping: null
+- id: notes-4
+  section: Notes
+  field: '4.'
+  catalog_key: Notes_4.-
+  pref_label: 'Notes: 4.'
+  dataset_count: 9
+  coverage_pct: 9.0
+  sample_values:
+  - The format of the data in the CredentialNumber column was changed during an update
+    of the underlying data system in Marc
+  - Fiscal Year 2017 is incomplete because the dataset starts January 2017. Depending
+    on when the data is viewed, the curren
+  - Originals – when vehicle ownership is recorded for the first time in Washington.
+    These could be brand new vehicles or us
+  - Due to adjustments related to vehicle registration, transactional counts may change
+    from prior publications.
+  - While bond information is included in this dataset, not every license type requires
+    a bond to be on record. One bond can
+  mapping: null
+- id: notes-5
+  section: Notes
+  field: '5.'
+  catalog_key: Notes_5.-
+  pref_label: 'Notes: 5.'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - The provider birth year column results have been removed from this data set for
+    information privacy. The column and colu
+  - Due to adjustments related to vehicle registration, transactional counts may change
+    from prior publications.
+  - Transfers – when the owner of a vehicle that was already titled in Washington
+    changes.
+  - In this dataset, you may encounter the date 12/31/9999. This is not a typo or
+    an error.  It is used when a specific date
+  - Beginning with January 2023 data, this dataset has been expanded to include licenses
+    regardless of where the licensee re
+  mapping: null
+- id: notes-6
+  section: Notes
+  field: '6.'
+  catalog_key: Notes_6.-
+  pref_label: 'Notes: 6.'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - Due to system issues, transactions for January and February 2022 are lower than
+    expected.
+  - In April 2020, all driver licensing offices were closed due to the Coronavirus/Covid19.
+     Due to this, there is no data f
+  mapping: null
+- id: notes-1
+  section: Notes
+  field: '1. '
+  catalog_key: null
+  pref_label: 'Notes: 1. '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - 'This data includes the following transaction types:'
+  mapping: null
+- id: notes-2
+  section: Notes
+  field: '2. '
+  catalog_key: null
+  pref_label: 'Notes: 2. '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - Original transactions are first-time issuances of licenses.
+  mapping: null
+- id: notes-3
+  section: Notes
+  field: '3. '
+  catalog_key: null
+  pref_label: 'Notes: 3. '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - Renewal transactions represent a continuation of licensing privileges.
+  mapping: null
+- id: notes-4
+  section: Notes
+  field: '4. '
+  catalog_key: null
+  pref_label: 'Notes: 4. '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - Reinstatement transactions occur when previously lapsed licensing privileges have
+    been reactivated.
+  mapping: null
+- id: notes-5
+  section: Notes
+  field: '5. '
+  catalog_key: null
+  pref_label: 'Notes: 5. '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - Beginning with January 2023 data, this dataset has been expanded to include licenses
+    regardless of where the licensee re
+  mapping: null
+- id: notes-6
+  section: Notes
+  field: '6. '
+  catalog_key: null
+  pref_label: 'Notes: 6. '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - Due to system issues, transactions for January and February 2022 are lower than
+    expected.
+  mapping: null

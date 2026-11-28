@@ -1,0 +1,79 @@
+hostname: data.bayareametro.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:22+00:00'
+catalog_dataset_count: 1992
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: data-management-format
+  section: Data Management
+  field: Format
+  catalog_key: Data-Management_Format
+  pref_label: 'Data Management: Format'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - table
+  - geo
+  mapping: null
+- id: data-management-geographic-location
+  section: Data Management
+  field: Geographic Location
+  catalog_key: Data-Management_Geographic-Location
+  pref_label: 'Data Management: Geographic Location'
+  dataset_count: 6
+  coverage_pct: 6.0
+  sample_values:
+  - AD_Region - Bay Area
+  - AD_Community - West Oakland
+  - AD_Community - East Oakland
+  mapping:
+    concept: spatial_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-management-documentation-link
+  section: Data Management
+  field: Documentation Link
+  catalog_key: Data-Management_Documentation-Link
+  pref_label: 'Data Management: Documentation Link'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - https://github.com/BayAreaMetro/baaqmd-demo/blob/main/ab617/datasets/population/README.md
+  - https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40
+  - https://www.baaqmd.gov/~/media/files/ab617-community-health/west-oakland/100219-files/final-plan-vol-2-100219-pdf.pdf?la
+  - https://www.baaqmd.gov/~/media/files/ab617-community-health/west-oakland/100219-files/final-plan-vol-1-100219-pdf.pdf?la
+  mapping:
+    concept: documentation_url
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-management-arcgis-online-link
+  section: Data Management
+  field: ArcGIS Online Link
+  catalog_key: Data-Management_ArcGIS-Online-Link
+  pref_label: 'Data Management: ArcGIS Online Link'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - url
+  mapping: null
+- id: data-management-unit-of-analysis
+  section: Data Management
+  field: Unit of Analysis
+  catalog_key: Data-Management_Unit-of-Analysis
+  pref_label: 'Data Management: Unit of Analysis'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - block group
+  mapping: null

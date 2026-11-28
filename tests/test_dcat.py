@@ -79,3 +79,63 @@ def test_dcat_profiles(sfo_server, sfo_dataset_311):
     assert (ds_uri, dcat_ap.DCATAP.applicableLegislation, URIRef(dcat_ap_hvd.HVD_REGULATION)) in g_hvd
     dist_uri = URIRef(sfo_dataset_311.csv_download_url)
     assert (dist_uri, DCAT.accessURL, dist_uri) in g_hvd
+
+
+def test_dcat_non_tabular_assets(sfo_server):
+    from dartfx.socrata import SocrataDataset
+
+    sfo_server.memory_cache["dcat-file"] = {
+        "id": "dcat-file",
+        "assetType": "file",
+        "name": "Shapefile ZIP",
+        "blobFilename": "boundaries.zip",
+        "blobMimeType": "application/zip",
+    }
+    sfo_server.memory_cache["dcat-href"] = {
+        "id": "dcat-href",
+        "assetType": "href",
+        "name": "External GeoJSON",
+        "metadata": {
+            "additionalAccessPoints": [
+                {"title": "GeoJSON", "urls": {"application/geo+json": "https://example.org/data.geojson"}}
+            ]
+        },
+    }
+    file_ds = SocrataDataset(server=sfo_server, id="dcat-file")
+    href_ds = SocrataDataset(server=sfo_server, id="dcat-href")
+
+    g = DcatGenerator(sfo_server, [file_ds, href_ds]).get_graph()
+    assert (URIRef("https://data.sf.gov/download/dcat-file/application%2Fzip"), None, DCAT.Distribution) in g
+    assert (URIRef("https://example.org/data.geojson"), None, DCAT.Distribution) in g
+    assert (None, None, DCAT.DataService) not in g
+
+
+def test_dcat_handles_file_and_href_assets(sfo_server):
+    from dartfx.socrata import SocrataDataset
+
+    sfo_server.memory_cache["dcat-file"] = {
+        "id": "dcat-file",
+        "assetType": "file",
+        "name": "Uploaded XML",
+        "blobFilename": "export.xml",
+        "blobMimeType": "application/xml",
+    }
+    sfo_server.memory_cache["dcat-href"] = {
+        "id": "dcat-href",
+        "assetType": "href",
+        "name": "External GeoJSON",
+        "metadata": {
+            "additionalAccessPoints": [{"urls": {"application/geo+json": "https://example.org/data.geojson"}}]
+        },
+    }
+    file_ds = SocrataDataset(server=sfo_server, id="dcat-file")
+    href_ds = SocrataDataset(server=sfo_server, id="dcat-href")
+
+    g = DcatGenerator(sfo_server, [file_ds, href_ds]).get_graph()
+    file_dist = URIRef("https://data.sf.gov/download/dcat-file/application%2Fxml")
+    href_dist = URIRef("https://example.org/data.geojson")
+    assert (URIRef(file_ds.landing_page), DCAT.distribution, file_dist) in g
+    assert (file_dist, DCAT.downloadURL, file_dist) in g
+    assert (URIRef(href_ds.landing_page), DCAT.distribution, href_dist) in g
+    assert (href_dist, DCAT.accessURL, href_dist) in g
+    assert (None, None, DCAT.DataService) not in g

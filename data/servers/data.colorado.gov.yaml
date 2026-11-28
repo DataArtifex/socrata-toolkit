@@ -1,0 +1,571 @@
+hostname: data.colorado.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 640
+sampled_datasets: 100
+resolved_views: 5
+scan_error: null
+custom_fields:
+- id: contributing-agency-information-agency-program-page
+  section: Contributing Agency Information
+  field: Agency Program Page
+  catalog_key: Contributing-Agency-Information_Agency-Program-Page
+  pref_label: 'Contributing Agency Information: Agency Program Page'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - https://water.state.co.us
+  - https://water.state.co.us/Home/Pages/default.aspx
+  - https://opendata-geospatialdenver.hub.arcgis.com/
+  - https://www.codot.gov/
+  - https://www.colorado.gov/revenue
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-expected-update-frequency
+  section: Data Quality
+  field: Expected Update Frequency
+  catalog_key: Data-Quality_Expected-Update-Frequency
+  pref_label: 'Data Quality: Expected Update Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Weekly
+  - Daily
+  - Never
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-updates-update-schedule
+  section: Data Updates
+  field: Update Schedule
+  catalog_key: Data-Updates_Update-Schedule
+  pref_label: 'Data Updates: Update Schedule'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - daily, after midnight
+  - Daily
+  - None
+  - 6th of the Month
+  - Annually
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-updates-update-type
+  section: Data Updates
+  field: Update Type
+  catalog_key: Data-Updates_Update-Type
+  pref_label: 'Data Updates: Update Type'
+  dataset_count: 99
+  coverage_pct: 99.0
+  sample_values:
+  - Automated
+  - Never
+  - Manual
+  mapping: null
+- id: data-description-long-description
+  section: Data Description
+  field: Long Description
+  catalog_key: Data-Description_Long-Description
+  pref_label: 'Data Description: Long Description'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Division of Water Resources (DWR) Active Calls.  The Call is a term used by the
+    state engineer to effectively communicat
+  - Division of Water Resources (DWR) Current Surface Water Conditions.  This is a
+    list of all remote monitored stream, dive
+  - This dataset contains detailed information about land parcels in the City and
+    County of Denver. Each record includes att
+  - Features in this dataset represent traffic counts on public roads under local
+    jurisdiction that are functionally classif
+  - Business names, location, liquor license type and dates regarding liquor compliance
+    checks done by the Colorado Departme
+  mapping: null
+- id: data-updates-expected-update-frequency
+  section: Data Updates
+  field: Expected Update Frequency
+  catalog_key: Data-Updates_Expected-Update-Frequency
+  pref_label: 'Data Updates: Expected Update Frequency'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - daily
+  - Static
+  - monthly
+  - annual
+  - weekly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: point-of-contact-contact-email
+  section: Point of Contact
+  field: Contact Email
+  catalog_key: Point-of-Contact_Contact-Email
+  pref_label: 'Point of Contact: Contact Email'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - bic-help@xentity.com
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: point-of-contact-contact-name
+  section: Point of Contact
+  field: Contact Name
+  catalog_key: Point-of-Contact_Contact-Name
+  pref_label: 'Point of Contact: Contact Name'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Business Intelligence Center of CO
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: publisher-publisher-name
+  section: Publisher
+  field: Publisher Name
+  catalog_key: Publisher_Publisher-Name
+  pref_label: 'Publisher: Publisher Name'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - Business Intelligence Center of CO
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: contributing-agency-information-agency-data-series-page
+  section: Contributing Agency Information
+  field: Agency Data Series Page
+  catalog_key: Contributing-Agency-Information_Agency-Data-Series-Page
+  pref_label: 'Contributing Agency Information: Agency Data Series Page'
+  dataset_count: 96
+  coverage_pct: 96.0
+  sample_values:
+  - https://opendata-geospatialdenver.hub.arcgis.com/datasets/7c53bd0894134e80ae1e478c0789bf49_245/explore
+  - https://dtdapps.codot.gov/otis/trafficdata
+  - https://www.colorado.gov/pacific/enforcement/liquor
+  - https://cdor.colorado.gov/data-and-reports/income-tax-data/corporate-statistics-of-income-reports
+  - https://cdor.colorado.gov/data-and-reports/income-tax-data/income-tax-credits
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: contributing-agency-information-citation
+  section: Contributing Agency Information
+  field: Citation
+  catalog_key: Contributing-Agency-Information_Citation
+  pref_label: 'Contributing Agency Information: Citation'
+  dataset_count: 96
+  coverage_pct: 96.0
+  sample_values:
+  - DNR - Division of Water Resources
+  - City and County of Denver
+  - CDOT - Colorado Department of Transportation
+  - CDOR - Colorado Department of Revenue
+  - BEA - Bureau of Economic Analysis
+  mapping: null
+- id: dataset-coverage-geographic-coverage
+  section: Dataset Coverage
+  field: Geographic Coverage
+  catalog_key: Dataset-Coverage_Geographic-Coverage
+  pref_label: 'Dataset Coverage: Geographic Coverage'
+  dataset_count: 87
+  coverage_pct: 87.0
+  sample_values:
+  - State of Colorado
+  - State
+  - Colorado
+  - City and County of Denver
+  - US
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-coverage-unit-of-analysis
+  section: Dataset Coverage
+  field: Unit of Analysis
+  catalog_key: Dataset-Coverage_Unit-of-Analysis
+  pref_label: 'Dataset Coverage: Unit of Analysis'
+  dataset_count: 87
+  coverage_pct: 87.0
+  sample_values:
+  - Tabular
+  - Vector Line
+  - Tabular Data
+  - Vector Line Data
+  - Vector polygon
+  mapping: null
+- id: contributing-agency-information-data-source
+  section: Contributing Agency Information
+  field: Data Source
+  catalog_key: Contributing-Agency-Information_Data-Source
+  pref_label: 'Contributing Agency Information: Data Source'
+  dataset_count: 83
+  coverage_pct: 83.0
+  sample_values:
+  - https://opendata-geospatialdenver.hub.arcgis.com/
+  - https://dtdapps.codot.gov/otis/trafficdata
+  - https://cdor.colorado.gov/data-and-reports/liquor-data
+  - https://cdor.colorado.gov/data-and-reports/income-tax-data/corporate-statistics-of-income-reports
+  - https://cdor.colorado.gov/data-and-reports/income-tax-data/income-tax-credits
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-updates-source-update-schedule
+  section: Data Updates
+  field: Source Update Schedule
+  catalog_key: Data-Updates_Source-Update-Schedule
+  pref_label: 'Data Updates: Source Update Schedule'
+  dataset_count: 81
+  coverage_pct: 81.0
+  sample_values:
+  - Continual
+  - Static
+  - 6th of the Month
+  - Annually
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: data-description-row-label
+  section: Data Description
+  field: Row Label
+  catalog_key: Data-Description_Row-Label
+  pref_label: 'Data Description: Row Label'
+  dataset_count: 75
+  coverage_pct: 75.0
+  sample_values:
+  - Road annual average daily traffic, length, year updated, and location
+  - Date and agency conducting a compliance check on a business including its location
+    and license type
+  - Name and location of business, liquor license type, number, and expiration date
+  - Name of manufacturer, event or venue name, and location of temporary tasting permit
+  - Name, organization type, date, and event or venue location for special event permit
+  mapping: null
+- id: data-updates-update-method
+  section: Data Updates
+  field: Update Method
+  catalog_key: Data-Updates_Update-Method
+  pref_label: 'Data Updates: Update Method'
+  dataset_count: 68
+  coverage_pct: 68.0
+  sample_values:
+  - Staging Server
+  - Manual
+  - Scheduled updates via socrata
+  mapping: null
+- id: data-updates-total-records-at-initial-publish
+  section: Data Updates
+  field: Total Records At Initial Publish
+  catalog_key: Data-Updates_Total-Records-At-Initial-Publish
+  pref_label: 'Data Updates: Total Records At Initial Publish'
+  dataset_count: 66
+  coverage_pct: 66.0
+  sample_values:
+  - '8714'
+  - '110'
+  - '14558'
+  - '452'
+  - '56'
+  mapping: null
+- id: data-description-collection-method
+  section: Data Description
+  field: Collection Method
+  catalog_key: Data-Description_Collection-Method
+  pref_label: 'Data Description: Collection Method'
+  dataset_count: 53
+  coverage_pct: 53.0
+  sample_values:
+  - annually
+  - Licenses are issued with varying regulations based on different types or permits,
+    and license holders must update the st
+  - Licenses are issued with varying regulations based on different types or permits
+    and license holders must update the sta
+  - Annually
+  - Linear reference data with the use of a Distance Measurement Instrument (DMI),
+    Geo-referenced data with the use of an in
+  mapping:
+    concept: methodology
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-description-collection-mode
+  section: Data Description
+  field: Collection Mode
+  catalog_key: Data-Description_Collection-Mode
+  pref_label: 'Data Description: Collection Mode'
+  dataset_count: 52
+  coverage_pct: 52.0
+  sample_values:
+  - Automated Traffic Recorders (ATR) and short duration counts
+  - Businesses are required to file a registration with the state in order to sell
+    liquor.
+  - State
+  - GPS, digitzing from aerial photography
+  - Aerial photography
+  mapping:
+    concept: methodology
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-description-oldest-record-in-dataset
+  section: Data Description
+  field: Oldest Record in Dataset
+  catalog_key: Data-Description_Oldest-Record-in-Dataset
+  pref_label: 'Data Description: Oldest Record in Dataset'
+  dataset_count: 41
+  coverage_pct: 41.0
+  sample_values:
+  - 09/30/1999
+  - '1902'
+  - '2019'
+  - '2023'
+  - '2022'
+  mapping: null
+- id: data-description-data-collection-instrument
+  section: Data Description
+  field: Data Collection Instrument
+  catalog_key: Data-Description_Data-Collection-Instrument
+  pref_label: 'Data Description: Data Collection Instrument'
+  dataset_count: 40
+  coverage_pct: 40.0
+  sample_values:
+  - electronic devices
+  - Electronic devices
+  - Collected via submissions to the CBI NIBRS System within the Colorado Crime Information
+    Center
+  - MANUAL
+  - Collection instruments include internet update, paper form update, and manual
+    data entry
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-description-newest-record-in-dataset
+  section: Data Description
+  field: Newest Record in Dataset
+  catalog_key: Data-Description_Newest-Record-in-Dataset
+  pref_label: 'Data Description: Newest Record in Dataset'
+  dataset_count: 28
+  coverage_pct: 28.0
+  sample_values:
+  - 07/18/2019
+  - '2019'
+  - '2023'
+  - '2022'
+  - '2024'
+  mapping: null
+- id: additional-dataset-documentation-additional-metadata
+  section: Additional Dataset Documentation
+  field: Additional Metadata
+  catalog_key: Additional-Dataset-Documentation_Additional-Metadata
+  pref_label: 'Additional Dataset Documentation: Additional Metadata'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - https://www.arcgis.com/sharing/rest/content/items/7c53bd0894134e80ae1e478c0789bf49/info/metadata/metadata.xml?format=def
+  - http://dtdapps.coloradodot.info/otis/catalog/TraffOn
+  - https://cdor.colorado.gov/data-and-reports/liquor-data
+  - http://www.afdc.energy.gov/fuels/data_methods_stations.html
+  - https://ccdgishub.maps.arcgis.com/sharing/rest/content/items/827277791994450f847e782b639c2244/info/metadata/metadata.xml
+  mapping: null
+- id: data-description-date-of-initial-dataset-creation
+  section: Data Description
+  field: Date of Initial Dataset Creation
+  catalog_key: Data-Description_Date-of-Initial-Dataset-Creation
+  pref_label: 'Data Description: Date of Initial Dataset Creation'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - '2023-05-09T00:00:00'
+  - '2019'
+  - '1968-01-01T00:00:00'
+  - '1984-01-01T00:00:00'
+  - '2022'
+  mapping: null
+- id: geospatial-horizontal-coordinate-system
+  section: Geospatial
+  field: Horizontal Coordinate System
+  catalog_key: Geospatial_Horizontal-Coordinate-System
+  pref_label: 'Geospatial: Horizontal Coordinate System'
+  dataset_count: 16
+  coverage_pct: 16.0
+  sample_values:
+  - UTM NAD83
+  - lat/long
+  - UTM NAD83 (HARN) Zone 12N
+  - NAD83/GCS_North_American_1987
+  - NAD83/GCS_North_American_1988
+  mapping: null
+- id: data-updates-total-records-at-initial-publish
+  section: Data Updates
+  field: Total Records At Initial Publish
+  catalog_key: Data-Updates_Total-Records-at-Initial-Publish
+  pref_label: 'Data Updates: Total Records At Initial Publish'
+  dataset_count: 15
+  coverage_pct: 15.0
+  sample_values:
+  - '4'
+  - '224'
+  - '103'
+  - '1321'
+  - '636'
+  mapping: null
+- id: geospatial-collection-method
+  section: Geospatial
+  field: Collection Method
+  catalog_key: Geospatial_Collection-Method
+  pref_label: 'Geospatial: Collection Method'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - The geometry of this data is not of survey quality and should not be used for
+    survey purposes. It is for general referen
+  - Prof Grade GPS (sub-meter)
+  - Digitization from Vexcel Aerial Imagery
+  - Web form
+  - N/A
+  mapping:
+    concept: methodology
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: geospatial-coordinate-system-disclaimer
+  section: Geospatial
+  field: Coordinate System Disclaimer
+  catalog_key: Geospatial_Coordinate-System-Disclaimer
+  pref_label: 'Geospatial: Coordinate System Disclaimer'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - 'NOTE: To maintain source projection, select “Export Original” from export menu.
+    To display on the web, export using any '
+  mapping:
+    concept: rights_statement
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: geospatial-web-display-coordinate-system
+  section: Geospatial
+  field: Web Display Coordinate System
+  catalog_key: Geospatial_Web-Display-Coordinate-System
+  pref_label: 'Geospatial: Web Display Coordinate System'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - WGS84
+  - WGS85
+  - WGS86
+  - WGS87
+  - WGS88
+  mapping: null
+- id: geospatial-horizontal-accuracy
+  section: Geospatial
+  field: Horizontal Accuracy
+  catalog_key: Geospatial_Horizontal-Accuracy
+  pref_label: 'Geospatial: Horizontal Accuracy'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - Census data is reliable as within the constraints of funding, staffing and legislation.
+    Sampling and Non-sampling errors
+  mapping: null
+- id: additional-dataset-documentation-data-dictionary
+  section: Additional Dataset Documentation
+  field: Data Dictionary
+  catalog_key: Additional-Dataset-Documentation_Data-Dictionary
+  pref_label: 'Additional Dataset Documentation: Data Dictionary'
+  dataset_count: 6
+  coverage_pct: 6.0
+  sample_values:
+  - See attachments
+  - https://data.colorado.gov/api/views/4yw9-a5y6.json
+  - https://www.afdc.energy.gov/data_download/alt_fuel_stations_format
+  - https://download.bls.gov/pub/time.series/cu/cu.txt
+  - https://download.bls.gov/pub/time.series/sm/sm.txt
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: contributing-agency-information-business-contact-and-phone
+  section: Contributing Agency Information
+  field: Business Contact and Phone
+  catalog_key: Contributing-Agency-Information_Business-Contact-and-Phone
+  pref_label: 'Contributing Agency Information: Business Contact and Phone'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - Matthew Baker
+  - Chris Kadel, 970-244-1760
+  - User Services National Snow and Ice Data Center - CIRES, 449 UCB, University of
+    Colorado Boulder, CO 80309-0449 - 303-49
+  mapping: null
+- id: additional-dataset-documentation-technical-documentation
+  section: Additional Dataset Documentation
+  field: Technical Documentation
+  catalog_key: Additional-Dataset-Documentation_Technical-Documentation
+  pref_label: 'Additional Dataset Documentation: Technical Documentation'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - 'ACCESS CONSTRAINTS: None. USE CONSTRAINTS: The City and County of Denver is not
+    responsible and shall not be liable to t'
+  - 'Cline, D., Armstrong, R., Davis, R., Elder, K. & Liston, G. E. (2003). CLPX-Ground:
+    ISA Snow Depth Transects and Related'
+  mapping:
+    concept: documentation_url
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-stewardship-plan
+  section: Data Quality
+  field: Stewardship Plan
+  catalog_key: Data-Quality_Stewardship-Plan
+  pref_label: 'Data Quality: Stewardship Plan'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Manual / Ad-hoc
+  mapping: null
+- id: data-updates-total-records-at-initial-publish
+  section: Data Updates
+  field: Total Records at Initial Publish
+  catalog_key: null
+  pref_label: 'Data Updates: Total Records at Initial Publish'
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - '636'
+  - '4'
+  mapping: null

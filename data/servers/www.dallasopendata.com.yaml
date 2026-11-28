@@ -1,0 +1,115 @@
+hostname: www.dallasopendata.com
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:29+00:00'
+catalog_dataset_count: 342
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: custom-metadata-fields-automated-updates
+  section: Custom Metadata Fields
+  field: Automated Updates
+  catalog_key: Custom-Metadata-Fields_Automated-Updates
+  pref_label: 'Custom Metadata Fields: Automated Updates'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - 'Yes'
+  mapping: null
+- id: custom-metadata-fields-category
+  section: Custom Metadata Fields
+  field: Category
+  catalog_key: Custom-Metadata-Fields_Category
+  pref_label: 'Custom Metadata Fields: Category'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - Public Safety
+  - Services
+  - Economy
+  mapping: null
+- id: custom-metadata-fields-contact-email
+  section: Custom Metadata Fields
+  field: Contact Email
+  catalog_key: Custom-Metadata-Fields_Contact-Email
+  pref_label: 'Custom Metadata Fields: Contact Email'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - dldpdcrimeanalysis@dallascityhall.com
+  - DAS_IT_Dept@dallascityhall.com
+  - ODP@dallascityhall.com
+  - 311csrconfigurationteam@dallascityhall.com
+  - odp@dallas.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: custom-metadata-fields-data-type
+  section: Custom Metadata Fields
+  field: Data Type
+  catalog_key: Custom-Metadata-Fields_Data-Type
+  pref_label: 'Custom Metadata Fields: Data Type'
+  dataset_count: 30
+  coverage_pct: 30.0
+  sample_values:
+  - File (Excel, CSV)
+  - File (Excel,CSV)
+  - Database (Oracle, SQL)
+  mapping: null
+- id: additional-information-update-frequency
+  section: Additional Information
+  field: Update Frequency
+  catalog_key: Additional-Information_Update-Frequency
+  pref_label: 'Additional Information: Update Frequency'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - Every 2 Minutes
+  - Daily
+  - Weekly
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-information-official-data
+  section: Additional Information
+  field: Official Data
+  catalog_key: Additional-Information_Official-Data
+  pref_label: 'Additional Information: Official Data'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - 'True'
+  mapping: null
+- id: additional-information-scope
+  section: Additional Information
+  field: Scope
+  catalog_key: Additional-Information_Scope
+  pref_label: 'Additional Information: Scope'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - Official Data
+  mapping: null
+- id: transparency-app-application
+  section: Transparency App
+  field: Application
+  catalog_key: Transparency-App_Application
+  pref_label: 'Transparency App: Application'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Open Expenditures
+  - Open Budget
+  mapping: null

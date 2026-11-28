@@ -1,0 +1,255 @@
+hostname: data.calgary.ca
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:49+00:00'
+catalog_dataset_count: 414
+sampled_datasets: 100
+resolved_views: 5
+scan_error: null
+custom_fields:
+- id: data-supplier-business-unit
+  section: Data Supplier
+  field: Business Unit
+  catalog_key: Data-Supplier_Business-Unit
+  pref_label: 'Data Supplier: Business Unit'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Mobility
+  - Calgary Transit
+  - Dev Business and Bldg Srvc
+  - Information Technology
+  - Community Strategies
+  mapping: null
+- id: data-supplier-organization
+  section: Data Supplier
+  field: Organization
+  catalog_key: Data-Supplier_Organization
+  pref_label: 'Data Supplier: Organization'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - The City of Calgary
+  - Other
+  - City of Calgary
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: time-date-update-frequency
+  section: Time/Date
+  field: Update Frequency
+  catalog_key: Time/Date_Update-Frequency
+  pref_label: 'Time/Date: Update Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Daily
+  - Continuous
+  - Irregular
+  - Annual
+  - Weekly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: geospatial-information-dataset-contains-geospatial-information
+  section: Geospatial Information
+  field: Dataset contains geospatial information
+  catalog_key: Geospatial-Information_Dataset-contains-geospatial-information
+  pref_label: 'Geospatial Information: Dataset contains geospatial information'
+  dataset_count: 98
+  coverage_pct: 98.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping:
+    concept: spatial_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: license-attribution-license-url
+  section: License/Attribution
+  field: License URL
+  catalog_key: License/Attribution_License-URL
+  pref_label: 'License/Attribution: License URL'
+  dataset_count: 96
+  coverage_pct: 96.0
+  sample_values:
+  - https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa
+  - https://data.calgary.ca/stories/s/u45n-7awa/
+  mapping:
+    concept: license
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: geospatial-information-map-projection
+  section: Geospatial Information
+  field: Map Projection
+  catalog_key: Geospatial-Information_Map-Projection
+  pref_label: 'Geospatial Information: Map Projection'
+  dataset_count: 78
+  coverage_pct: 78.0
+  sample_values:
+  - WGS84/Web Mercator
+  - EPSG:4326 WGS84
+  mapping: null
+- id: data-supplier-department
+  section: Data Supplier
+  field: Department
+  catalog_key: Data-Supplier_Department
+  pref_label: 'Data Supplier: Department'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - '[ "Operational Services" ]'
+  - '[ "People, Innovation & Collaboration Services" ]'
+  - '[ "Planning & Development Services" ]'
+  - '[ "People Innov and Collab Srv" ]'
+  - '[ "Community Services" ]'
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-information-source-url
+  section: Additional Information
+  field: Source URL
+  catalog_key: Additional-Information_Source-URL
+  pref_label: 'Additional Information: Source URL'
+  dataset_count: 22
+  coverage_pct: 22.0
+  sample_values:
+  - http://www.calgary.ca/Transportation/Roads/Pages/Traffic/Advisories-closures-and-detours/Road-Drive-Travel-Times.aspx
+  - http://www.calgary.ca/CSPS/Fire/Pages/home.aspx?redirect=/fire
+  - https://maps.calgary.ca/TrafficInformation/
+  - https://www.calgary.ca/development/permits/mechanical.html
+  - http://www.calgary.ca/Transportation/Roads/Pages/Traffic/Traffic-signals-and-streetlights/Traffic-signals.aspx
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: time-date-how-data-is-collected
+  section: Time/Date
+  field: How Data is Collected
+  catalog_key: Time/Date_How-Data-is-Collected
+  pref_label: 'Time/Date: How Data is Collected'
+  dataset_count: 11
+  coverage_pct: 11.0
+  sample_values:
+  - Advanced Traveler Information System (ATIS)
+  - INRIX Analytics
+  - manual
+  - Web page content
+  - Remote equipment
+  mapping: null
+- id: time-date-temporal-start-date
+  section: Time/Date
+  field: Temporal Start Date
+  catalog_key: Time/Date_Temporal-Start-Date
+  pref_label: 'Time/Date: Temporal Start Date'
+  dataset_count: 11
+  coverage_pct: 11.0
+  sample_values:
+  - '1999-06-22'
+  - 2021/09/15
+  - 06/07/2024
+  - 2017-10
+  - 08/26/2018
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: time-date-time-period-covered
+  section: Time/Date
+  field: Time Period Covered
+  catalog_key: Time/Date_Time-Period-Covered
+  pref_label: 'Time/Date: Time Period Covered'
+  dataset_count: 6
+  coverage_pct: 6.0
+  sample_values:
+  - December 2016-present
+  - 2012-present
+  - Dec 2018-present
+  - 2007-present
+  - 1999-present
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: time-date-temporal-resolution
+  section: Time/Date
+  field: Temporal Resolution
+  catalog_key: Time/Date_Temporal-Resolution
+  pref_label: 'Time/Date: Temporal Resolution'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - 10 minutes
+  - 20 minutes
+  - Daily
+  - 5 minutes, 30 minutes
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: data-workflow-load-type
+  section: Data Workflow
+  field: Load Type
+  catalog_key: Data-Workflow_Load-Type
+  pref_label: 'Data Workflow: Load Type'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Replace
+  mapping: null
+- id: data-workflow-update-frequency
+  section: Data Workflow
+  field: Update Frequency
+  catalog_key: Data-Workflow_Update-Frequency
+  pref_label: 'Data Workflow: Update Frequency'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Daily
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: time-date-date-of-last-update
+  section: Time/Date
+  field: Date of Last Update
+  catalog_key: Time/Date_Date-of-Last-Update
+  pref_label: 'Time/Date: Date of Last Update'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Updated every 15 minutes
+  mapping: null
+- id: time-date-temporal-end-date
+  section: Time/Date
+  field: Temporal End Date
+  catalog_key: Time/Date_Temporal-End-Date
+  pref_label: 'Time/Date: Temporal End Date'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - 06/07/2024
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic

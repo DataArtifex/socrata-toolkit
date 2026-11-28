@@ -1,0 +1,77 @@
+hostname: data.kingcounty.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:33+00:00'
+catalog_dataset_count: 271
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: data-biography-data-collection-methood
+  section: Data Biography
+  field: Data collection methood
+  catalog_key: Data-Biography_Data-collection-methood
+  pref_label: 'Data Biography: Data collection methood'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 'Differs by sample site. See individual sampling and analysis plans available
+    here: https://green2.kingcounty.gov/Science'
+  - water sampling and fish toxicity tests
+  - Observation
+  mapping:
+    concept: methodology
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: data-biography-datetime-range
+  section: Data Biography
+  field: Datetime range
+  catalog_key: Data-Biography_Datetime-range
+  pref_label: 'Data Biography: Datetime range'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - 1987 to most recently available data
+  - May 2014 to present
+  - These data were collected between late winter and late spring from 2016 through
+    2022.
+  mapping: null
+- id: data-biography-reason-for-collecting
+  section: Data Biography
+  field: Reason for collecting
+  catalog_key: Data-Biography_Reason-for-collecting
+  pref_label: 'Data Biography: Reason for collecting'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - Monitoring current conditions and long-term trends in marine sediment chemistry.
+  - To evaluate 6PPD-quinone treatment effectiveness of bioretention medias
+  - Study
+  mapping: null
+- id: data-biography-excluded-data
+  section: Data Biography
+  field: Excluded data
+  catalog_key: Data-Biography_Excluded-data
+  pref_label: 'Data Biography: Excluded data'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Data collected from near wastewater treatment plant outfalls and for special projects
+  mapping: null
+- id: data-biography-included-data
+  section: Data Biography
+  field: Included data
+  catalog_key: Data-Biography_Included-data
+  pref_label: 'Data Biography: Included data'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Data collected as part of the routine monitoring program
+  mapping: null

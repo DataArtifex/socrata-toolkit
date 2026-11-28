@@ -1,0 +1,90 @@
+hostname: data.seattle.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:46+00:00'
+catalog_dataset_count: 147
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: department-department
+  section: Department
+  field: Department
+  catalog_key: Department_Department
+  pref_label: 'Department: Department'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Seattle Department of Transportation
+  - Seattle Fire Department
+  - Seattle Information Technology
+  - Seattle Police Department
+  - Seattle Public Utilities
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: refresh-frequency-frequency
+  section: Refresh Frequency
+  field: Frequency
+  catalog_key: Refresh-Frequency_Frequency
+  pref_label: 'Refresh Frequency: Frequency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Weekly
+  - Near Realtime
+  - Daily
+  - To Be Determined
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 95
+  coverage_pct: 95.0
+  sample_values:
+  - open.data@seattle.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: common-core-publisher
+  section: Common Core
+  field: Publisher
+  catalog_key: Common-Core_Publisher
+  pref_label: 'Common Core: Publisher'
+  dataset_count: 95
+  coverage_pct: 95.0
+  sample_values:
+  - data.seattle.gov
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-quality-date-quality
+  section: Data Quality
+  field: Date Quality
+  catalog_key: Data-Quality_Date-Quality
+  pref_label: 'Data Quality: Date Quality'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - Quality Checked Data
+  - Raw Data
+  mapping: null

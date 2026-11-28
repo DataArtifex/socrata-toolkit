@@ -1,0 +1,48 @@
+hostname: gnb.socrata.com
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:52+00:00'
+catalog_dataset_count: 323
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: department-minist-re-department-minist-re
+  section: Department / Ministère
+  field: Department / Ministère
+  catalog_key: Department-/-Ministère_Department-/-Ministère
+  pref_label: 'Department / Ministère: Department / Ministère'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - Education and Early Childhood Development / Éducation et Développement de la petite
+    enfance
+  - Natural Resources / Ressources naturelles
+  - Service New Brunswick / Service Nouveau-Brunswick
+  - Environment and Local Government / Environnement et Gouvernements locaux
+  - Energy / Énergie
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: map-service-service-de-carte-map-service-service-de-carte
+  section: Map Service / Service de carte
+  field: Map Service / Service de carte
+  catalog_key: Map-Service-/-Service-de-carte_Map-Service-/-Service-de-carte
+  pref_label: 'Map Service / Service de carte: Map Service / Service de carte'
+  dataset_count: 24
+  coverage_pct: 24.0
+  sample_values:
+  - https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Utilities/MapServer?_gl=1*1ohcakd*_ga*NjUyNzQwMTYyLjE3NTk5NDQ0O
+  - https://gis-erd-der.gnb.ca/server/rest/services/OpenData/NBGS_Reports_Of_Work/MapServer?_gl=1*1se3gya*_ga*NjUyNzQwMTYyLj
+  - https://geonb.snb.ca/arcgis/rest/services/GeoNB_SNB_Pan/MapServer
+  - https://geonb.snb.ca/arcgis/rest/services/GeoNB_SNB_LidarIndex/MapServer
+  - https://gis-erd-der.gnb.ca/server/rest/services/OpenData/Parks/MapServer
+  mapping: null

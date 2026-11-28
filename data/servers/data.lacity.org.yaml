@@ -1,0 +1,181 @@
+hostname: data.lacity.org
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:35+00:00'
+catalog_dataset_count: 448
+sampled_datasets: 100
+resolved_views: 3
+scan_error: null
+custom_fields:
+- id: committed-update-frequency-refresh-rate
+  section: Committed Update Frequency
+  field: Refresh rate
+  catalog_key: Committed-Update-Frequency_Refresh-rate
+  pref_label: 'Committed Update Frequency: Refresh rate'
+  dataset_count: 86
+  coverage_pct: 86.0
+  sample_values:
+  - Other - See Description
+  - Hourly
+  - Weekly
+  - Daily
+  - Annual
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-owner-department
+  section: Data Owner
+  field: Department
+  catalog_key: Data-Owner_Department
+  pref_label: 'Data Owner: Department'
+  dataset_count: 86
+  coverage_pct: 86.0
+  sample_values:
+  - Transportation
+  - Information Technology
+  - Mayor's Office
+  - Ethics Commission
+  - LAPD
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: location-specified-does-this-data-have-a-location-column-yes-or-no
+  section: Location Specified
+  field: Does this data have a Location column? (Yes or No)
+  catalog_key: Location-Specified_Does-this-data-have-a-Location-column?-(Yes-or-No)
+  pref_label: 'Location Specified: Does this data have a Location column? (Yes or
+    No)'
+  dataset_count: 86
+  coverage_pct: 86.0
+  sample_values:
+  - 'No'
+  - 'Yes'
+  mapping:
+    concept: spatial_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: location-specified-what-geographic-unit-is-the-data-collected
+  section: Location Specified
+  field: What geographic unit is the data collected?
+  catalog_key: Location-Specified_What-geographic-unit-is-the-data-collected?
+  pref_label: 'Location Specified: What geographic unit is the data collected?'
+  dataset_count: 44
+  coverage_pct: 44.0
+  sample_values:
+  - Neighborhood
+  - Other
+  - Latitude/longitude
+  - Zip code
+  - Street address
+  mapping:
+    concept: geographic_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: automated-automated
+  section: Automated?
+  field: Automated?
+  catalog_key: Automated?_Automated?
+  pref_label: 'Automated?: Automated?'
+  dataset_count: 39
+  coverage_pct: 39.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: update-information-refresh-rate
+  section: Update Information
+  field: Refresh Rate
+  catalog_key: Update-Information_Refresh-Rate
+  pref_label: 'Update Information: Refresh Rate'
+  dataset_count: 12
+  coverage_pct: 12.0
+  sample_values:
+  - Everyday Monday To Friday
+  - bi-weekly
+  - Monthly
+  - monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-department
+  section: Department
+  field: Department
+  catalog_key: Department_Department
+  pref_label: 'Department: Department'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - Controller
+  - Neighborhood Empowerment
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-division
+  section: Department
+  field: Division
+  catalog_key: Department_Division
+  pref_label: 'Department: Division'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - FMS
+  - Payroll
+  - Funding
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-system
+  section: Department
+  field: System
+  catalog_key: Department_System
+  pref_label: 'Department: System'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - FMS
+  - PaySR
+  mapping:
+    concept: collection
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: automated-dataset-yes
+  section: Automated Dataset
+  field: 'Yes'
+  catalog_key: Automated-Dataset_Yes
+  pref_label: 'Automated Dataset: Yes'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - x
+  - 'Yes'
+  mapping: null
+- id: data-owner-data-owner
+  section: Data Owner
+  field: Data Owner
+  catalog_key: Data-Owner_Data-Owner
+  pref_label: 'Data Owner: Data Owner'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - Controller's Office
+  - Office of Finance
+  mapping: null

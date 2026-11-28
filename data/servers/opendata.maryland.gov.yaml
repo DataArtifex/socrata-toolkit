@@ -1,0 +1,197 @@
+hostname: opendata.maryland.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 2124
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: dataset-information-departments
+  section: Dataset Information
+  field: Departments
+  catalog_key: Dataset-Information_Departments
+  pref_label: 'Dataset Information: Departments'
+  dataset_count: 71
+  coverage_pct: 71.0
+  sample_values:
+  - Transportation, Department of
+  - Police, Department of
+  - Public Information Office
+  - County Executive, Office of
+  - Alcohol Beverage Services
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: dataset-information-update-frequency
+  section: Dataset Information
+  field: Update Frequency
+  catalog_key: Dataset-Information_Update-Frequency
+  pref_label: 'Dataset Information: Update Frequency'
+  dataset_count: 71
+  coverage_pct: 71.0
+  sample_values:
+  - Multiple Times Daily
+  - Daily
+  - Weekly
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: agency-state-agency-performing-data-updates
+  section: Agency
+  field: State Agency Performing Data Updates
+  catalog_key: Agency_State-Agency-Performing-Data-Updates
+  pref_label: 'Agency: State Agency Performing Data Updates'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - Maryland Department of Information Technology
+  - Maryland Department of the Environment
+  - Maryland Department of Housing and Community Development
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: gis-download-place-keywords
+  section: GIS Download
+  field: Place Keywords
+  catalog_key: GIS-Download_Place-Keywords
+  pref_label: 'GIS Download: Place Keywords'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - Maryland
+  - SSO, Sanitary Sewer Overflow, CSO
+  - Data Freshness
+  mapping: null
+- id: jurisdiction-jurisdiction
+  section: Jurisdiction
+  field: Jurisdiction
+  catalog_key: Jurisdiction_Jurisdiction
+  pref_label: 'Jurisdiction: Jurisdiction'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - State of Maryland
+  mapping: null
+- id: time-period-date-metadata-written
+  section: Time Period
+  field: Date Metadata Written
+  catalog_key: Time-Period_Date-Metadata-Written
+  pref_label: 'Time Period: Date Metadata Written'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - '20210401'
+  - 05/02/2023
+  - 10-01-2021
+  - 02-23-2022
+  - 11-22-2021
+  mapping: null
+- id: time-period-time-period-of-content
+  section: Time Period
+  field: Time Period of Content
+  catalog_key: Time-Period_Time-Period-of-Content
+  pref_label: 'Time Period: Time Period of Content'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - Limited window as defined by application requirements
+  - Today
+  - 07/01/2021 - Current Date
+  - 03-16-2009 - Current
+  - 01/01/1900 - Present
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: time-period-update-frequency
+  section: Time Period
+  field: Update Frequency
+  catalog_key: Time-Period_Update-Frequency
+  pref_label: 'Time Period: Update Frequency'
+  dataset_count: 29
+  coverage_pct: 29.0
+  sample_values:
+  - Other (Please Describe Below)
+  - Daily
+  - Continually
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: time-period-other-update-frequency-if-frequency-isn-t-included-in-list-above-please-describe-it-here
+  section: Time Period
+  field: Other Update Frequency   If frequency isn't included in list above, please
+    describe it here.
+  catalog_key: Time-Period_Other-Update-Frequency---If-frequency-isn't-included-in-list-above,-please-describe-it-here.
+  pref_label: 'Time Period: Other Update Frequency   If frequency isn''t included
+    in list above, please describe it here.'
+  dataset_count: 7
+  coverage_pct: 7.0
+  sample_values:
+  - Approximately every 15 minutes
+  - Every 20 minutes
+  - Daily
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: supplemental-resources-additional-documentation-link
+  section: Supplemental Resources
+  field: Additional Documentation Link
+  catalog_key: Supplemental-Resources_Additional-Documentation-Link
+  pref_label: 'Supplemental Resources: Additional Documentation Link'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Maryland Department of the Environment
+  - https://mde.maryland.gov/
+  - https://mde.maryland.gov/Pages/index.aspx
+  mapping:
+    concept: documentation_url
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: supplemental-resources-related-datasets-link-s
+  section: Supplemental Resources
+  field: Related Datasets Link(s)
+  catalog_key: Supplemental-Resources_Related-Datasets-Link(s)
+  pref_label: 'Supplemental Resources: Related Datasets Link(s)'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - https://chartimap1.sha.maryland.gov/arcgis/rest/services/CHART/Closures/MapServer
+  - https://mde.maryland.gov/
+  mapping: null
+- id: time-period-other-update-frequency-if-frequency-isn-t-included-in-list-above-please-describe-it-here
+  section: Time Period
+  field: Other Update Frequency - If frequency isn't included in list above, please
+    describe it here.
+  catalog_key: null
+  pref_label: 'Time Period: Other Update Frequency - If frequency isn''t included
+    in list above, please describe it here.'
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - Daily
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic

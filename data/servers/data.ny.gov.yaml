@@ -1,0 +1,429 @@
+hostname: data.ny.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:08+00:00'
+catalog_dataset_count: 3785
+sampled_datasets: 100
+resolved_views: 5
+scan_error: null
+custom_fields:
+- id: dataset-information-agency
+  section: Dataset Information
+  field: Agency
+  catalog_key: Dataset-Information_Agency
+  pref_label: 'Dataset Information: Agency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Department of Buildings (DOB)
+  - Office of Technology and Innovation (OTI)
+  - Department of Transportation (DOT)
+  - Department of Health and Mental Hygiene (DOHMH)
+  - Taxi and Limousine Commission (TLC)
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-automation
+  section: Update
+  field: Automation
+  catalog_key: Update_Automation
+  pref_label: 'Update: Automation'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: update-update-frequency
+  section: Update
+  field: Update Frequency
+  catalog_key: Update_Update-Frequency
+  pref_label: 'Update: Update Frequency'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - Daily
+  - Annually
+  - Every weekday
+  - As needed
+  - Monthly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-date-made-public
+  section: Update
+  field: Date Made Public
+  catalog_key: Update_Date-Made-Public
+  pref_label: 'Update: Date Made Public'
+  dataset_count: 59
+  coverage_pct: 59.0
+  sample_values:
+  - 6/28/2016
+  - 12/31/2021
+  - 9/15/2025
+  - 12/4/2018
+  - 7/13/2017
+  mapping:
+    concept: date_issued
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: update-data-change-frequency
+  section: Update
+  field: Data Change Frequency
+  catalog_key: Update_Data-Change-Frequency
+  pref_label: 'Update: Data Change Frequency'
+  dataset_count: 28
+  coverage_pct: 28.0
+  sample_values:
+  - As needed
+  - Hourly
+  - Several times per minute each day
+  - Daily
+  - As Needed
+  mapping:
+    concept: data_change_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: data-collection-data-collection
+  section: Data Collection
+  field: Data Collection
+  catalog_key: Data-Collection_Data-Collection
+  pref_label: 'Data Collection: Data Collection'
+  dataset_count: 27
+  coverage_pct: 27.0
+  sample_values:
+  - DOB NOW Elevator Permits Data
+  - Motor Vehicle Collisions
+  - HPD Charge Data
+  - CCRB Complaints Database
+  - Department of Finance Digital Tax Map
+  mapping:
+    concept: methodology
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-contact-information
+  section: Dataset Summary
+  field: Contact Information
+  catalog_key: Dataset-Summary_Contact-Information
+  pref_label: 'Dataset Summary: Contact Information'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - eAccessNY@dos.ny.gov
+  - Licensing@dos.ny.gov
+  - Dos.sm.lcns.inetLCNS@dos.ny.gov
+  - opendata@mtahq.org
+  - dos.dl.ITServices.CorpUCC@dos.ny.gov
+  mapping: null
+- id: dataset-summary-coverage
+  section: Dataset Summary
+  field: Coverage
+  catalog_key: Dataset-Summary_Coverage
+  pref_label: 'Dataset Summary: Coverage'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - Statewide
+  - New York and Connecticut
+  - New York City and Long Island
+  - New York City
+  - New York City, Long Island, Connecticut
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-summary-dataset-owner
+  section: Dataset Summary
+  field: Dataset Owner
+  catalog_key: Dataset-Summary_Dataset-Owner
+  pref_label: 'Dataset Summary: Dataset Owner'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - New York State Department of State
+  - New York State Department of State (NYS DOS)
+  - New York State (NYS) Department of State (DOS)
+  - Metropolitan Transportation Authority
+  - Department of State, Division of Corporations
+  mapping: null
+- id: dataset-summary-granularity
+  section: Dataset Summary
+  field: Granularity
+  catalog_key: Dataset-Summary_Granularity
+  pref_label: 'Dataset Summary: Granularity'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - License
+  - Individual client of each political consultant
+  - Licensed Appraisers
+  - Individual filing
+  - Delayed train
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-organization
+  section: Dataset Summary
+  field: Organization
+  catalog_key: Dataset-Summary_Organization
+  pref_label: 'Dataset Summary: Organization'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - DOS  Division of Licensing
+  - NYS DOS Division of Licensing
+  - DOS Division of Licensing
+  - Metro-North Railroad
+  - Division of Corporations
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-posting-frequency
+  section: Dataset Summary
+  field: Posting Frequency
+  catalog_key: Dataset-Summary_Posting-Frequency
+  pref_label: 'Dataset Summary: Posting Frequency'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - Daily
+  - Monthly
+  - Weekly
+  - Semi-annually
+  mapping: null
+- id: dataset-summary-time-period
+  section: Dataset Summary
+  field: Time Period
+  catalog_key: Dataset-Summary_Time-Period
+  pref_label: 'Dataset Summary: Time Period'
+  dataset_count: 26
+  coverage_pct: 26.0
+  sample_values:
+  - Current
+  - Beginning 2016
+  - Each Right of Publicity filing will remain in the database with a perpetual retention,
+    until deemed to be removed by the
+  - Beginning 2012
+  - Data is accurate as of the last business day of the month and year specified in
+    the dataset name.
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: See Also
+  catalog_key: Additional-Resources_See-Also
+  pref_label: 'Additional Resources: See Also'
+  dataset_count: 19
+  coverage_pct: 19.0
+  sample_values:
+  - https://appext20.dos.ny.gov/nydos/selSearchType.do
+  - http://www.dos.ny.gov/licensing/re_appraiser/re_appraiser.html
+  - https://metrics.mta.info/
+  - https://dol.ny.gov/
+  - http://www.gaming.ny.gov/
+  mapping: null
+- id: disclaimers-limitations
+  section: Disclaimers
+  field: Limitations
+  catalog_key: Disclaimers_Limitations
+  pref_label: 'Disclaimers: Limitations'
+  dataset_count: 14
+  coverage_pct: 14.0
+  sample_values:
+  - This dataset does not contain inactive or revoked licensees, or records for licenses
+    that have expired but are pending r
+  - This dataset begins with the July 2016 to December 2016 reporting period.  This
+    is the first reporting period for Politi
+  - 'This dataset does not contain inactive or revoked, cancelled, or suspended licensees,
+    or records for licenses that have '
+  - Federally Regulated Registration information will not be found in this dataset.   Federally
+    regulated AMC means an AMC t
+  - 'Current Entity Name: Contains only the name by which the corporation is currently
+    known. The corporation may have been k'
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: local-data-municipality-filter
+  section: Local Data
+  field: Municipality Filter
+  catalog_key: Local-Data_Municipality-Filter
+  pref_label: 'Local Data: Municipality Filter'
+  dataset_count: 11
+  coverage_pct: 11.0
+  sample_values:
+  - 'Yes'
+  mapping: null
+- id: local-data-municipality-column
+  section: Local Data
+  field: Municipality_Column
+  catalog_key: Local-Data_Municipality_Column
+  pref_label: 'Local Data: Municipality_Column'
+  dataset_count: 11
+  coverage_pct: 11.0
+  sample_values:
+  - business_city
+  - pc_business_city
+  - claimantcity
+  - location_city
+  - city
+  mapping: null
+- id: update-update-frequency-details
+  section: Update
+  field: Update Frequency Details
+  catalog_key: Update_Update-Frequency-Details
+  pref_label: 'Update: Update Frequency Details'
+  dataset_count: 11
+  coverage_pct: 11.0
+  sample_values:
+  - Updates are made annually, with the possibility of ad hoc updates if needed.
+  - The publishing frequency is based on the submission of new proposed sites by the
+    vendor.  The frequency can range from m
+  - The underlying data changes second-to-second in the system of record.
+  - Data may be sporadic during winter (off-season)
+  - 'DOF Tax Map Unit (TMU) makes daily edits to the Tax Map that can be observed
+    on DOF''s Property Information Portal. Note:'
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: high
+    source: heuristic
+- id: local-data-county-filter
+  section: Local Data
+  field: County Filter
+  catalog_key: Local-Data_County-Filter
+  pref_label: 'Local Data: County Filter'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - 'Yes'
+  mapping: null
+- id: local-data-county-column
+  section: Local Data
+  field: County_Column
+  catalog_key: Local-Data_County_Column
+  pref_label: 'Local Data: County_Column'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - county
+  - pc_business_county
+  - claimantcounty
+  - physical_county
+  - county_desc
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: See Also
+  catalog_key: Additional-Resources_See-Also-
+  pref_label: 'Additional Resources: See Also'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - http://www.dos.ny.gov/licensing/re_broker/re_broker.html
+  - http://www.dos.ny.gov/licensing/re_salesperson/re_salesperson.html
+  - http://appext20.dos.ny.gov/lcns_public/chk_load
+  - https://www.dec.ny.gov/fs/data/spills.zip
+  - https://www.dec.ny.gov/fs/data/bulkstorage.zip
+  mapping: null
+- id: notes-notes
+  section: Notes
+  field: Notes
+  catalog_key: Notes_Notes
+  pref_label: 'Notes: Notes'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - This dataset does not contain inactive or revoked licensees, or records for licenses
+    that have expired but are pending r
+  - Each public disclosure shall cover the six month period between January 1 to June
+    30 and July 1 to December 31 of each y
+  - 'Each Right of Publicity filing will remain in the database with a perpetual retention
+    until deemed to be removed by the '
+  - This data does not include information on inactive corporations.
+  - The information contained on these pages is believed to be accurate. In the event
+    of a discrepancy between the informati
+  mapping: null
+- id: disclaimers-disclaimer
+  section: Disclaimers
+  field: Disclaimer
+  catalog_key: Disclaimers_Disclaimer
+  pref_label: 'Disclaimers: Disclaimer'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Data is only accurate as of the previous business day in the month, day and year
+    specified in the dataset.
+  - As the Department relies upon information provided to it, the information's completeness
+    or accuracy cannot be guarantee
+  - Only includes those holding current certification as of the latest daily update.
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-data-frequency
+  section: Dataset Summary
+  field: Data Frequency
+  catalog_key: Dataset-Summary_Data-Frequency
+  pref_label: 'Dataset Summary: Data Frequency'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Semi-annually (filing periods of 1/1-6/30 and 7/1-12/31 of each year)
+  mapping: null
+- id: dataset-summary-units
+  section: Dataset Summary
+  field: Units
+  catalog_key: Dataset-Summary_Units
+  pref_label: 'Dataset Summary: Units'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Drawings Unit
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.dos.ny.gov/licensing/re_broker/re_broker.html
+  - http://appext20.dos.ny.gov/lcns_public/chk_load
+  - http://nylottery.ny.gov/wps/portal/Home/Lottery/home/your+lottery/drawing+results/drawingresults_numbers
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also  '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also  '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.dos.ny.gov/licensing/re_salesperson/re_salesperson.html
+  - http://nylottery.ny.gov/wps/portal/Home/Lottery/home/your+lottery/drawing+results/drawingresults_win4
+  mapping: null

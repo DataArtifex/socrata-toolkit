@@ -1,0 +1,103 @@
+hostname: data.delaware.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 181
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: additional-information-frequency-of-publishing
+  section: Additional Information
+  field: Frequency of publishing
+  catalog_key: Additional-Information_Frequency-of-publishing
+  pref_label: 'Additional Information: Frequency of publishing'
+  dataset_count: 77
+  coverage_pct: 77.0
+  sample_values:
+  - Continuous
+  - Daily
+  - Monthly
+  - Weekly
+  - Quarterly
+  mapping: null
+- id: additional-information-temporal-coverage
+  section: Additional Information
+  field: Temporal Coverage
+  catalog_key: Additional-Information_Temporal-Coverage
+  pref_label: 'Additional Information: Temporal Coverage'
+  dataset_count: 68
+  coverage_pct: 68.0
+  sample_values:
+  - July, 2001 to present
+  - current information
+  - current data
+  - Circa 1985 to present
+  - 5 Years Past to Present
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-information-geographic-unit
+  section: Additional Information
+  field: Geographic Unit
+  catalog_key: Additional-Information_Geographic-Unit
+  pref_label: 'Additional Information: Geographic Unit'
+  dataset_count: 58
+  coverage_pct: 58.0
+  sample_values:
+  - Other
+  - Parcel
+  - Street Address
+  - Not applicable
+  - City
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: additional-information-publishing-timeframe
+  section: Additional Information
+  field: Publishing Timeframe
+  catalog_key: Additional-Information_Publishing-Timeframe
+  pref_label: 'Additional Information: Publishing Timeframe'
+  dataset_count: 16
+  coverage_pct: 16.0
+  sample_values:
+  - Daily
+  - 2:00am
+  - Friday at 6:00 PM
+  - Midnight Tuesday-Saturday
+  - Weekly
+  mapping: null
+- id: location-intelligence-esriapiendpoint
+  section: Location Intelligence
+  field: ESRIAPIEndpoint
+  catalog_key: Location-Intelligence_ESRIAPIEndpoint
+  pref_label: 'Location Intelligence: ESRIAPIEndpoint'
+  dataset_count: 15
+  coverage_pct: 15.0
+  sample_values:
+  - https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Boundaries/DE_PSC/FeatureServer/0
+  - https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Boundaries/DE_Political_Boundaries/MapServer/2
+  - https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Transportation/DE_Roadways_Main/MapServer/0
+  - https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Boundaries/DE_Boundaries/MapServer/3
+  - https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Boundaries/DE_Political_Boundaries/MapServer/1
+  mapping: null
+- id: additional-information-isesriimport
+  section: Additional Information
+  field: IsEsriImport
+  catalog_key: Additional-Information_IsEsriImport
+  pref_label: 'Additional Information: IsEsriImport'
+  dataset_count: 13
+  coverage_pct: 13.0
+  sample_values:
+  - Y
+  mapping: null

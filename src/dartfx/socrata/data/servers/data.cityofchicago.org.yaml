@@ -1,0 +1,81 @@
+hostname: data.cityofchicago.org
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:26+00:00'
+catalog_dataset_count: 928
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: metadata-time-period
+  section: Metadata
+  field: Time Period
+  catalog_key: Metadata_Time-Period
+  pref_label: 'Metadata: Time Period'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - September 1, 2025 -Current
+  - 12/18/2018 to present, plus some records
+  - Historical, starting in June 2014
+  - Last 90 days
+  - 5/22/2015 - current (in season) plus limited previous measurements
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: metadata-data-owner
+  section: Metadata
+  field: Data Owner
+  catalog_key: Metadata_Data-Owner
+  pref_label: 'Metadata: Data Owner'
+  dataset_count: 97
+  coverage_pct: 97.0
+  sample_values:
+  - Department of Public Health and University of Illinois at Chicago School of Public
+    Health
+  - City of Chicago
+  - Business Affairs and Consumer Protection
+  - Chicago Police Department
+  - Chicago Park District
+  mapping: null
+- id: metadata-frequency
+  section: Metadata
+  field: Frequency
+  catalog_key: Metadata_Frequency
+  pref_label: 'Metadata: Frequency'
+  dataset_count: 92
+  coverage_pct: 92.0
+  sample_values:
+  - Data are updated daily
+  - Data are updated multiple times per day
+  - Data are updated multiple times per hour
+  - Hourly
+  - Every hour between 7:30 am and 7:30pm
+  mapping:
+    concept: update_frequency
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: metadata-changes-and-other-historical-information-useful-to-understanding-this-dataset
+  section: Metadata
+  field: Changes and Other Historical Information Useful to Understanding This Dataset
+  catalog_key: Metadata_Changes-and-Other-Historical-Information-Useful-to-Understanding-This-Dataset
+  pref_label: 'Metadata: Changes and Other Historical Information Useful to Understanding
+    This Dataset'
+  dataset_count: 39
+  coverage_pct: 39.0
+  sample_values:
+  - https://www.google.com/search?q=site:data.cityofchicago.org/stories+"Related+dataset+ID+s"+"v6vf-nfxy"
+  - https://www.google.com/search?q=site:data.cityofchicago.org/stories+"Related+dataset+ID+s"+"tx35-q6ia"
+  - http://dev.cityofchicago.org/open%20data/data%20portal/2019/10/17/beach-weather-stations-down.html
+  - https://www.google.com/search?q=site:data.cityofchicago.org/stories+"Related+dataset+ID+s"+"qmqz-2xku"
+  - https://www.google.com/search?q=site:data.cityofchicago.org/stories+"Related+dataset+ID+s"+"q9nk-vsym"
+  mapping: null

@@ -1,0 +1,149 @@
+hostname: data.austintexas.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:20+00:00'
+catalog_dataset_count: 1488
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: publishing-information-update-frequency
+  section: Publishing Information
+  field: Update Frequency
+  catalog_key: Publishing-Information_Update-Frequency
+  pref_label: 'Publishing Information: Update Frequency'
+  dataset_count: 89
+  coverage_pct: 89.0
+  sample_values:
+  - Daily
+  - Multiple Per Day
+  - As Needed
+  - Weekly
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: ownership-department-name
+  section: Ownership
+  field: Department name
+  catalog_key: Ownership_Department-name
+  pref_label: 'Ownership: Department name'
+  dataset_count: 75
+  coverage_pct: 75.0
+  sample_values:
+  - Austin Transportation and Public Works
+  - Austin Fire
+  - Austin Development Services
+  - Austin Animal Services
+  - Austin Convention Center
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: citywide-strategic-plan-strategic-priority
+  section: Citywide Strategic Plan
+  field: Strategic Priority
+  catalog_key: Citywide-Strategic-Plan_Strategic-Priority
+  pref_label: 'Citywide Strategic Plan: Strategic Priority'
+  dataset_count: 68
+  coverage_pct: 68.0
+  sample_values:
+  - Mobility & Critical Infrastructure
+  - High-performing Government
+  - Community Health & Sustainability
+  - Economic & Workforce Development
+  - Homelessness & Housing
+  mapping: null
+- id: dataset-category-agency
+  section: Dataset Category
+  field: Agency
+  catalog_key: Dataset-Category_Agency
+  pref_label: 'Dataset Category: Agency'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - Texas Alcoholic Beverage Commission
+  - Texas Department of Agriculture
+  - Texas Real Estate Commission
+  - Collin Central Appraisal District
+  - Texas Department of Insurance
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-category-category-tile
+  section: Dataset Category
+  field: Category Tile
+  catalog_key: Dataset-Category_Category-Tile
+  pref_label: 'Dataset Category: Category Tile'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - Government and Taxes
+  - Agriculture
+  - Permits and Licensing
+  - Business and Economy
+  mapping: null
+- id: ownership-program-name
+  section: Ownership
+  field: Program Name
+  catalog_key: Ownership_Program-Name
+  pref_label: 'Ownership: Program Name'
+  dataset_count: 16
+  coverage_pct: 16.0
+  sample_values:
+  - Arterial Management Division
+  - Data and Technology Services Division
+  - Data & Technology Services
+  - Events
+  - Signs and Markings
+  mapping: null
+- id: publishing-information-spatial-information
+  section: Publishing Information
+  field: Spatial Information
+  catalog_key: Publishing-Information_Spatial-Information
+  pref_label: 'Publishing Information: Spatial Information'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - Latitude and longitude of the dynamic message signs
+  - N/A
+  - 'Location of pay stations/meters are hosted on ArcGIS Online: https://austin.maps.arcgis.com/home/item.html?id=6a5424475a'
+  mapping:
+    concept: spatial_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: publishing-information-time-range-of-data
+  section: Publishing Information
+  field: Time range of data
+  catalog_key: Publishing-Information_Time-range-of-data
+  pref_label: 'Publishing Information: Time range of data'
+  dataset_count: 3
+  coverage_pct: 3.0
+  sample_values:
+  - 05/29/2018 to present
+  - 1 year
+  - 1980-Present
+  mapping: null
+- id: publishing-information-publishing-notes
+  section: Publishing Information
+  field: Publishing Notes
+  catalog_key: Publishing-Information_Publishing-Notes
+  pref_label: 'Publishing Information: Publishing Notes'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - Updates will end after 90 days from end of the program year.
+  - Daily updates will end 90 days after the close of the program year, after which
+    this dataset will remain published but w
+  mapping: null

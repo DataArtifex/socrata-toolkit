@@ -1,0 +1,120 @@
+hostname: data.ct.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:03+00:00'
+catalog_dataset_count: 643
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: agency-agency
+  section: Agency
+  field: Agency
+  catalog_key: Agency_Agency
+  pref_label: 'Agency: Agency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Department of Administrative Services
+  - Department of Consumer Protection
+  - Department of Correction
+  - Department of Energy and Environmental Protection
+  - Office of Policy and Management
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: details-update-frequency
+  section: Details
+  field: Update Frequency
+  catalog_key: Details_Update-Frequency
+  pref_label: 'Details: Update Frequency'
+  dataset_count: 91
+  coverage_pct: 91.0
+  sample_values:
+  - Daily
+  - Monthly
+  - Quarterly
+  - Not updated (historical data)
+  - As needed
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: details-geographic-unit
+  section: Details
+  field: Geographic Unit
+  catalog_key: Details_Geographic-Unit
+  pref_label: 'Details: Geographic Unit'
+  dataset_count: 78
+  coverage_pct: 78.0
+  sample_values:
+  - Street address
+  - State
+  - Not applicable
+  - Municipality
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: details-temporal-coverage
+  section: Details
+  field: Temporal Coverage
+  catalog_key: Details_Temporal-Coverage
+  pref_label: 'Details: Temporal Coverage'
+  dataset_count: 32
+  coverage_pct: 32.0
+  sample_values:
+  - 1984 - current
+  - August 22, 2017 to present
+  - 1984-2008
+  - 2/1/2020 through present
+  - 12/26/1993 - present
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: transparency-app-application
+  section: Transparency App
+  field: Application
+  catalog_key: Transparency-App_Application
+  pref_label: 'Transparency App: Application'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - Open Budget
+  mapping: null
+- id: covid-19-geography
+  section: COVID-19
+  field: Geography
+  catalog_key: COVID-19_Geography
+  pref_label: 'COVID-19: Geography'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - State
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: covid-19-topic
+  section: COVID-19
+  field: Topic
+  catalog_key: COVID-19_Topic
+  pref_label: 'COVID-19: Topic'
+  dataset_count: 1
+  coverage_pct: 1.0
+  sample_values:
+  - Economic impact
+  mapping: null

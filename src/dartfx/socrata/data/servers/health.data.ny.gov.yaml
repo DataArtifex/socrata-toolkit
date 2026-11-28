@@ -1,0 +1,404 @@
+hostname: health.data.ny.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:11+00:00'
+catalog_dataset_count: 325
+sampled_datasets: 100
+resolved_views: 3
+scan_error: null
+custom_fields:
+- id: dataset-information-agency
+  section: Dataset Information
+  field: Agency
+  catalog_key: Dataset-Information_Agency
+  pref_label: 'Dataset Information: Agency'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Health, Department of
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-posting-frequency
+  section: Dataset Summary
+  field: Posting Frequency
+  catalog_key: Dataset-Summary_Posting-Frequency
+  pref_label: 'Dataset Summary: Posting Frequency'
+  dataset_count: 89
+  coverage_pct: 89.0
+  sample_values:
+  - Weekly
+  - Daily
+  - Quarterly
+  - Monthly
+  - As Needed
+  mapping: null
+- id: dataset-summary-coverage
+  section: Dataset Summary
+  field: Coverage
+  catalog_key: Dataset-Summary_Coverage
+  pref_label: 'Dataset Summary: Coverage'
+  dataset_count: 87
+  coverage_pct: 87.0
+  sample_values:
+  - Statewide
+  - Statewide (excluding New York City)
+  - Statewide, excluding NYC
+  - Nationwide
+  - Statewide with exclusions
+  mapping:
+    concept: temporal_coverage
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-summary-time-period
+  section: Dataset Summary
+  field: Time Period
+  catalog_key: Dataset-Summary_Time-Period
+  pref_label: 'Dataset Summary: Time Period'
+  dataset_count: 84
+  coverage_pct: 84.0
+  sample_values:
+  - Current as of Last Update
+  - Beginning July 1, 2026
+  - Beginning 1974
+  - Beginning September 2020.
+  - Beginning 1st Quarter 2019
+  mapping:
+    concept: temporal_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-granularity
+  section: Dataset Summary
+  field: Granularity
+  catalog_key: Dataset-Summary_Granularity
+  pref_label: 'Dataset Summary: Granularity'
+  dataset_count: 75
+  coverage_pct: 75.0
+  sample_values:
+  - Operator and site specific information
+  - Project level which means certain information from Certificate of Need or Limited
+    Review Applications
+  - Facility
+  - Sewershed level
+  - County
+  mapping:
+    concept: geographic_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: notes-notes
+  section: Notes
+  field: Notes
+  catalog_key: Notes_Notes
+  pref_label: 'Notes: Notes'
+  dataset_count: 75
+  coverage_pct: 75.0
+  sample_values:
+  - The Certificate of Need (CON) program is a review process, mandated under state
+    law, which governs the establishment, ow
+  - Data is collected daily around 2 p.m. and represents a snapshot of capacity during
+    that specific hour.
+  - Raw wastewater samples are collected from wastewater treatment plants through
+    24-hour composite sampling procedure or by
+  - The Justice Center is the government agency that investigates allegations of abuse,
+    neglect, and mistreatment in some ad
+  - Available bed and census information in adult care facilities is self-reported
+    and is not audited by the Department of H
+  mapping: null
+- id: dataset-summary-office-division
+  section: Dataset Summary
+  field: Office/Division
+  catalog_key: Dataset-Summary_Office/Division
+  pref_label: 'Dataset Summary: Office/Division'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - Office of Health Insurance Programs
+  - Division of Planning and Licensure
+  - Office of Primary Care and Health Systems Management
+  - Center for Environmental Health
+  - Division of Adult Care Facilities and Assisted Living Surveillance
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: dataset-summary-units
+  section: Dataset Summary
+  field: Units
+  catalog_key: Dataset-Summary_Units
+  pref_label: 'Dataset Summary: Units'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - Medicaid Provider ID, National Provider ID (NPI)
+  - Number of staffed beds
+  - “Millions of gallons per day” for capacity (i.e., “CapacityMGD”), and  “copies/L
+    wastewater” for concentrations (i.e., “
+  - Facility list
+  - Beds Capacity/Bed Census
+  mapping: null
+- id: disclaimers-limitations
+  section: Disclaimers
+  field: Limitations
+  catalog_key: Disclaimers_Limitations
+  pref_label: 'Disclaimers: Limitations'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - The data from CONs submitted prior to 2011 may be lacking data as NYSE-CON became
+    operational 12/21/2010. Limited data w
+  - The data represents a single-hour, daily snapshot of hospital capacity. Consequently,
+    these figures may not fully reflec
+  - Wastewater surveillance will not capture all infectious in a community, particularly
+    in communities with a population gr
+  - Public access to the ACF census is solely intended to allow for a convenient and
+    immediate means of acquiring public inf
+  - The information in this dataset reflects the most up-to-date facility-reported
+    information available to NYSDOH after ver
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-dataset-owner
+  section: Dataset Summary
+  field: Dataset Owner
+  catalog_key: Dataset-Summary_Dataset-Owner
+  pref_label: 'Dataset Summary: Dataset Owner'
+  dataset_count: 61
+  coverage_pct: 61.0
+  sample_values:
+  - Center for Health Care Facility Planning, Licensure, and Finance
+  - Bureau of Provider Enrollment
+  - Division of Planning and Licensure
+  - Division of Adult Care Facility/Assisted Living Surveillance
+  - Evaluation, Research and Surveillance Unit
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also     '
+  catalog_key: Additional-Resources_See-Also
+  pref_label: 'Additional Resources: See Also     '
+  dataset_count: 45
+  coverage_pct: 45.0
+  sample_values:
+  - https://health.ny.gov/health_care/medicaid/integrity/provider_revalidation.htm
+  - https://www.health.ny.gov/environmental/wastewater.htm
+  - https://www.justicecenter.ny.gov/
+  - http://www.health.ny.gov/facilities/adult_care/
+  - https://coronavirus.health.ny.gov/home
+  mapping: null
+- id: dataset-summary-program-owner
+  section: Dataset Summary
+  field: Program Owner
+  catalog_key: Dataset-Summary_Program-Owner
+  pref_label: 'Dataset Summary: Program Owner'
+  dataset_count: 38
+  coverage_pct: 38.0
+  sample_values:
+  - Center for Healthcare Provider Services and Oversight
+  - Data Management, Analysis and Research Group (DMAR)
+  - Bureau of Provider Enrollment
+  - Bureau of Communicable Disease Control and  Bureau of Surveillance and Disease
+    Systems
+  - Division of Epidemiology Bureau of Communicable Disease Control and Bureau of
+    Surveillance and Disease Systems
+  mapping: null
+- id: local-data-county-filter
+  section: Local Data
+  field: County Filter
+  catalog_key: Local-Data_County-Filter
+  pref_label: 'Local Data: County Filter'
+  dataset_count: 24
+  coverage_pct: 24.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: See Also
+  catalog_key: Additional-Resources_See-Also-
+  pref_label: 'Additional Resources: See Also'
+  dataset_count: 23
+  coverage_pct: 23.0
+  sample_values:
+  - https://www.emedny.org/PSP/#psm=step1
+  - https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html
+  - https://www.health.ny.gov/health_care/managed_care/
+  - https://dev.socrata.com/docs/formats/csv.html
+  - http://www.health.ny.gov/environmental/indoors/food_safety
+  mapping: null
+- id: dataset-summary-organization
+  section: Dataset Summary
+  field: Organization
+  catalog_key: Dataset-Summary_Organization
+  pref_label: 'Dataset Summary: Organization'
+  dataset_count: 23
+  coverage_pct: 23.0
+  sample_values:
+  - Center for Health Care Facility Planning, Licensure, and Finance
+  - Division of Planning and Licensure
+  - Office of Primary Care & Health Systems Management
+  - Center for Environmental Health
+  - Office of Health Insurance Programs
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: local-data-county-column
+  section: Local Data
+  field: County_Column
+  catalog_key: Local-Data_County_Column
+  pref_label: 'Local Data: County_Column'
+  dataset_count: 23
+  coverage_pct: 23.0
+  sample_values:
+  - county
+  - main_site_county_name
+  - County
+  - provider_county
+  - NY
+  mapping: null
+- id: dataset-summary-data-frequency
+  section: Dataset Summary
+  field: Data Frequency
+  catalog_key: Dataset-Summary_Data-Frequency
+  pref_label: 'Dataset Summary: Data Frequency'
+  dataset_count: 20
+  coverage_pct: 20.0
+  sample_values:
+  - Daily
+  - Quarterly
+  - Monthly
+  - Annual
+  - Annually beginning 2022 (semi-annually prior)
+  mapping: null
+- id: local-data-municipality-filter
+  section: Local Data
+  field: Municipality Filter
+  catalog_key: Local-Data_Municipality-Filter
+  pref_label: 'Local Data: Municipality Filter'
+  dataset_count: 10
+  coverage_pct: 10.0
+  sample_values:
+  - 'Yes'
+  - 'No'
+  mapping: null
+- id: local-data-municipality-column
+  section: Local Data
+  field: Municipality_Column
+  catalog_key: Local-Data_Municipality_Column
+  pref_label: 'Local Data: Municipality_Column'
+  dataset_count: 8
+  coverage_pct: 8.0
+  sample_values:
+  - city
+  - main_site_city
+  - facility_municipality
+  - municipality
+  mapping: null
+- id: disclaimers-disclaimer
+  section: Disclaimers
+  field: Disclaimer
+  catalog_key: Disclaimers_Disclaimer
+  pref_label: 'Disclaimers: Disclaimer'
+  dataset_count: 6
+  coverage_pct: 6.0
+  sample_values:
+  - While the NYS Department of Health makes every effort to post accurate and reliable
+    information, it does not guarantee o
+  - Providers will be removed from this list on a rolling basis, based on approval
+    of a revalidation or on scheduled termina
+  - The information in this dataset reflects the most up-to-date facility-reported
+    information available to NYSDOH after lim
+  - Weekly snapshot of the Medicaid Enrolled Providers as of the FILE DATE (run date).
+  - Users are encouraged to read the User Guide, Frequently Asked Questions (FAQs)
+    and Release Notes prior to using the data
+  mapping:
+    concept: rights_statement
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: dataset-summary-contact-information
+  section: Dataset Summary
+  field: Contact Information
+  catalog_key: Dataset-Summary_Contact-Information
+  pref_label: 'Dataset Summary: Contact Information'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - nhinfo@health.ny.gov
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.nysacho.org/i4a/member_directory/feSearchForm.cfm?directory_id=2&pageid=3289&showTitle=1
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also  '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also  '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.health.ny.gov/environmental/indoors/food_safety
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also   '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also   '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.albanycounty.com/restaurantinspections
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also    '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also    '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.rocklandrestaurantcheck.com
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also      '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also      '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - https://opendata.suffolkcountyny.gov/search?collection=Dataset&layout=grid&tags=restaurant
+  mapping: null
+- id: additional-resources-see-also
+  section: Additional Resources
+  field: 'See Also       '
+  catalog_key: null
+  pref_label: 'Additional Resources: See Also       '
+  dataset_count: 0
+  coverage_pct: 0.0
+  sample_values:
+  - http://www.healthspace.com/erieny
+  mapping: null

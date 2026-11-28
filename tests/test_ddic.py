@@ -47,3 +47,31 @@ def test_sfo_311_ddi_codebook(sfo_server, sfo_dataset_311, ddi_schema, tmp_path)
     first_var = next((v for v in sfo_dataset_311.variables if not v.is_hidden), None)
     if first_var:
         assert first_var.name in var_names, f"Expected variable '{first_var.name}' not found"
+
+
+def test_ddi_rejects_non_tabular_asset(sfo_server) -> None:
+    from dartfx.socrata import SocrataDataset
+
+    sfo_server.memory_cache["file-ddi"] = {
+        "id": "file-ddi",
+        "assetType": "file",
+        "name": "Uploaded XML",
+        "blobFilename": "export.xml",
+        "blobMimeType": "application/xml",
+    }
+    ds = SocrataDataset(server=sfo_server, id="file-ddi")
+    with pytest.raises(ValueError, match="tabular dataset"):
+        ds.get_ddi_codebook()
+
+
+def test_ddi_codebook_rejects_non_tabular_asset(sfo_server):
+    from dartfx.socrata import SocrataDataset
+
+    sfo_server.memory_cache["non-tab-ddi"] = {
+        "id": "non-tab-ddi",
+        "assetType": "href",
+        "name": "External Link",
+    }
+    ds = SocrataDataset(server=sfo_server, id="non-tab-ddi")
+    with pytest.raises(ValueError, match="tabular dataset"):
+        ds.get_ddi_codebook()

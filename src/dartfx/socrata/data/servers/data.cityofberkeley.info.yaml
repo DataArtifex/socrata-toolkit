@@ -1,0 +1,32 @@
+hostname: data.cityofberkeley.info
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:22+00:00'
+catalog_dataset_count: 44
+sampled_datasets: 44
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: required-fields-one-page-narrative
+  section: Required fields
+  field: One Page Narrative
+  catalog_key: Required-fields_One-Page-Narrative
+  pref_label: 'Required fields: One Page Narrative'
+  dataset_count: 44
+  coverage_pct: 100.0
+  sample_values:
+  - Please see attachment.
+  - This data is updated everyday. You will be able to see the updated date on this
+    dataset.
+  - This dataset contains inspection information for approximately 800 food facilities
+    permitted in the City of Berkeley. Th
+  - Energy use in our homes and commercial buildings is the second leading contributor
+    of greenhouse gases in the City of Be
+  - NA
+  mapping: null

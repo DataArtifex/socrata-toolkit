@@ -1,0 +1,120 @@
+hostname: data.nola.gov
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:38+00:00'
+catalog_dataset_count: 210
+sampled_datasets: 100
+resolved_views: 2
+scan_error: null
+custom_fields:
+- id: common-core-contact-email
+  section: Common Core
+  field: Contact Email
+  catalog_key: Common-Core_Contact-Email
+  pref_label: 'Common Core: Contact Email'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - data@nola.gov
+  - gis@nola.gov
+  - jrpadgett@nola.gov
+  mapping:
+    concept: contact_email
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: source-information-source-department
+  section: Source Information
+  field: Source Department
+  catalog_key: Source-Information_Source-Department
+  pref_label: 'Source Information: Source Department'
+  dataset_count: 74
+  coverage_pct: 74.0
+  sample_values:
+  - Police Department (NOPD)
+  - 911 (Orleans Parish Communication District)
+  - One Stop Shop
+  - City Planning Commission
+  - Safety and Permits
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
+- id: common-core-public-access-level
+  section: Common Core
+  field: Public Access Level
+  catalog_key: Common-Core_Public-Access-Level
+  pref_label: 'Common Core: Public Access Level'
+  dataset_count: 25
+  coverage_pct: 25.0
+  sample_values:
+  - public
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: source-information-frequency-of-data-change
+  section: Source Information
+  field: Frequency of Data Change
+  catalog_key: Source-Information_Frequency-of-Data-Change
+  pref_label: 'Source Information: Frequency of Data Change'
+  dataset_count: 23
+  coverage_pct: 23.0
+  sample_values:
+  - Daily
+  - Nightly
+  - weekly
+  - a few nominations and designations per year
+  - monthly
+  mapping: null
+- id: common-core-contact-name
+  section: Common Core
+  field: Contact Name
+  catalog_key: Common-Core_Contact-Name
+  pref_label: 'Common Core: Contact Name'
+  dataset_count: 5
+  coverage_pct: 5.0
+  sample_values:
+  - Cameron MacPhee
+  - Jonathan Padgett
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: source-information-format
+  section: Source Information
+  field: Format
+  catalog_key: Source-Information_Format
+  pref_label: 'Source Information: Format'
+  dataset_count: 4
+  coverage_pct: 4.0
+  sample_values:
+  - API
+  - GIS layer
+  - ESRI geodatabase or shapefile, CSV
+  - JSON
+  mapping: null
+- id: common-core-publisher
+  section: Common Core
+  field: Publisher
+  catalog_key: Common-Core_Publisher
+  pref_label: 'Common Core: Publisher'
+  dataset_count: 2
+  coverage_pct: 2.0
+  sample_values:
+  - City of New Orleans Enterprise GIS
+  - City of New Orleans
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic

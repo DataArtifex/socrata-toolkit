@@ -1,0 +1,87 @@
+hostname: data.winnipeg.ca
+concept_scheme:
+  id: socrata-fair-concepts
+  uri: https://vocab.dataartifex.org/socrata/concepts/
+  pref_label: Socrata FAIR Metadata Concepts
+  description: Top-level SKOS-style concept scheme for crosswalking portal-specific
+    Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
+    metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook).
+  version: 0.1.0
+scanned_at: '2026-11-28T19:33:50+00:00'
+catalog_dataset_count: 237
+sampled_datasets: 100
+resolved_views: 1
+scan_error: null
+custom_fields:
+- id: licence-licence
+  section: Licence
+  field: Licence
+  catalog_key: Licence_Licence
+  pref_label: 'Licence: Licence'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Open Government Licence - Winnipeg
+  mapping:
+    concept: license
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: quality-rank
+  section: Quality
+  field: Rank
+  catalog_key: Quality_Rank
+  pref_label: 'Quality: Rank'
+  dataset_count: 100
+  coverage_pct: 100.0
+  sample_values:
+  - Gold
+  - Silver
+  - Bronze
+  mapping: null
+- id: update-frequency-interval
+  section: Update Frequency
+  field: Interval
+  catalog_key: Update-Frequency_Interval
+  pref_label: 'Update Frequency: Interval'
+  dataset_count: 94
+  coverage_pct: 94.0
+  sample_values:
+  - Real-time
+  - Daily
+  - As Required
+  - Monthly
+  - Weekly
+  mapping: null
+- id: department-department
+  section: Department
+  field: Department
+  catalog_key: Department_Department
+  pref_label: 'Department: Department'
+  dataset_count: 91
+  coverage_pct: 91.0
+  sample_values:
+  - Fire Paramedic Service
+  - Public Works
+  - Customer Service & Communications
+  - City Clerk's
+  - Water & Waste
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
+- id: department-group
+  section: Department
+  field: Group
+  catalog_key: Department_Group
+  pref_label: 'Department: Group'
+  dataset_count: 57
+  coverage_pct: 57.0
+  sample_values:
+  - City Services
+  - Governance
+  - Information
+  - Planning
+  - Finance
+  mapping: null
