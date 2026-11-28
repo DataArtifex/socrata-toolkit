@@ -8,8 +8,8 @@ The **Socrata Toolkit** (`dartfx-socrata`) supports exporting Socrata dataset an
 
 | Profile Format            | CLI Flag (`--format`)                      | Python Class                 | Canonical Conformance URI                    | Scope                                                                                                                                                                                                |
 | :------------------------ | :----------------------------------------- | :--------------------------- | :------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CDIF Discovery**        | `cdif-discovery` (or `cdif`, `cdif-disco`) | `CdifDiscoveryDataset`       | `https://w3id.org/cdif/discovery/1.1`        | Core dataset identity, licensing/access, distributions (`DataDownload` & `WebAPI`), portal provenance, spatial coverage, keywords, and lightweight variable descriptors.                             |
-| **CDIF Data Description** | `cdif-data-description` (or `cdif-data`)   | `CdifDataDescriptionDataset` | `https://w3id.org/cdif/data_description/1.1` | Extends Discovery with DDI-CDI `cdi:InstanceVariable` definitions, XSD physical data types, numeric bounds, primary keys (`cdif:hasPrimaryKey`), and dataset/variable summary & category statistics. |
+| **CDIF Discovery**        | `cdif-discovery` (or `cdif`, `cdif-disco`) | `CdifDiscoveryDataset`       | `https://w3id.org/cdif/discovery/2.0`        | Core dataset identity, licensing/access, distributions (`DataDownload` & `WebAPI`), portal provenance, spatial coverage, keywords, and `CdifInstanceVariable` descriptors.                           |
+| **CDIF Data Description** | `cdif-data-description` (or `cdif-data`)   | `CdifDataDescriptionDataset` | `https://w3id.org/cdif/data_description/2.0` | Extends Discovery with numeric bounds, primary keys (`cdif:hasPrimaryKey`), and dataset/variable summary & category statistics.                                                                      |
 
 ---
 
@@ -130,22 +130,22 @@ When running `socrata search --format cdif-discovery`, each search hit returned 
 
 ```bash
 # Export CDIF Discovery metadata as framed JSON-LD (default flavor)
-socrata metadata vw6y-z8j6 -s data.sfgov.org -f cdif-discovery
+socrata metadata vw6y-z8j6 -s data.sf.gov -f cdif-discovery
 
 # Export CDIF Discovery as Turtle (.ttl) and save to a file
-socrata metadata vw6y-z8j6 -s data.sfgov.org -f cdif-discovery --flavor ttl -o vw6y-z8j6.cdif.ttl
+socrata metadata vw6y-z8j6 -s data.sf.gov -f cdif-discovery --flavor ttl -o vw6y-z8j6.cdif.ttl
 
 # Export CDIF Data Description with variables, physical types, primary key, and statistics
-socrata metadata vw6y-z8j6 -s data.sfgov.org -f cdif-data-description --flavor json-ld
+socrata metadata vw6y-z8j6 -s data.sf.gov -f cdif-data-description --flavor json-ld
 
 # Export CDIF Data Description including top category frequencies, serialized as RDF/XML
-socrata metadata vw6y-z8j6 -s data.sfgov.org -f cdif-data-description --include-codes --max-codes 10 --flavor xml
+socrata metadata vw6y-z8j6 -s data.sf.gov -f cdif-data-description --include-codes --max-codes 10 --flavor xml
 
 # Export multiple datasets into a single CDIF JSON-LD @graph or unified RDF graph
-socrata metadata vw6y-z8j6 wg3w-h783 -s data.sfgov.org -f cdif-discovery --flavor n3
+socrata metadata vw6y-z8j6 wg3w-h783 -s data.sf.gov -f cdif-discovery --flavor n3
 
 # Search a Socrata catalog and export hits directly as CDIF Discovery
-socrata search "311" -s data.sfgov.org --limit 10 -f cdif-discovery --flavor json-ld
+socrata search "311" -s data.sf.gov --limit 10 -f cdif-discovery --flavor json-ld
 ```
 
 ### Python API
@@ -153,7 +153,7 @@ socrata search "311" -s data.sfgov.org --limit 10 -f cdif-discovery --flavor jso
 ```python
 from dartfx.socrata import CdifGenerator, SocrataDataset, SocrataServer
 
-server = SocrataServer(host="data.sfgov.org")
+server = SocrataServer(host="data.sf.gov")
 dataset = SocrataDataset(server=server, id="vw6y-z8j6")
 
 # Quick export directly from SocrataDataset

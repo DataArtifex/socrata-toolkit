@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from typing import Any, Literal
+from urllib.parse import quote
 
 from markdownify import markdownify
 from rdflib import Graph, URIRef
@@ -12,34 +14,46 @@ from dartfx.cdif import CdifDataDescriptionDataset, CdifDiscoveryDataset, XsdDat
 from dartfx.cdif.models._base import CdifBaseModel, _compact_curie
 from dartfx.cdif.models.common import (
     Action,
+    AdditionalProperty,
     CatalogRecord,
     Category,
     CategoryStatistics,
     CdifInstanceVariable,
     CdifKey,
     ComponentPosition,
+    ContactPoint,
     DataCatalog,
     DataDownload,
     DefinedTerm,
     EntryPoint,
     Identifier,
+    LinkRole,
     ObjectReference,
     Organization,
     Place,
     Reference,
     Statistics,
     StatisticsCollection,
-    VariableMeasured,
     WebAPI,
 )
 from dartfx.cdif.namespaces import CDIF_PREFIXES
 
 from .socrata import SocrataDataset, SocrataServer, SocrataVariable
 
-CDIF_DISCOVERY_PROFILE_URI = "https://w3id.org/cdif/discovery/1.1"
-CDIF_DATA_DESCRIPTION_PROFILE_URI = "https://w3id.org/cdif/data_description/1.1"
+CDIF_CORE_PROFILE_URI = "https://w3id.org/cdif/core/2.0"
+CDIF_DISCOVERY_PROFILE_URI = "https://w3id.org/cdif/discovery/2.0"
+CDIF_DATA_DESCRIPTION_PROFILE_URI = "https://w3id.org/cdif/data_description/2.0"
 
-SOCRATA_DATATYPES_VOCAB = "https://dev.socrata.com/docs/datatypes"
+SOCRATA_GEOMETRY_TYPES: frozenset[str] = frozenset(
+    {
+        "point",
+        "polygon",
+        "line",
+        "multipolygon",
+        "multipoint",
+        "multiline",
+    }
+)
 
 SOCRATA_TO_XSD_TYPE: dict[str, XsdDataType] = {
     "number": XsdDataType.DECIMAL,
@@ -53,19 +67,27 @@ SOCRATA_TO_XSD_TYPE: dict[str, XsdDataType] = {
     "flag": XsdDataType.BOOLEAN,
     "url": XsdDataType.ANY_URI,
     "text": XsdDataType.STRING,
-    "point": XsdDataType.STRING,
     "location": XsdDataType.STRING,
-    "polygon": XsdDataType.STRING,
-    "line": XsdDataType.STRING,
-    "multipolygon": XsdDataType.STRING,
-    "multipoint": XsdDataType.STRING,
-    "multiline": XsdDataType.STRING,
     "phone": XsdDataType.STRING,
     "email": XsdDataType.STRING,
     "html": XsdDataType.STRING,
     "document": XsdDataType.STRING,
     "photo": XsdDataType.STRING,
 }
+
+_ISO8601_TEMPORAL_RE = re.compile(
+    r"^\d{4}(?:-\d{2}(?:-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?)?)?"
+    r"(?:/\d{4}(?:-\d{2}(?:-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?)?)?)?$"
+)
+
+
+def _resolve_physical_data_type(socrata_type: str) -> XsdDataType | str:
+    """Map a Socrata column ``dataTypeName`` to an XSD datatype or GeoSPARQL WKT literal."""
+    normalized = (socrata_type or "").strip().lower()
+    if normalized in SOCRATA_GEOMETRY_TYPES:
+        return "geosparql:wktLiteral"
+    return SOCRATA_TO_XSD_TYPE.get(normalized, XsdDataType.STRING)
+
 
 _FLAVOR_MAP: dict[str, tuple[str, str]] = {
     "json": ("json", "json"),
@@ -233,24 +255,27 @@ class CdifGenerator:
             )
         )
 
-    def _build_spatial_coverage(self) -> list[Place] | None:
-        """Build schema:spatialCoverage Place entries from server geocoverage metadata."""
+    def _build_spatial_coverage(self, dataset_places: list[Place] | None = None) -> list[Place] | None:
+        """Build schema:spatialCoverage Place entries from dataset and portal geocoverage metadata."""
+        places: list[Place] = list(dataset_places or [])
         geocov = self.server.geocoverage
         if not geocov:
             if self.server.spatial:
-                return [_typed(Place(name=self.server.spatial[0]))]
-            return None
+                places.append(_typed(Place(name=self.server.spatial[0], description="portal-level value")))
+            return places or None
         description = geocov.get("description")
         geonames = [str(g) for g in (geocov.get("geonames") or []) if g]
-        if not description and not geonames:
-            return None
-        place = _typed(
-            Place(
-                name=str(description) if description else None,
-                identifier=geonames if geonames else None,
+        if description or geonames:
+            places.append(
+                _typed(
+                    Place(
+                        name=str(description) if description else None,
+                        identifier=geonames if geonames else None,
+                        description="portal-level value",
+                    )
+                )
             )
-        )
-        return [place]
+        return places or None
 
     def _build_distributions(
         self,
@@ -260,11 +285,11 @@ class CdifGenerator:
         foundry_url: str,
         terms_of_service: str,
     ) -> list[DataDownload | WebAPI]:
-        """Build schema:DataDownload (CSV) and schema:WebAPI (SODA JSON API) distributions."""
+        """Build schema:DataDownload (CSV export) and schema:WebAPI (SODA JSON API) distributions."""
         download = _typed(
             DataDownload(
                 name=f"{name} (CSV)",
-                description="Full dataset download in CSV format via Socrata resource endpoint.",
+                description="Full dataset download in CSV format via Socrata export endpoint.",
                 content_url=csv_url,
                 encoding_format=["text/csv"],
             )
@@ -294,6 +319,57 @@ class CdifGenerator:
         )
         return [download, web_api]
 
+    def _build_asset_distributions(
+        self,
+        dataset: SocrataDataset,
+        terms_of_service: str,
+    ) -> list[DataDownload | WebAPI]:
+        """Build distributions appropriate for tabular datasets, uploaded files, and external hrefs."""
+        if dataset.is_tabular:
+            return self._build_distributions(
+                name=dataset.name,
+                csv_url=dataset.csv_download_url,
+                api_url=dataset.api_endpoint_url,
+                foundry_url=dataset.api_foundry_url,
+                terms_of_service=terms_of_service,
+            )
+
+        distributions: list[DataDownload | WebAPI] = []
+        if dataset.asset_type == "file" and dataset.file_download_url:
+            distributions.append(
+                _typed(
+                    DataDownload(
+                        name=dataset.blob_filename or dataset.name,
+                        content_url=dataset.file_download_url,
+                        encoding_format=[dataset.blob_mime_type] if dataset.blob_mime_type else None,
+                        content_size=str(dataset.blob_file_size) if dataset.blob_file_size is not None else None,
+                    )
+                )
+            )
+        elif dataset.asset_type == "href":
+            for ap in dataset.additional_access_points:
+                ap_title = ap.get("title")
+                ap_desc = ap.get("description")
+                urls = ap.get("urls")
+                if not isinstance(urls, dict):
+                    continue
+                for media_or_label, url in urls.items():
+                    if not isinstance(url, str) or not url.strip():
+                        continue
+                    label_str = str(media_or_label).strip()
+                    enc = [label_str] if "/" in label_str else None
+                    distributions.append(
+                        _typed(
+                            DataDownload(
+                                name=str(ap_title) if ap_title else (label_str or dataset.name),
+                                description=str(ap_desc) if ap_desc else None,
+                                content_url=url.strip(),
+                                encoding_format=enc,
+                            )
+                        )
+                    )
+        return distributions
+
     def _build_catalog_record(
         self,
         landing_page: str,
@@ -312,12 +388,13 @@ class CdifGenerator:
                 url=catalog_url,
             )
         )
+        conforms_uris = _dedupe_strings([CDIF_CORE_PROFILE_URI, profile_uri])
         return _typed(
             CatalogRecord(
                 id=f"{landing_page}#metadata",
                 additional_type=[ObjectReference(id="dcat:CatalogRecord")],
                 about=ObjectReference(id=landing_page),
-                conforms_to=[ObjectReference(id=profile_uri)],
+                conforms_to=[ObjectReference(id=uri) for uri in conforms_uris],
                 included_in_data_catalog=[data_catalog],
                 sd_date_published=date_modified,
             )
@@ -350,17 +427,125 @@ class CdifGenerator:
         return None, access_note, self.server.host_url
 
     def _build_keywords(self, dataset: SocrataDataset) -> list[DefinedTerm | str] | None:
-        """Combine Socrata tags, category, and server domains into CDIF schema:keywords."""
+        """Combine Socrata tags, category, and marked portal domains into CDIF schema:keywords."""
         items: list[DefinedTerm | str] = []
         seen: set[str] = set()
         if dataset.category:
             seen.add(dataset.category)
             items.append(_typed(DefinedTerm(name=dataset.category)))
-        for kw in _dedupe_strings(list(dataset.tags or []) + list(self.server.domains or [])):
+        for kw in _dedupe_strings(list(dataset.tags or [])):
             if kw not in seen:
                 seen.add(kw)
                 items.append(kw)
+        for domain in _dedupe_strings(list(self.server.domains or [])):
+            if domain not in seen:
+                seen.add(domain)
+                items.append(_typed(DefinedTerm(name=domain, about="portal-level value")))
         return items or None
+
+    def _extract_custom_fields(
+        self,
+        dataset: SocrataDataset,
+    ) -> dict[str, Any]:
+        """Extract mapped and unmapped metadata from ``metadata.custom_fields``."""
+        custom_fields = dataset.custom_fields
+        if not custom_fields:
+            return {}
+
+        consumed: set[tuple[str, str]] = set()
+        accrual_periodicity: str | None = None
+        temporal_coverage: list[str] = []
+        contact_name: str | None = None
+        contact_email: str | None = None
+        publisher_name: str | None = None
+        dataset_places: list[Place] = []
+
+        for group, fields in custom_fields.items():
+            for field_name, raw_val in fields.items():
+                if raw_val is None:
+                    continue
+                val_str = str(raw_val).strip()
+                if not val_str:
+                    continue
+                key_lower = field_name.strip().lower()
+                group_lower = group.strip().lower()
+
+                if key_lower in ("update frequency", "posting frequency", "frequency") and not accrual_periodicity:
+                    accrual_periodicity = val_str
+                    consumed.add((group, field_name))
+                elif key_lower in ("temporal applicability", "temporal coverage") and _ISO8601_TEMPORAL_RE.match(
+                    val_str
+                ):
+                    temporal_coverage.append(val_str)
+                    consumed.add((group, field_name))
+                elif key_lower == "contact name" and not contact_name:
+                    contact_name = val_str
+                    consumed.add((group, field_name))
+                elif key_lower == "contact email" and not contact_email:
+                    contact_email = val_str
+                    consumed.add((group, field_name))
+                elif (
+                    key_lower == "publisher" or (group_lower == "dataset information" and key_lower == "agency")
+                ) and not publisher_name:
+                    publisher_name = val_str
+                    consumed.add((group, field_name))
+                elif key_lower in ("geographic coverage", "spatial", "spatial coverage"):
+                    dataset_places.append(_typed(Place(name=val_str)))
+                    consumed.add((group, field_name))
+
+        additional_properties: list[AdditionalProperty] = []
+        for group, fields in custom_fields.items():
+            for field_name, raw_val in fields.items():
+                if (group, field_name) in consumed or raw_val is None:
+                    continue
+                val_str = str(raw_val).strip()
+                if not val_str:
+                    continue
+                additional_properties.append(_typed(AdditionalProperty(name=f"{group}: {field_name}", value=val_str)))
+
+        contact_point: ContactPoint | None = None
+        if contact_email or contact_name:
+            cp_kwargs: dict[str, Any] = {}
+            if contact_email:
+                cp_kwargs["email"] = contact_email
+            if contact_name:
+                cp_kwargs["schema:name"] = contact_name
+            contact_point = _typed(ContactPoint(**cp_kwargs))
+
+        return {
+            "accrual_periodicity": accrual_periodicity,
+            "temporal_coverage": temporal_coverage or None,
+            "contact_point": contact_point,
+            "publisher_name": publisher_name,
+            "dataset_places": dataset_places,
+            "additional_properties": additional_properties or None,
+        }
+
+    def _build_attachments_links(self, dataset: SocrataDataset) -> list[LinkRole] | None:
+        """Map ``metadata.attachments`` to ``schema:relatedLink`` ``LinkRole`` entries."""
+        links: list[LinkRole] = []
+        for att in dataset.attachments:
+            filename = att.get("filename") or att.get("name")
+            asset_id = att.get("assetId") or att.get("blobId")
+            if not asset_id:
+                continue
+            url = f"https://{self.server.host}/api/views/{dataset.id}/files/{asset_id}"
+            if filename:
+                url += f"?download=true&filename={quote(str(filename), safe='')}"
+            links.append(
+                _typed(
+                    LinkRole(
+                        link_relationship="documentation",
+                        target=_typed(
+                            EntryPoint(
+                                name=str(att.get("name") or filename or asset_id),
+                                url_template=url,
+                            )
+                        ),
+                    )
+                )
+            )
+        return links or None
 
     def _build_dataset_common_kwargs(
         self,
@@ -373,7 +558,13 @@ class CdifGenerator:
         date_published = dataset.publication_date.isoformat() if dataset.publication_date else None
 
         license_val, access_val, tos_val = self._resolve_license_or_access(dataset)
-        publisher_org = self._build_publisher_org()
+        portal_org = self._build_publisher_org()
+        cf_mapped = self._extract_custom_fields(dataset)
+
+        publisher_org = (
+            _typed(Organization(name=cf_mapped["publisher_name"])) if cf_mapped.get("publisher_name") else portal_org
+        )
+
         creator_val: list[Organization] | None = None
         if dataset.attribution:
             creator_val = [
@@ -385,7 +576,7 @@ class CdifGenerator:
                 )
             ]
 
-        return {
+        kwargs: dict[str, Any] = {
             "id": dataset.landing_page,
             "name": dataset.name,
             "description": _clean_description(dataset.description),
@@ -401,24 +592,27 @@ class CdifGenerator:
             "license": license_val,
             "conditions_of_access": access_val,
             "url": dataset.landing_page,
-            "distribution": self._build_distributions(
-                name=dataset.name,
-                csv_url=dataset.csv_download_url,
-                api_url=dataset.api_endpoint_url,
-                foundry_url=dataset.api_foundry_url,
-                terms_of_service=tos_val,
-            ),
+            "distribution": self._build_asset_distributions(dataset, terms_of_service=tos_val) or None,
+            "related_link": self._build_attachments_links(dataset),
             "keywords": self._build_keywords(dataset),
             "creator": creator_val,
             "publisher": [publisher_org],
-            "provider": [publisher_org],
-            "spatial_coverage": self._build_spatial_coverage(),
+            "provider": [portal_org],
+            "spatial_coverage": self._build_spatial_coverage(dataset_places=cf_mapped.get("dataset_places")),
+            "temporal_coverage": cf_mapped.get("temporal_coverage"),
             "subject_of": self._build_catalog_record(
                 landing_page=dataset.landing_page,
                 profile_uri=profile_uri,
                 date_modified=date_modified,
             ),
         }
+        if cf_mapped.get("accrual_periodicity"):
+            kwargs["dcterms:accrualPeriodicity"] = cf_mapped["accrual_periodicity"]
+        if cf_mapped.get("contact_point"):
+            kwargs["schema:contactPoint"] = cf_mapped["contact_point"]
+        if cf_mapped.get("additional_properties"):
+            kwargs["schema:additionalProperty"] = cf_mapped["additional_properties"]
+        return kwargs
 
     def build_discovery(
         self,
@@ -428,7 +622,7 @@ class CdifGenerator:
     ) -> CdifDiscoveryDataset:
         """Build a CDIF Discovery profile model (``CdifDiscoveryDataset``) from a SocrataDataset."""
         kwargs = self._build_dataset_common_kwargs(dataset, CDIF_DISCOVERY_PROFILE_URI)
-        if include_variables:
+        if include_variables and dataset.is_tabular:
             variables = dataset.get_variables(
                 exclude_hidden=not include_computed,
                 exclude_deleted=True,
@@ -436,18 +630,12 @@ class CdifGenerator:
             )
             var_models = [
                 _typed(
-                    VariableMeasured(
+                    CdifInstanceVariable(
                         id=f"{dataset.landing_page}#var-{var.name}",
-                        name=var.name,
-                        alternate_name=var.label if var.label != var.name else None,
+                        name=var.label,
+                        alternate_name=var.name if var.name != var.label else None,
                         description=var.description,
-                        property_id=_typed(
-                            DefinedTerm(
-                                name=var.socrata_data_type,
-                                term_code=var.socrata_render_type,
-                                in_defined_term_set=SOCRATA_DATATYPES_VOCAB,
-                            )
-                        ),
+                        physical_data_type=[_resolve_physical_data_type(var.socrata_data_type)],
                     )
                 )
                 for var in variables
@@ -531,6 +719,10 @@ class CdifGenerator:
         max_codes: int = 20,
     ) -> CdifDataDescriptionDataset:
         """Build a CDIF Data Description profile model (``CdifDataDescriptionDataset``)."""
+        if not dataset.is_tabular:
+            raise ValueError(
+                f"CDIF Data Description profile requires a tabular dataset; got assetType={dataset.asset_type!r}."
+            )
         kwargs = self._build_dataset_common_kwargs(dataset, CDIF_DATA_DESCRIPTION_PROFILE_URI)
         variables = dataset.get_variables(
             exclude_hidden=not include_computed,
@@ -548,7 +740,7 @@ class CdifGenerator:
             if is_pk:
                 pk_var_uri = var_uri
 
-            xsd_type = SOCRATA_TO_XSD_TYPE.get(var.socrata_data_type, XsdDataType.STRING)
+            phys_type = _resolve_physical_data_type(var.socrata_data_type)
             min_val: int | float | None = None
             max_val: int | float | None = None
             if var.socrata_data_type in ("number", "money", "percent", "stars"):
@@ -565,17 +757,10 @@ class CdifGenerator:
                 _typed(
                     CdifInstanceVariable(
                         id=var_uri,
-                        name=var.name,
-                        alternate_name=var.label if var.label != var.name else None,
+                        name=var.label,
+                        alternate_name=var.name if var.name != var.label else None,
                         description=var.description,
-                        physical_data_type=[xsd_type],
-                        property_id=_typed(
-                            DefinedTerm(
-                                name=var.socrata_data_type,
-                                term_code=var.socrata_render_type,
-                                in_defined_term_set=SOCRATA_DATATYPES_VOCAB,
-                            )
-                        ),
+                        physical_data_type=[phys_type],
                         role="UnitIdentifier" if is_pk else None,
                         min_value=min_val,
                         max_value=max_val,
@@ -669,30 +854,27 @@ class CdifGenerator:
                 seen_kw.add(tag)
                 kw_items.append(tag)
 
-        # Lightweight VariableMeasured when Discovery API provides column arrays
+        # Lightweight CdifInstanceVariable when Discovery API provides column arrays
         col_fields = res.get("columns_field_name") or []
         col_names = res.get("columns_name") or []
         col_types = res.get("columns_datatype") or []
         col_descs = res.get("columns_description") or []
-        var_models: list[VariableMeasured] = []
+        var_models: list[CdifInstanceVariable] = []
         for idx, field_name in enumerate(col_fields):
             if not field_name or str(field_name).startswith(":@computed"):
                 continue
             label = str(col_names[idx]) if idx < len(col_names) and col_names[idx] else None
             desc = str(col_descs[idx]) if idx < len(col_descs) and col_descs[idx] else None
             dtype = str(col_types[idx]) if idx < len(col_types) and col_types[idx] else None
+            field_str = str(field_name)
             var_models.append(
                 _typed(
-                    VariableMeasured(
-                        id=f"{landing_page}#var-{field_name}",
-                        name=str(field_name),
-                        alternate_name=label if label != str(field_name) else None,
+                    CdifInstanceVariable(
+                        id=f"{landing_page}#var-{field_str}",
+                        name=label or field_str,
+                        alternate_name=field_str if label and label != field_str else None,
                         description=desc,
-                        property_id=(
-                            _typed(DefinedTerm(name=dtype, in_defined_term_set=SOCRATA_DATATYPES_VOCAB))
-                            if dtype
-                            else None
-                        ),
+                        physical_data_type=[_resolve_physical_data_type(dtype)] if dtype else None,
                     )
                 )
             )
@@ -700,7 +882,7 @@ class CdifGenerator:
         publisher_org = self._build_publisher_org(host=host)
         spatial_cov = self._build_spatial_coverage() if host == self.server.host else None
 
-        csv_url = f"https://{host}/resource/{ds_id}.csv"
+        csv_url = f"https://{host}/api/views/{ds_id}/rows.csv?accessType=DOWNLOAD"
         api_url = f"https://{host}/resource/{ds_id}.json"
         foundry_url = f"https://dev.socrata.com/foundry/{host}/{ds_id}"
 

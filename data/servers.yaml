@@ -978,8 +978,8 @@
     - public-safety
 
 - name: San Francisco Open Data Portal (DataSF)
-  hostname: data.sfgov.org
-  url: https://data.sfgov.org
+  hostname: data.sf.gov
+  url: https://data.sf.gov
   country_code: US
   description: Official open data portal for the City and County of San Francisco.
   custodian:

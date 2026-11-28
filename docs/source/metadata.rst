@@ -1,7 +1,7 @@
 Socrata Metadata
 ================
 
-The API provides access to metadata on its resources. 
+The API provides access to metadata on its resources.
 
 Dataset
 -------
@@ -10,7 +10,7 @@ Dataset metadata can be found at <host/api/views/<id>.json
 
 Examples:
 
-* `San Francisco 311 Calls  <https://data.sfgov.org/api/views/vw6y-z8j6.json>`_
+* `San Francisco 311 Calls  <https://data.sf.gov/api/views/vw6y-z8j6.json>`_
 * `Calgary waste and recycle collection schedule <https://data.calgary.ca/api/views/jq4t-b745.json>`_
 
 .. list-table:: DCAT Dataset / Socrata Dataset Mappings
@@ -35,10 +35,5 @@ Examples:
     * - Time
       - `createdAt`, `publicationDate`, `rowsUpdatedAt`, `viewLastModified`
     * - Variables
-      - |  The `columns` property holds information of the variables. 
+      - |  The `columns` property holds information of the variables.
         |  Each entry holds a `cachedContent` property with descriptive statistics, including frquencies for the top 10 most used values.
-
-
-
-
-

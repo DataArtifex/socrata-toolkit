@@ -147,7 +147,7 @@ def _resolve_enum_prefix[E: StrEnum](value: str, enum_cls: type[E], param_name: 
 
 def get_server(hostname: str | None = None, disk_cache_dir: str | None = None) -> SocrataServer:
     """Helper to create a configured SocrataServer instance."""
-    resolved_host = hostname or os.environ.get("SOCRATA_SERVER") or "data.sfgov.org"
+    resolved_host = hostname or os.environ.get("SOCRATA_SERVER") or "data.sf.gov"
     cache_dir = disk_cache_dir or os.environ.get("SOCRATA_CACHE_DIR")
     return SocrataServer(host=resolved_host, disk_cache_root=cache_dir)
 
@@ -325,7 +325,7 @@ def info(
     hostname: Annotated[
         str | None,
         typer.Argument(
-            help="Socrata server hostname (e.g. data.sfgov.org)",
+            help="Socrata server hostname (e.g. data.sf.gov)",
             envvar="SOCRATA_SERVER",
         ),
     ] = None,

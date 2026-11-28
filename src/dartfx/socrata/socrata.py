@@ -3,7 +3,7 @@ import json
 import logging
 import os
 import typing
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -388,8 +388,13 @@ class SocrataDataset(BaseModel):
 
     def model_post_init(self, __context: Any) -> None:
         self._data = self.server.get_dataset_info(self.id)
-        if self.asset_type != "dataset":
-            raise ValueError(f"Unexpected asset type: {self.asset_type}. Must be 'dataset'.")
+
+    @property
+    def is_tabular(self) -> bool:
+        """Return True if this asset is a tabular dataset with columns."""
+        if self.asset_type == "dataset":
+            return True
+        return self.asset_type is None and bool(self._data.get("columns"))
 
     @property
     def api_foundry_url(self) -> str:
@@ -400,8 +405,14 @@ class SocrataDataset(BaseModel):
         return f"https://{self.server.host}/resource/{self.id}.json"
 
     @property
-    def csv_download_url(self) -> str:
+    def soda_csv_url(self) -> str:
+        """Return the SODA query CSV endpoint (supports SoQL parameters like ``$select``)."""
         return f"https://{self.server.host}/resource/{self.id}.csv"
+
+    @property
+    def csv_download_url(self) -> str:
+        """Return the full-dataset CSV export URL (no 1,000-row SODA paging limit)."""
+        return f"https://{self.server.host}/api/views/{self.id}/rows.csv?accessType=DOWNLOAD"
 
     @property
     def data(self) -> dict[str, Any]:
@@ -430,7 +441,7 @@ class SocrataDataset(BaseModel):
     def created_at(self) -> datetime | None:
         timestamp = self._data.get("createdAt")
         if isinstance(timestamp, int | float):
-            return datetime.fromtimestamp(float(timestamp))
+            return datetime.fromtimestamp(float(timestamp), tz=UTC)
         return None
 
     @property
@@ -483,14 +494,14 @@ class SocrataDataset(BaseModel):
     def publication_date(self) -> datetime | None:
         timestamp = self._data.get("publicationDate")
         if isinstance(timestamp, int | float):
-            return datetime.fromtimestamp(float(timestamp))
+            return datetime.fromtimestamp(float(timestamp), tz=UTC)
         return None
 
     @property
     def rows_updated_at(self) -> datetime | None:
         timestamp = self._data.get("rowsUpdatedAt")
         if isinstance(timestamp, int | float):
-            return datetime.fromtimestamp(float(timestamp))
+            return datetime.fromtimestamp(float(timestamp), tz=UTC)
         return None
 
     @property
@@ -514,7 +525,7 @@ class SocrataDataset(BaseModel):
     def variables(self) -> list["SocrataVariable"]:
         if not self._variables:
             self._variables = []
-            for index, _column in enumerate(self._data["columns"]):
+            for index, _column in enumerate(self._data.get("columns") or []):
                 self._variables.append(SocrataVariable(dataset=self, index=index))
         return self._variables
 
@@ -522,8 +533,71 @@ class SocrataDataset(BaseModel):
     def view_last_modified(self) -> datetime | None:
         timestamp = self._data.get("viewLastModified")
         if isinstance(timestamp, int | float):
-            return datetime.fromtimestamp(float(timestamp))
+            return datetime.fromtimestamp(float(timestamp), tz=UTC)
         return None
+
+    @property
+    def blob_filename(self) -> str | None:
+        value = self._data.get("blobFilename")
+        return value if isinstance(value, str) and value else None
+
+    @property
+    def blob_mime_type(self) -> str | None:
+        value = self._data.get("blobMimeType")
+        return value if isinstance(value, str) and value else None
+
+    @property
+    def blob_file_size(self) -> int | None:
+        value = self._data.get("blobFileSize")
+        if isinstance(value, int):
+            return value
+        if isinstance(value, str) and value.isdigit():
+            return int(value)
+        return None
+
+    @property
+    def file_download_url(self) -> str | None:
+        if self.asset_type != "file":
+            return None
+        if self.blob_mime_type:
+            return f"https://{self.server.host}/download/{self.id}/{quote(self.blob_mime_type, safe='')}"
+        blob_id = self._data.get("blobId")
+        if isinstance(blob_id, str) and blob_id:
+            return f"https://{self.server.host}/api/views/{self.id}/files/{blob_id}"
+        return None
+
+    @property
+    def additional_access_points(self) -> list[dict[str, Any]]:
+        metadata = self._data.get("metadata")
+        if not isinstance(metadata, dict):
+            return []
+        points = metadata.get("additionalAccessPoints")
+        if isinstance(points, list):
+            return [p for p in points if isinstance(p, dict)]
+        access_points = metadata.get("accessPoints")
+        if isinstance(access_points, dict) and access_points:
+            return [{"urls": access_points}]
+        return []
+
+    @property
+    def custom_fields(self) -> dict[str, dict[str, Any]]:
+        metadata = self._data.get("metadata")
+        if not isinstance(metadata, dict):
+            return {}
+        cf = metadata.get("custom_fields")
+        if isinstance(cf, dict):
+            return {str(k): v for k, v in cf.items() if isinstance(v, dict)}
+        return {}
+
+    @property
+    def attachments(self) -> list[dict[str, Any]]:
+        metadata = self._data.get("metadata")
+        if not isinstance(metadata, dict):
+            return []
+        att = metadata.get("attachments")
+        if isinstance(att, list):
+            return [a for a in att if isinstance(a, dict)]
+        return []
 
     def get_code(self, environment: str, options: dict[str, Any] | None = None, *_args: Any, **_kwargs: Any) -> str:
         """Generates code/script for a given environment."""
@@ -595,7 +669,7 @@ class SocrataDataset(BaseModel):
         publication_date = self.publication_date
         metadata_version = int(rows_updated_at.timestamp()) if rows_updated_at else int(datetime.now().timestamp())
         # distribution
-        content_url = self.csv_download_url
+        content_url = self.soda_csv_url
         if not include_computed:
             content_url += f"?$select={','.join(selected_variables_names)}"
         csv_file = mlc.FileObject(
@@ -852,6 +926,8 @@ class SocrataDataset(BaseModel):
         return md
 
     def get_record_count(self) -> int | None:
+        if not self.variables:
+            return None
         variable0 = self.variables[0]
         if variable0.cached_content:
             count = variable0.cached_content.get("count")

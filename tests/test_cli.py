@@ -43,7 +43,7 @@ def test_cli_version() -> None:
 def test_cli_servers_table() -> None:
     result = runner.invoke(app, ["servers"])
     assert result.exit_code == 0
-    assert "data.sfgov.org" in result.stdout
+    assert "data.sf.gov" in result.stdout
     assert "San Francisco" in result.stdout
 
 
@@ -51,7 +51,7 @@ def test_cli_servers_filter() -> None:
     result = runner.invoke(app, ["servers", "-q", "calgary"])
     assert result.exit_code == 0
     assert "data.calgary.ca" in result.stdout
-    assert "data.sfgov.org" not in result.stdout
+    assert "data.sf.gov" not in result.stdout
 
 
 def test_cli_servers_json() -> None:
@@ -61,7 +61,7 @@ def test_cli_servers_json() -> None:
     assert isinstance(data, list)
     assert len(data) >= 60
     hosts = [item["hostname"] for item in data]
-    assert "data.sfgov.org" in hosts
+    assert "data.sf.gov" in hosts
     assert "data.cdc.gov" in hosts
 
 
@@ -89,14 +89,14 @@ def test_cli_servers_csv() -> None:
     result = runner.invoke(app, ["servers", "--format", "csv"])
     assert result.exit_code == 0
     assert "hostname,name,publisher,spatial,url" in result.stdout
-    assert "data.sfgov.org" in result.stdout
+    assert "data.sf.gov" in result.stdout
 
 
 def test_cli_servers_markdown() -> None:
     result = runner.invoke(app, ["servers", "--markdown"])
     assert result.exit_code == 0
     assert "| Portal Name | Hostname | Publisher | Spatial Coverage |" in result.stdout
-    assert "data.sfgov.org" in result.stdout
+    assert "data.sf.gov" in result.stdout
 
 
 def test_cli_servers_output_file(tmp_path: Path) -> None:
@@ -109,30 +109,30 @@ def test_cli_servers_output_file(tmp_path: Path) -> None:
 
 
 def test_cli_info() -> None:
-    result = runner.invoke(app, ["info", "data.sfgov.org"])
+    result = runner.invoke(app, ["info", "data.sf.gov"])
     assert result.exit_code == 0
     assert "San Francisco" in result.stdout
     assert "Online" in result.stdout
 
 
 def test_cli_info_json() -> None:
-    result = runner.invoke(app, ["info", "data.sfgov.org", "--json"])
+    result = runner.invoke(app, ["info", "data.sf.gov", "--json"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
-    assert data["hostname"] == "data.sfgov.org"
+    assert data["hostname"] == "data.sf.gov"
     assert data["online"] is True
     assert data["total_datasets"] == 1
 
 
 def test_cli_search_table() -> None:
-    result = runner.invoke(app, ["search", "cases", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "vw6y-z8j6" in result.stdout
     assert "311 Cases" in result.stdout
 
 
 def test_cli_search_json() -> None:
-    result = runner.invoke(app, ["search", "cases", "--json", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "--json", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert "results" in data
@@ -140,50 +140,50 @@ def test_cli_search_json() -> None:
 
 
 def test_cli_search_csv() -> None:
-    result = runner.invoke(app, ["search", "cases", "--format", "csv", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "--format", "csv", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "id,name,category,views,updated,description,permalink" in result.stdout
     assert "vw6y-z8j6" in result.stdout
 
 
 def test_cli_search_markdown() -> None:
-    result = runner.invoke(app, ["search", "cases", "--md", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "--md", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "vw6y-z8j6" in result.stdout
     assert "| ID | Title / Dataset | Category | Views | Updated |" in result.stdout
 
 
 def test_cli_search_cdif_discovery_jsonld() -> None:
-    result = runner.invoke(app, ["search", "cases", "-f", "cdif-discovery", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "-f", "cdif-discovery", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
-    assert data["@id"] == "https://data.sfgov.org/d/vw6y-z8j6"
+    assert data["@id"] == "https://data.sf.gov/d/vw6y-z8j6"
     assert data["schema:name"] == "311 Cases"
 
 
 def test_cli_search_cdif_discovery_ttl() -> None:
-    result = runner.invoke(app, ["search", "cases", "-f", "cdif-discovery", "--flavor", "ttl", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "-f", "cdif-discovery", "--flavor", "ttl", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "schema:Dataset" in result.stdout
     assert "311 Cases" in result.stdout
 
 
 def test_cli_search_cdif_discovery_prefix() -> None:
-    result = runner.invoke(app, ["search", "cases", "-f", "cdif-disco", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["search", "cases", "-f", "cdif-disco", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
-    assert data["@id"] == "https://data.sfgov.org/d/vw6y-z8j6"
+    assert data["@id"] == "https://data.sf.gov/d/vw6y-z8j6"
 
 
 def test_cli_dataset_table() -> None:
-    result = runner.invoke(app, ["dataset", "vw6y-z8j6", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["dataset", "vw6y-z8j6", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "311 Cases" in result.stdout
     assert "Columns / Variables for vw6y-z8j6" in result.stdout
 
 
 def test_cli_dataset_json() -> None:
-    result = runner.invoke(app, ["dataset", "vw6y-z8j6", "--json", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["dataset", "vw6y-z8j6", "--json", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert data.get("id") == "vw6y-z8j6"
@@ -191,26 +191,26 @@ def test_cli_dataset_json() -> None:
 
 
 def test_cli_dataset_markdown() -> None:
-    result = runner.invoke(app, ["dataset", "vw6y-z8j6", "--markdown", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["dataset", "vw6y-z8j6", "--markdown", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "# 311 Cases" in result.stdout
 
 
 def test_cli_dataset_alias_show() -> None:
-    result = runner.invoke(app, ["show", "vw6y-z8j6", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["show", "vw6y-z8j6", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "311 Cases" in result.stdout
 
 
 def test_cli_variables_table() -> None:
-    result = runner.invoke(app, ["variables", "vw6y-z8j6", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["variables", "vw6y-z8j6", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "CaseID" in result.stdout
     assert "Variables Schema" in result.stdout
 
 
 def test_cli_variables_json() -> None:
-    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--json", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--json", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert isinstance(data, list)
@@ -219,28 +219,28 @@ def test_cli_variables_json() -> None:
 
 
 def test_cli_variables_csv() -> None:
-    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--format", "csv", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--format", "csv", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "position,field_name,label,data_type" in result.stdout
     assert "service_request_id" in result.stdout
 
 
 def test_cli_variables_markdown() -> None:
-    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--markdown", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--markdown", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "Variables for Dataset" in result.stdout
     assert "`service_request_id`" in result.stdout
 
 
 def test_cli_variables_include_hidden() -> None:
-    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--include-hidden", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["variables", "vw6y-z8j6", "--include-hidden", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert ":@comp" in result.stdout
     assert "Variables Schema" in result.stdout
 
 
 def test_cli_metadata_default_native_socrata() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert data.get("id") == "vw6y-z8j6"
@@ -248,14 +248,14 @@ def test_cli_metadata_default_native_socrata() -> None:
 
 
 def test_cli_metadata_dcat_turtle() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "dcat", "-r", "turtle", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "dcat", "-r", "turtle", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "@prefix dcat:" in result.stdout or "dcat:Dataset" in result.stdout or "dcat:Catalog" in result.stdout
 
 
 def test_cli_metadata_dcat_file(tmp_path: Path) -> None:
     out_file = tmp_path / "catalog.ttl"
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "dcat", "-o", str(out_file), "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "dcat", "-o", str(out_file), "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert out_file.exists()
     content = out_file.read_text()
@@ -263,34 +263,34 @@ def test_cli_metadata_dcat_file(tmp_path: Path) -> None:
 
 
 def test_cli_metadata_croissant() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "croissant", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "croissant", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert data.get("@type") == "sc:Dataset" or "recordSet" in data or "name" in data
 
 
 def test_cli_metadata_ddi() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "ddi", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "ddi", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "<codeBook" in result.stdout
     assert "</codeBook>" in result.stdout
 
 
 def test_cli_metadata_markdown() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "markdown", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "markdown", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "# 311 Cases" in result.stdout
 
 
 def test_cli_metadata_json() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "json", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "json", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert data.get("id") == "vw6y-z8j6"
 
 
 def test_cli_metadata_dcat_flavor_ttl() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "dcat", "--flavor", "ttl", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "dcat", "--flavor", "ttl", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "dcat:Dataset" in result.stdout or "dcat:Catalog" in result.stdout
     assert "dcat-us:accessRestriction" in result.stdout
@@ -308,7 +308,7 @@ def test_cli_metadata_dcat_flavor_ttl() -> None:
 def test_cli_metadata_dcat_profiles(profile: str, expected_marker: str) -> None:
     result = runner.invoke(
         app,
-        ["metadata", "vw6y-z8j6", "-f", "dcat", "--profile", profile, "-s", "data.sfgov.org"],
+        ["metadata", "vw6y-z8j6", "-f", "dcat", "--profile", profile, "-s", "data.sf.gov"],
     )
     assert result.exit_code == 0
     assert expected_marker in result.stdout
@@ -317,7 +317,7 @@ def test_cli_metadata_dcat_profiles(profile: str, expected_marker: str) -> None:
 def test_cli_metadata_profile_rejected_for_non_dcat() -> None:
     result = runner.invoke(
         app,
-        ["metadata", "vw6y-z8j6", "-f", "cdif-disco", "--profile", "w3c", "-s", "data.sfgov.org"],
+        ["metadata", "vw6y-z8j6", "-f", "cdif-disco", "--profile", "w3c", "-s", "data.sf.gov"],
     )
     assert result.exit_code != 0
     assert "not supported for format" in result.output
@@ -327,13 +327,15 @@ def test_cli_metadata_profile_rejected_for_non_dcat() -> None:
 def test_cli_metadata_cdif_discovery_json_flavors(flavor: str) -> None:
     result = runner.invoke(
         app,
-        ["metadata", "vw6y-z8j6", "-f", "cdif-discovery", "--flavor", flavor, "-s", "data.sfgov.org"],
+        ["metadata", "vw6y-z8j6", "-f", "cdif-discovery", "--flavor", flavor, "-s", "data.sf.gov"],
     )
     assert result.exit_code == 0
     data = json.loads(result.stdout)
-    assert data["@id"] == "https://data.sfgov.org/d/vw6y-z8j6"
+    assert data["@id"] == "https://data.sf.gov/d/vw6y-z8j6"
     assert data["schema:name"] == "311 Cases"
-    assert "https://w3id.org/cdif/discovery/1.1" in json.dumps(data["schema:subjectOf"])
+    subject_of_json = json.dumps(data["schema:subjectOf"])
+    assert "https://w3id.org/cdif/core/2.0" in subject_of_json
+    assert "https://w3id.org/cdif/discovery/2.0" in subject_of_json
 
 
 @pytest.mark.parametrize(
@@ -348,7 +350,7 @@ def test_cli_metadata_cdif_discovery_json_flavors(flavor: str) -> None:
 def test_cli_metadata_cdif_discovery_rdf_flavors(flavor: str, expected_marker: str) -> None:
     result = runner.invoke(
         app,
-        ["metadata", "vw6y-z8j6", "-f", "cdif-discovery", "--flavor", flavor, "-s", "data.sfgov.org"],
+        ["metadata", "vw6y-z8j6", "-f", "cdif-discovery", "--flavor", flavor, "-s", "data.sf.gov"],
     )
     assert result.exit_code == 0
     assert expected_marker in result.stdout
@@ -367,34 +369,36 @@ def test_cli_metadata_cdif_data_description_file(tmp_path: Path) -> None:
             "-o",
             str(out_file),
             "-s",
-            "data.sfgov.org",
+            "data.sf.gov",
         ],
     )
     assert result.exit_code == 0
     assert out_file.exists()
     data = json.loads(out_file.read_text(encoding="utf-8"))
-    assert data["@id"] == "https://data.sfgov.org/d/vw6y-z8j6"
+    assert data["@id"] == "https://data.sf.gov/d/vw6y-z8j6"
     assert "schema:variableMeasured" in data
     assert "cdif:hasPrimaryKey" in data
-    assert "https://w3id.org/cdif/data_description/1.1" in json.dumps(data["schema:subjectOf"])
+    subject_of_json = json.dumps(data["schema:subjectOf"])
+    assert "https://w3id.org/cdif/core/2.0" in subject_of_json
+    assert "https://w3id.org/cdif/data_description/2.0" in subject_of_json
 
 
 @pytest.mark.parametrize(
     ("short_flag", "expected_profile"),
     [
-        ("cdif-disco", "https://w3id.org/cdif/discovery/1.1"),
-        ("cdif-data", "https://w3id.org/cdif/data_description/1.1"),
+        ("cdif-disco", "https://w3id.org/cdif/discovery/2.0"),
+        ("cdif-data", "https://w3id.org/cdif/data_description/2.0"),
     ],
 )
 def test_cli_metadata_cdif_prefixes(short_flag: str, expected_profile: str) -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", short_flag, "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", short_flag, "-s", "data.sf.gov"])
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert expected_profile in json.dumps(data["schema:subjectOf"])
 
 
 def test_cli_metadata_ambiguous_prefix_fails() -> None:
-    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "cdif-d", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["metadata", "vw6y-z8j6", "-f", "cdif-d", "-s", "data.sf.gov"])
     assert result.exit_code != 0
     assert "Ambiguous value" in result.output
 
@@ -408,14 +412,14 @@ def test_cli_export_data(monkeypatch: pytest.MonkeyPatch) -> None:
         return MockResponse()
 
     monkeypatch.setattr("requests.get", mock_get)
-    result = runner.invoke(app, ["export", "vw6y-z8j6", "--limit", "2", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["export", "vw6y-z8j6", "--limit", "2", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "case_id,opened,status" in result.stdout
     assert "1001" in result.stdout
 
 
 def test_cli_code_python() -> None:
-    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "python", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "python", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "pandas" in result.stdout
     assert "sodapy" in result.stdout
@@ -423,7 +427,7 @@ def test_cli_code_python() -> None:
 
 
 def test_cli_code_r() -> None:
-    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "r", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "r", "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert "RSocrata" in result.stdout or "read.socrata" in result.stdout
 
@@ -441,7 +445,7 @@ def test_cli_code_polars_with_options() -> None:
             "--where",
             "status='Open'",
             "-s",
-            "data.sfgov.org",
+            "data.sf.gov",
         ],
     )
     assert result.exit_code == 0
@@ -452,19 +456,19 @@ def test_cli_code_polars_with_options() -> None:
 
 def test_cli_code_file(tmp_path: Path) -> None:
     out_script = tmp_path / "fetch.py"
-    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "python", "-o", str(out_script), "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "python", "-o", str(out_script), "-s", "data.sf.gov"])
     assert result.exit_code == 0
     assert out_script.exists()
     assert "pandas" in out_script.read_text()
 
 
 def test_cli_code_invalid_env() -> None:
-    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "cobol", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["code", "vw6y-z8j6", "-e", "cobol", "-s", "data.sf.gov"])
     assert result.exit_code != 0
     assert "Unsupported environment: cobol" in result.stdout
 
 
 def test_cli_dataset_not_found() -> None:
-    result = runner.invoke(app, ["dataset", "non-existent-id", "-s", "data.sfgov.org"])
+    result = runner.invoke(app, ["dataset", "non-existent-id", "-s", "data.sf.gov"])
     assert result.exit_code != 0
     assert "Error fetching dataset" in result.stdout

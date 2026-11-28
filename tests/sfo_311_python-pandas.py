@@ -9,7 +9,7 @@ from sodapy import Socrata
 
 # Unauthenticated client only works with public data sets. Note 'None'
 # in place of application token, and no username or password:
-client = Socrata("data.sfgov.org", None)
+client = Socrata("data.sf.gov", None)
 
 # Example authenticated client (needed for non-public datasets):
 # client = Socrata({host},

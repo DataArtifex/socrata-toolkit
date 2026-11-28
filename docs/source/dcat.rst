@@ -14,11 +14,11 @@ Supported Profiles
 .. code-block:: bash
 
    # Default DCAT-US 3.0
-   socrata metadata vw6y-z8j6 -s data.sfgov.org -f dcat
+   socrata metadata vw6y-z8j6 -s data.sf.gov -f dcat
 
    # Explicit profile selection
-   socrata metadata vw6y-z8j6 -s data.sfgov.org -f dcat --profile w3c
-   socrata metadata vw6y-z8j6 -s data.sfgov.org -f dcat --profile ap-hvd --flavor ttl
+   socrata metadata vw6y-z8j6 -s data.sf.gov -f dcat --profile w3c
+   socrata metadata vw6y-z8j6 -s data.sf.gov -f dcat --profile ap-hvd --flavor ttl
 
 Overview
 --------
@@ -78,7 +78,7 @@ Basic DCAT Generation
    from dartfx.socrata import SocrataServer, SocrataDataset, DcatGenerator
 
    # Connect to server
-   server = SocrataServer(host="data.sfgov.org")
+   server = SocrataServer(host="data.sf.gov")
 
    # Create generator
    generator = DcatGenerator(server=server)
@@ -221,31 +221,31 @@ Here's an example of generated DCAT metadata in Turtle format:
    @prefix dcterms: <http://purl.org/dc/terms/> .
    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-   <https://data.sfgov.org> a dcat:Catalog ;
+   <https://data.sf.gov> a dcat:Catalog ;
        dcterms:publisher "City of San Francisco",
-           "https://data.sfgov.org" ;
+           "https://data.sf.gov" ;
        dcterms:spatial "San Francisco, California, USA" ;
        dcterms:title "San Francisco Open Data Portal" ;
-       dcat:dataset <https://data.sfgov.org/d/vw6y-z8j6> ;
-       dcat:service <https://data.sfgov.org/resource/vw6y-z8j6.json> .
+       dcat:dataset <https://data.sf.gov/d/vw6y-z8j6> ;
+       dcat:service <https://data.sf.gov/resource/vw6y-z8j6.json> .
 
-   <https://data.sfgov.org/d/vw6y-z8j6> a dcat:Dataset ;
+   <https://data.sf.gov/d/vw6y-z8j6> a dcat:Dataset ;
        dcterms:title "311 Cases" ;
        dcterms:description "Dataset contains SF311 cases..." ;
        dcterms:license "PDDL" ;
        dcterms:modified "2026-02-06T04:06:12"^^xsd:dateTime ;
        dcat:keyword "311", "calls", "case" ;
-       dcat:landingPage <https://data.sfgov.org/d/vw6y-z8j6> ;
-       dcat:distribution <https://data.sfgov.org/resource/vw6y-z8j6.csv> .
+       dcat:landingPage <https://data.sf.gov/d/vw6y-z8j6> ;
+       dcat:distribution <https://data.sf.gov/resource/vw6y-z8j6.csv> .
 
-   <https://data.sfgov.org/resource/vw6y-z8j6.csv> a dcat:Distribution ;
-       dcat:downloadURL <https://data.sfgov.org/resource/vw6y-z8j6.csv> ;
+   <https://data.sf.gov/resource/vw6y-z8j6.csv> a dcat:Distribution ;
+       dcat:downloadURL <https://data.sf.gov/resource/vw6y-z8j6.csv> ;
        dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> .
 
-   <https://data.sfgov.org/resource/vw6y-z8j6.json> a dcat:DataService ;
-       dcterms:conformsTo <https://dev.socrata.com/foundry/data.sfgov.org/vw6y-z8j6> ;
-       dcat:endpointURL <https://data.sfgov.org/resource/vw6y-z8j6.json> ;
-       dcat:servesDataset <https://data.sfgov.org/d/vw6y-z8j6> .
+   <https://data.sf.gov/resource/vw6y-z8j6.json> a dcat:DataService ;
+       dcterms:conformsTo <https://dev.socrata.com/foundry/data.sf.gov/vw6y-z8j6> ;
+       dcat:endpointURL <https://data.sf.gov/resource/vw6y-z8j6.json> ;
+       dcat:servesDataset <https://data.sf.gov/d/vw6y-z8j6> .
 
 Best Practices
 --------------
@@ -258,7 +258,7 @@ Configure server metadata for richer DCAT output:
 .. code-block:: python
 
    server = SocrataServer(
-       host="data.sfgov.org",
+       host="data.sf.gov",
        name="San Francisco Open Data Portal",
        publisher=["City of San Francisco"],
        spatial=["San Francisco, California, USA", "http://sws.geonames.org/5391959"]

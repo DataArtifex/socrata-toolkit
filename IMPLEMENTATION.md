@@ -73,7 +73,7 @@ Commands supporting tabular data provide structured output across 4 formats:
    - Serializes to Turtle (`ttl`), JSON-LD, RDF/XML (`pretty-xml`), N3 (`n3`), or N-Triples (`nt`).
 2. **CDIF Discovery & Data Description (`cdif.py`)**:
    - Built on `dartfx.cdif` Pydantic + RDF models (`CdifDiscoveryDataset`, `CdifDataDescriptionDataset`, `CdifInstanceVariable`, `CdifKey`, `StatisticsCollection`).
-   - Maps Socrata View API (`/api/views/{id}.json`), Discovery API (`/api/catalog/v1`), and `servers.yaml` portal metadata into validated CDIF 2026 records (see `docs/source/cdif.md` for the full crosswalk).
+   - Maps Socrata View API (`/api/views/{id}.json`, including tabular `dataset`, `file`, and `href` assets, `metadata.custom_fields`, and `metadata.attachments`), Discovery API (`/api/catalog/v1`), and `servers.yaml` portal metadata into validated CDIF 2.0 records (see `docs/source/cdif.md` for the full crosswalk).
    - Supports single and multi-dataset (`@graph` / unified RDF graph) export across `json`, `json-ld`, `ttl`, `xml`, and `n3` flavors.
 3. **ML Croissant (`socrata.py`)**:
    - Generates machine-learning-ready Croissant metadata via `mlcroissant`.

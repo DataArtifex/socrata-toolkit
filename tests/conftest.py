@@ -60,8 +60,8 @@ def mock_socrata_network(fixtures_dir: Path):
                             "categories": ["Infrastructure"],
                             "domain_tags": ["311", "cases", "service"],
                         },
-                        "metadata": {"domain": "data.sfgov.org"},
-                        "permalink": "https://data.sfgov.org/d/vw6y-z8j6",
+                        "metadata": {"domain": "data.sf.gov"},
+                        "permalink": "https://data.sf.gov/d/vw6y-z8j6",
                     }
                 ],
                 "resultSetSize": 1,
@@ -82,7 +82,7 @@ def mock_socrata_network(fixtures_dir: Path):
 
 @pytest.fixture(scope="session")
 def sfo_server(fixtures_dir: Path) -> SocrataServer:
-    return SocrataServer(host="data.sfgov.org", disk_cache_dir=str(fixtures_dir))
+    return SocrataServer(host="data.sf.gov", disk_cache_dir=str(fixtures_dir))
 
 
 @pytest.fixture(scope="session")

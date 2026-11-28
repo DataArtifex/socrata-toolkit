@@ -62,7 +62,7 @@ Basic Usage
    from dartfx.socrata import SocrataServer, SocrataDataset, DcatGenerator
 
    # Connect to a Socrata server
-   server = SocrataServer(host="data.sfgov.org")
+   server = SocrataServer(host="data.sf.gov")
 
    # Access a specific dataset
    dataset = SocrataDataset(server=server, id="vw6y-z8j6")

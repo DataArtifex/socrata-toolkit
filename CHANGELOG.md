@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Support for non-tabular Socrata assets (`file` and `href`) in `SocrataDataset` and `CdifGenerator.build_discovery()`, mapping `blobFilename`/`blobMimeType`/`blobFileSize` and `metadata.additionalAccessPoints` to `schema:DataDownload` distributions.
+- Mapping of `metadata.custom_fields` (update frequency to `dcterms:accrualPeriodicity`, ISO 8601 temporal applicability to `schema:temporalCoverage`, contact name/email to `schema:contactPoint`, publisher/agency to `schema:publisher`, and unmapped fields to `schema:additionalProperty`) and `metadata.attachments` to `schema:relatedLink`.
+- `SocrataDataset.soda_csv_url` for SoQL CSV queries (used by `get_croissant()`).
+
+### Changed
+- Updated `SocrataDataset.csv_download_url` to `/api/views/{id}/rows.csv?accessType=DOWNLOAD` for full-dataset exports and aligned CDIF variable `schema:name` to the display label (`var.label`) with `fieldName` in `schema:alternateName`.
+- Aligned CDIF conformance declarations to CDIF 2.0 (`https://w3id.org/cdif/core/2.0` + `discovery/2.0` or `data_description/2.0`).
+- Emitted `CdifInstanceVariable` (`["schema:PropertyValue", "cdi:InstanceVariable"]`) with `cdif:physicalDataType` (including `geosparql:wktLiteral` for geometry columns) in both Discovery and Data Description profiles, removing Socrata datatypes from `schema:propertyID`.
+- Marked portal-level `domains` (`DefinedTerm` with `schema:about="portal-level value"`) and portal-level `geocoverage` (`Place` with `schema:description="portal-level value"`).
+- Updated San Francisco portal references from `data.sfgov.org` to `data.sf.gov`.
+
+### Fixed
+- Made Socrata timestamp properties (`created_at`, `publication_date`, `rows_updated_at`, `view_last_modified`) timezone-aware in UTC.
+
 ## [0.3.0] - 2026-11-23
 
 ### Added
