@@ -38,6 +38,7 @@ from dartfx.cdif.models.common import (
 )
 from dartfx.cdif.namespaces import CDIF_PREFIXES
 
+from .custom_fields import ResolvedFairField, resolve_custom_fields
 from .socrata import SocrataDataset, SocrataServer, SocrataVariable
 
 CDIF_CORE_PROFILE_URI = "https://w3id.org/cdif/core/2.0"
@@ -403,6 +404,7 @@ class CdifGenerator:
     def _resolve_license_or_access(
         self,
         dataset: SocrataDataset,
+        cf_mapped: dict[str, Any] | None = None,
     ) -> tuple[list[Reference | ObjectReference | str] | None, str | None, str]:
         """Resolve schema:license or schema:conditionsOfAccess plus WebAPI termsOfService."""
         if dataset.license_link:
@@ -412,6 +414,19 @@ class CdifGenerator:
         if dataset.license_name or dataset.license_id:
             label = dataset.license_name or dataset.license_id or "Dataset License"
             return [label], None, label
+
+        cf_license: ResolvedFairField | None = (cf_mapped or {}).get("license_resolved")
+        if cf_license is not None:
+            if cf_license.normalized_value and cf_license.normalized_value.startswith(("http://", "https://")):
+                lic_cf: list[Reference | ObjectReference | str] = [
+                    _typed(Reference(name=cf_license.value, url=cf_license.normalized_value))
+                ]
+                return lic_cf, None, cf_license.normalized_value
+            return [cf_license.value], None, cf_license.value
+
+        cf_access: ResolvedFairField | None = (cf_mapped or {}).get("access_resolved")
+        if cf_access is not None:
+            return None, cf_access.value, self.server.host_url
 
         grants = dataset.data.get("grants")
         is_public = False
@@ -447,69 +462,92 @@ class CdifGenerator:
         self,
         dataset: SocrataDataset,
     ) -> dict[str, Any]:
-        """Extract mapped and unmapped metadata from ``metadata.custom_fields``."""
+        """Extract mapped and unmapped metadata from ``metadata.custom_fields`` via SKOS concept resolution."""
         custom_fields = dataset.custom_fields
         if not custom_fields:
             return {}
 
-        consumed: set[tuple[str, str]] = set()
+        resolved, unmapped = resolve_custom_fields(
+            custom_fields,
+            profile=self.server.custom_fields_profile,
+        )
+
         accrual_periodicity: str | None = None
-        temporal_coverage: list[str] = []
-        contact_name: str | None = None
-        contact_email: str | None = None
-        publisher_name: str | None = None
+        for cid in ("update_frequency", "data_change_frequency"):
+            if resolved.get(cid):
+                accrual_periodicity = resolved[cid][0].value
+                break
+
+        temporal_coverage: list[str] = [
+            f.value for f in resolved.get("temporal_coverage", []) if _ISO8601_TEMPORAL_RE.match(f.value)
+        ]
+
+        contact_name = resolved["contact_name"][0].value if resolved.get("contact_name") else None
+        contact_email = resolved["contact_email"][0].value if resolved.get("contact_email") else None
+        contact_phone = resolved["contact_phone"][0].value if resolved.get("contact_phone") else None
+
+        publisher_name = resolved["publisher_unit"][0].value if resolved.get("publisher_unit") else None
+
         dataset_places: list[Place] = []
+        seen_places: set[str] = set()
+        for cid in ("spatial_coverage", "geographic_unit"):
+            for item in resolved.get(cid, []):
+                if item.value not in seen_places:
+                    seen_places.add(item.value)
+                    dataset_places.append(_typed(Place(name=item.value)))
 
-        for group, fields in custom_fields.items():
-            for field_name, raw_val in fields.items():
-                if raw_val is None:
-                    continue
-                val_str = str(raw_val).strip()
-                if not val_str:
-                    continue
-                key_lower = field_name.strip().lower()
-                group_lower = group.strip().lower()
+        license_resolved = resolved["license"][0] if resolved.get("license") else None
+        access_resolved = (
+            resolved["access_rights"][0]
+            if resolved.get("access_rights")
+            else (resolved["rights_statement"][0] if resolved.get("rights_statement") else None)
+        )
+        date_issued = (
+            resolved["date_issued"][0].normalized_value
+            if resolved.get("date_issued") and resolved["date_issued"][0].normalized_value
+            else None
+        )
+        language = resolved["language"][0].value if resolved.get("language") else None
+        methodology = resolved["methodology"][0].value if resolved.get("methodology") else None
+        alternate_identifiers = [f.value for f in resolved.get("alternate_identifier", [])]
 
-                if key_lower in ("update frequency", "posting frequency", "frequency") and not accrual_periodicity:
-                    accrual_periodicity = val_str
-                    consumed.add((group, field_name))
-                elif key_lower in ("temporal applicability", "temporal coverage") and _ISO8601_TEMPORAL_RE.match(
-                    val_str
-                ):
-                    temporal_coverage.append(val_str)
-                    consumed.add((group, field_name))
-                elif key_lower == "contact name" and not contact_name:
-                    contact_name = val_str
-                    consumed.add((group, field_name))
-                elif key_lower == "contact email" and not contact_email:
-                    contact_email = val_str
-                    consumed.add((group, field_name))
-                elif (
-                    key_lower == "publisher" or (group_lower == "dataset information" and key_lower == "agency")
-                ) and not publisher_name:
-                    publisher_name = val_str
-                    consumed.add((group, field_name))
-                elif key_lower in ("geographic coverage", "spatial", "spatial coverage"):
-                    dataset_places.append(_typed(Place(name=val_str)))
-                    consumed.add((group, field_name))
+        related_links: list[LinkRole] = []
+        for cid, rel in (("program_url", "homepage"), ("documentation_url", "documentation")):
+            for item in resolved.get(cid, []):
+                if item.value.startswith(("http://", "https://")):
+                    related_links.append(
+                        _typed(
+                            LinkRole(
+                                link_relationship=rel,
+                                target=_typed(
+                                    EntryPoint(
+                                        name=item.source_field,
+                                        url_template=item.value,
+                                    )
+                                ),
+                            )
+                        )
+                    )
 
-        additional_properties: list[AdditionalProperty] = []
-        for group, fields in custom_fields.items():
-            for field_name, raw_val in fields.items():
-                if (group, field_name) in consumed or raw_val is None:
-                    continue
-                val_str = str(raw_val).strip()
-                if not val_str:
-                    continue
-                additional_properties.append(_typed(AdditionalProperty(name=f"{group}: {field_name}", value=val_str)))
+        additional_properties: list[AdditionalProperty] = [
+            _typed(AdditionalProperty(name=f"{sec}: {fld}", value=val)) for sec, fld, val in unmapped
+        ]
+        # Preserve resolved concepts without a dedicated CDIF target (e.g. bureau_code, program_code, notes, collection)
+        for cid in ("bureau_code", "program_code", "collection", "notes"):
+            for item in resolved.get(cid, []):
+                additional_properties.append(
+                    _typed(AdditionalProperty(name=f"{item.source_section}: {item.source_field}", value=item.value))
+                )
 
         contact_point: ContactPoint | None = None
-        if contact_email or contact_name:
+        if contact_email or contact_name or contact_phone:
             cp_kwargs: dict[str, Any] = {}
             if contact_email:
                 cp_kwargs["email"] = contact_email
             if contact_name:
                 cp_kwargs["schema:name"] = contact_name
+            if contact_phone:
+                cp_kwargs["schema:telephone"] = contact_phone
             contact_point = _typed(ContactPoint(**cp_kwargs))
 
         return {
@@ -518,6 +556,13 @@ class CdifGenerator:
             "contact_point": contact_point,
             "publisher_name": publisher_name,
             "dataset_places": dataset_places,
+            "license_resolved": license_resolved,
+            "access_resolved": access_resolved,
+            "date_issued": date_issued,
+            "language": language,
+            "methodology": methodology,
+            "alternate_identifiers": alternate_identifiers or None,
+            "related_links": related_links or None,
             "additional_properties": additional_properties or None,
         }
 
@@ -557,13 +602,22 @@ class CdifGenerator:
         date_modified = dt_modified.isoformat() if dt_modified else datetime.now(UTC).isoformat()
         date_published = dataset.publication_date.isoformat() if dataset.publication_date else None
 
-        license_val, access_val, tos_val = self._resolve_license_or_access(dataset)
-        portal_org = self._build_publisher_org()
         cf_mapped = self._extract_custom_fields(dataset)
+        if not date_published and cf_mapped.get("date_issued"):
+            date_published = cf_mapped["date_issued"]
+
+        license_val, access_val, tos_val = self._resolve_license_or_access(dataset, cf_mapped=cf_mapped)
+        portal_org = self._build_publisher_org()
 
         publisher_org = (
             _typed(Organization(name=cf_mapped["publisher_name"])) if cf_mapped.get("publisher_name") else portal_org
         )
+
+        merged_links: list[LinkRole] = []
+        if att_links := self._build_attachments_links(dataset):
+            merged_links.extend(att_links)
+        if cf_links := cf_mapped.get("related_links"):
+            merged_links.extend(cf_links)
 
         creator_val: list[Organization] | None = None
         if dataset.attribution:
@@ -593,7 +647,10 @@ class CdifGenerator:
             "conditions_of_access": access_val,
             "url": dataset.landing_page,
             "distribution": self._build_asset_distributions(dataset, terms_of_service=tos_val) or None,
-            "related_link": self._build_attachments_links(dataset),
+            "related_link": merged_links or None,
+            "in_language": cf_mapped.get("language"),
+            "same_as": cf_mapped.get("alternate_identifiers"),
+            "measurement_technique": cf_mapped.get("methodology"),
             "keywords": self._build_keywords(dataset),
             "creator": creator_val,
             "publisher": [publisher_org],

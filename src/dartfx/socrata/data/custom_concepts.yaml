@@ -4,7 +4,7 @@
 
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: >-
     Top-level SKOS-style concept scheme for crosswalking portal-specific Socrata
@@ -14,7 +14,7 @@ concept_scheme:
 
 concepts:
   - id: license
-    uri: https://vocab.dataartifex.org/socrata/concepts/license
+    uri: https://w3id.org/hvdnet/socrata/concepts/license
     pref_label: License
     alt_labels:
       - Licence
@@ -41,7 +41,7 @@ concepts:
         - license name
 
   - id: access_rights
-    uri: https://vocab.dataartifex.org/socrata/concepts/access_rights
+    uri: https://w3id.org/hvdnet/socrata/concepts/access_rights
     pref_label: Access Rights
     alt_labels:
       - Access Level
@@ -66,9 +66,10 @@ concepts:
         - accesslevel
         - data classification
         - confidentiality
+        - restriction status
 
   - id: rights_statement
-    uri: https://vocab.dataartifex.org/socrata/concepts/rights_statement
+    uri: https://w3id.org/hvdnet/socrata/concepts/rights_statement
     pref_label: Rights Statement
     alt_labels:
       - Disclaimer
@@ -95,7 +96,7 @@ concepts:
         - limitations
 
   - id: update_frequency
-    uri: https://vocab.dataartifex.org/socrata/concepts/update_frequency
+    uri: https://w3id.org/hvdnet/socrata/concepts/update_frequency
     pref_label: Update Frequency
     alt_labels:
       - Accrual Periodicity
@@ -122,9 +123,13 @@ concepts:
         - refresh rate
         - frequency of update
         - update schedule
+        - posting frequency
+        - data frequency
+        - frequency of publishing
+        - publishing timeframe
 
   - id: data_change_frequency
-    uri: https://vocab.dataartifex.org/socrata/concepts/data_change_frequency
+    uri: https://w3id.org/hvdnet/socrata/concepts/data_change_frequency
     pref_label: Data Change Frequency
     alt_labels:
       - Underlying Data Change Frequency
@@ -144,7 +149,7 @@ concepts:
         - change frequency
 
   - id: contact_name
-    uri: https://vocab.dataartifex.org/socrata/concepts/contact_name
+    uri: https://w3id.org/hvdnet/socrata/concepts/contact_name
     pref_label: Contact Name
     alt_labels:
       - Point of Contact
@@ -168,9 +173,12 @@ concepts:
         - point of contact
         - data steward
         - maintainer
+        - contact information
+        - data owner
+        - dataset owner
 
   - id: contact_email
-    uri: https://vocab.dataartifex.org/socrata/concepts/contact_email
+    uri: https://w3id.org/hvdnet/socrata/concepts/contact_email
     pref_label: Contact Email
     alt_labels:
       - Email
@@ -195,7 +203,7 @@ concepts:
         - point of contact email
 
   - id: publisher_unit
-    uri: https://vocab.dataartifex.org/socrata/concepts/publisher_unit
+    uri: https://w3id.org/hvdnet/socrata/concepts/publisher_unit
     pref_label: Publisher Unit / Agency
     alt_labels:
       - Agency
@@ -226,9 +234,12 @@ concepts:
         - bureau
         - division
         - ministry
+        - departament
+        - organisme o institució
+        - entidad
 
   - id: bureau_code
-    uri: https://vocab.dataartifex.org/socrata/concepts/bureau_code
+    uri: https://w3id.org/hvdnet/socrata/concepts/bureau_code
     pref_label: Bureau Code
     alt_labels:
       - OMB Bureau Code
@@ -247,7 +258,7 @@ concepts:
         - bureaucode
 
   - id: program_code
-    uri: https://vocab.dataartifex.org/socrata/concepts/program_code
+    uri: https://w3id.org/hvdnet/socrata/concepts/program_code
     pref_label: Program Code
     alt_labels:
       - Federal Program Code
@@ -266,7 +277,7 @@ concepts:
         - programcode
 
   - id: temporal_coverage
-    uri: https://vocab.dataartifex.org/socrata/concepts/temporal_coverage
+    uri: https://w3id.org/hvdnet/socrata/concepts/temporal_coverage
     pref_label: Temporal Coverage
     alt_labels:
       - Temporal Applicability
@@ -295,7 +306,7 @@ concepts:
         - period covered
 
   - id: spatial_coverage
-    uri: https://vocab.dataartifex.org/socrata/concepts/spatial_coverage
+    uri: https://w3id.org/hvdnet/socrata/concepts/spatial_coverage
     pref_label: Spatial Coverage
     alt_labels:
       - Spatial
@@ -319,9 +330,10 @@ concepts:
         - geographic coverage
         - geography
         - location
+        - geographic name
 
   - id: geographic_unit
-    uri: https://vocab.dataartifex.org/socrata/concepts/geographic_unit
+    uri: https://w3id.org/hvdnet/socrata/concepts/geographic_unit
     pref_label: Geographic Unit
     alt_labels:
       - Granularity
@@ -345,7 +357,7 @@ concepts:
         - granularity
 
   - id: date_issued
-    uri: https://vocab.dataartifex.org/socrata/concepts/date_issued
+    uri: https://w3id.org/hvdnet/socrata/concepts/date_issued
     pref_label: Date Issued / Made Public
     alt_labels:
       - Issued
@@ -372,7 +384,7 @@ concepts:
         - first published
 
   - id: language
-    uri: https://vocab.dataartifex.org/socrata/concepts/language
+    uri: https://w3id.org/hvdnet/socrata/concepts/language
     pref_label: Language
     alt_labels:
       - Idioma
@@ -393,7 +405,7 @@ concepts:
         - lang
 
   - id: program_url
-    uri: https://vocab.dataartifex.org/socrata/concepts/program_url
+    uri: https://w3id.org/hvdnet/socrata/concepts/program_url
     pref_label: Program URL / Homepage
     alt_labels:
       - Homepage
@@ -417,7 +429,7 @@ concepts:
         - website
 
   - id: documentation_url
-    uri: https://vocab.dataartifex.org/socrata/concepts/documentation_url
+    uri: https://w3id.org/hvdnet/socrata/concepts/documentation_url
     pref_label: Documentation URL
     alt_labels:
       - Described By
@@ -442,9 +454,10 @@ concepts:
         - references
         - reference
         - codebook
+        - see also
 
   - id: methodology
-    uri: https://vocab.dataartifex.org/socrata/concepts/methodology
+    uri: https://w3id.org/hvdnet/socrata/concepts/methodology
     pref_label: Methodology / Data Collection
     alt_labels:
       - Data Collection
@@ -469,7 +482,7 @@ concepts:
         - source
 
   - id: alternate_identifier
-    uri: https://vocab.dataartifex.org/socrata/concepts/alternate_identifier
+    uri: https://w3id.org/hvdnet/socrata/concepts/alternate_identifier
     pref_label: Alternate Identifier
     alt_labels:
       - Inventory ID
@@ -495,7 +508,7 @@ concepts:
         - identifier
 
   - id: collection
-    uri: https://vocab.dataartifex.org/socrata/concepts/collection
+    uri: https://w3id.org/hvdnet/socrata/concepts/collection
     pref_label: Collection / Is Part Of
     alt_labels:
       - Is Part Of
@@ -517,3 +530,49 @@ concepts:
         - collection
         - system of records
         - series
+
+  - id: contact_phone
+    uri: https://w3id.org/hvdnet/socrata/concepts/contact_phone
+    pref_label: Contact Phone
+    alt_labels:
+      - Phone
+      - Telephone
+    definition: Telephone number for the dataset contact point or data steward.
+    broader: provenance
+    standard_mappings:
+      dcat: dcat:contactPoint
+      cdif: schema:contactPoint
+      croissant: null
+      ddi: stdyDscr/citation/rspStmt/contact
+    match_patterns:
+      sections:
+        - common core
+        - contact
+        - contact information
+      fields:
+        - phone
+        - contact phone
+        - telephone
+
+  - id: notes
+    uri: https://w3id.org/hvdnet/socrata/concepts/notes
+    pref_label: Notes / Additional Metadata
+    alt_labels:
+      - Publishing Notes
+      - Additional Metadata
+    definition: Supplementary descriptive notes, caveats, or publishing remarks for the dataset.
+    broader: identification
+    standard_mappings:
+      dcat: null
+      cdif: schema:comment
+      croissant: null
+      ddi: stdyDscr/notes
+    match_patterns:
+      sections:
+        - notes
+        - publishing information
+        - additional dataset documentation
+      fields:
+        - notes
+        - publishing notes
+        - additional metadata

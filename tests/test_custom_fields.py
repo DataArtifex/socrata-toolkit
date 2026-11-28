@@ -29,6 +29,8 @@ FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 
 def _load_fixture(host: str, dataset_id: str) -> dict[str, Any]:
     path = FIXTURES_DIR / host / f"{dataset_id}.json"
+    if not path.is_file():
+        path = FIXTURES_DIR / f"{dataset_id}.json"
     return dict(json.loads(path.read_text(encoding="utf-8")))
 
 
@@ -235,3 +237,157 @@ def test_cli_custom_fields_concepts_and_show(tmp_path: Path) -> None:
     shown = json.loads(res_show.stdout)
     assert shown["hostname"] == "cli.portal.org"
     assert shown["custom_fields"][0]["field"] == "Update Frequency"
+
+
+def test_normalizers() -> None:
+    from dartfx.socrata import normalize_frequency, normalize_iso_date, normalize_license_uri
+
+    assert normalize_iso_date("10/15/2019") == "2019-10-15"
+    assert normalize_iso_date("2024-03-01T12:00:00Z") == "2024-03-01"
+    assert normalize_iso_date("not-a-date") is None
+
+    assert normalize_frequency("Daily") == "http://purl.org/cld/freq/daily"
+    assert normalize_frequency("R/P1M") == "http://purl.org/cld/freq/monthly"
+    assert normalize_frequency("Historical data") == "http://purl.org/cld/freq/completelyIrregular"
+    assert normalize_frequency("unknown-cadence") is None
+
+    assert normalize_license_uri("https://creativecommons.org/licenses/by/4.0/") == (
+        "https://creativecommons.org/licenses/by/4.0/"
+    )
+    assert normalize_license_uri("CC BY 4.0") == "https://creativecommons.org/licenses/by/4.0/"
+    assert normalize_license_uri("Public Domain") == "https://creativecommons.org/publicdomain/mark/1.0/"
+    assert normalize_license_uri("Custom Portal Terms") is None
+
+
+def test_resolve_custom_fields_and_fair_metadata() -> None:
+    nyc = _make_dataset("data.cityofnewyork.us", "vfnx-vebw")
+    fair_nyc = nyc.get_fair_metadata()
+    assert fair_nyc["update_frequency"][0].value == "Historical data"
+    assert fair_nyc["update_frequency"][0].normalized_value == "http://purl.org/cld/freq/completelyIrregular"
+    assert fair_nyc["date_issued"][0].normalized_value == "2019-10-15"
+    assert fair_nyc["publisher_unit"][0].value == "Other"
+    assert fair_nyc["methodology"][0].value == "2018 Central Park Squirrel Census"
+
+    sf = _make_dataset("data.sfgov.org", "vw6y-z8j6")
+    fair_sf = sf.get_fair_metadata()
+    assert fair_sf["update_frequency"][0].value == "Daily"
+    assert fair_sf["update_frequency"][0].normalized_value == "http://purl.org/cld/freq/daily"
+    assert fair_sf["data_change_frequency"][0].value == "Multiple times per hour"
+    assert fair_sf["publisher_unit"][0].value == "311"
+    assert fair_sf["alternate_identifier"][0].value == "CSC-0004"
+
+
+def _make_common_core_dataset() -> SocrataDataset:
+    server = SocrataServer(host="data.cdc.gov")
+    server.memory_cache["cc-test1"] = {
+        "id": "cc-test1",
+        "assetType": "dataset",
+        "name": "Common Core Test Dataset",
+        "description": "Synthetic dataset with DCAT-US Common Core custom fields.",
+        "columns": [
+            {
+                "id": 1,
+                "name": "ID",
+                "fieldName": "id",
+                "dataTypeName": "text",
+                "renderTypeName": "text",
+            }
+        ],
+        "metadata": {
+            "custom_fields": {
+                "Common Core": {
+                    "License": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "Access Level": "public",
+                    "Contact Name": "Data Steward",
+                    "Contact Email": "steward@example.gov",
+                    "Publisher": "Example Health Agency",
+                    "Update Frequency": "R/P1M",
+                    "Temporal Applicability": "2020-01-01/2024-12-31",
+                    "Spatial": "United States",
+                    "Issued": "2024-05-01",
+                    "Language": "en-US",
+                    "Homepage": "https://example.gov/program",
+                    "Described By": "https://example.gov/dictionary.pdf",
+                    "Program Code": "009:020",
+                },
+                "Internal": {"Custom Tag": "alpha"},
+            }
+        },
+    }
+    return SocrataDataset(server=server, id="cc-test1")
+
+
+def test_fair_exporters_enrichment(tests_dir: Path) -> None:
+    from lxml import etree as ET
+
+    from dartfx.socrata import CdifGenerator, DcatGenerator, DcatProfile
+
+    ds = _make_common_core_dataset()
+
+    # 1. CDIF Discovery
+    cdif_gen = CdifGenerator(server=ds.server, datasets=[ds])
+    cdif_model = cdif_gen.build_discovery(ds)
+    assert cdif_model.validate_conformance() == []
+    cdif_json = json.loads(cdif_model.to_jsonld())
+    lic_val = cdif_json["schema:license"]
+    lic_obj = lic_val[0] if isinstance(lic_val, list) else lic_val
+    assert lic_obj["schema:url"] == "https://creativecommons.org/publicdomain/zero/1.0/"
+    assert cdif_json["schema:datePublished"] == "2024-05-01"
+    assert cdif_json["schema:inLanguage"] == "en-US"
+    assert cdif_json["schema:temporalCoverage"] == ["2020-01-01/2024-12-31"]
+    assert cdif_json["dcterms:accrualPeriodicity"] == "R/P1M"
+    assert any(p.get("schema:name") == "Internal: Custom Tag" for p in cdif_json.get("schema:additionalProperty", []))
+
+    # 2. DCAT (W3C / US)
+    dcat_gen = DcatGenerator(server=ds.server, datasets=[ds], profile=DcatProfile.US)
+    ttl = dcat_gen.get_graph().serialize(format="turtle")
+    assert "https://creativecommons.org/publicdomain/zero/1.0/" in ttl
+    assert "http://purl.org/cld/freq/monthly" in ttl
+    assert "Example Health Agency" in ttl
+    assert "2024-05-01" in ttl
+
+    # 3. ML Croissant
+    croissant = ds.get_croissant()
+    assert croissant.license == ["https://creativecommons.org/publicdomain/zero/1.0/"]
+    assert croissant.date_published is not None
+    assert croissant.date_published.strftime("%Y-%m-%d") == "2024-05-01"
+
+    # 4. DDI-Codebook 2.5 (including XSD schema validation)
+    ddi_xml = ds.get_ddi_codebook()
+    xml_schema = ET.XMLSchema(ET.parse(str(tests_dir / "ddi_2_5_1/schemas/codebook.xsd")))
+    xml_doc = ET.fromstring(ddi_xml.encode("utf-8"))
+    xml_schema.assertValid(xml_doc)
+    assert "<producer>Example Health Agency</producer>" in ddi_xml
+    assert '<distDate date="2024-05-01">2024-05-01</distDate>' in ddi_xml
+    assert "<frequenc>R/P1M</frequenc>" in ddi_xml
+    assert "<conditions>https://creativecommons.org/publicdomain/zero/1.0/</conditions>" in ddi_xml
+
+
+def test_render_concept_scheme_turtle() -> None:
+    from rdflib import Graph, Namespace, URIRef
+    from rdflib.namespace import RDF, SKOS
+
+    from dartfx.socrata import render_concept_scheme_turtle
+
+    ttl = render_concept_scheme_turtle()
+    g = Graph().parse(data=ttl, format="turtle")
+    scheme_uri = URIRef("https://w3id.org/hvdnet/socrata/concepts/")
+    assert (scheme_uri, RDF.type, SKOS.ConceptScheme) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/datatypes/"), RDF.type, SKOS.ConceptScheme) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/asset-types/"), RDF.type, SKOS.ConceptScheme) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/fields/"), RDF.type, SKOS.ConceptScheme) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/concepts/license"), RDF.type, SKOS.Concept) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/datatypes/calendar_date"), RDF.type, SKOS.Concept) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/asset-types/dataset"), RDF.type, SKOS.Concept) in g
+    assert (
+        URIRef("https://w3id.org/hvdnet/socrata/fields/license"),
+        SKOS.closeMatch,
+        URIRef("https://w3id.org/hvdnet/socrata/concepts/license"),
+    ) in g
+    assert (URIRef("https://w3id.org/hvdnet/socrata/concepts/rights_and_access"), SKOS.topConceptOf, scheme_uri) in g
+
+    runner = CliRunner()
+    res = runner.invoke(app, ["custom-fields", "concepts", "--ttl"])
+    assert res.exit_code == 0
+    assert "skos:ConceptScheme" in res.stdout
+    assert Namespace("https://w3id.org/hvdnet/socrata/concepts/").license in g.subjects()

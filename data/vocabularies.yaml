@@ -1,0 +1,281 @@
+# Additional Socrata SKOS ConceptSchemes (Data Types, Asset Types, Native Metadata Fields)
+# Combined with data/custom_concepts.yaml into a single Skosmos-ready Turtle bundle (data/socrata.ttl).
+
+concept_schemes:
+  - id: socrata-datatypes
+    uri: https://w3id.org/hvdnet/socrata/datatypes/
+    pref_label: Socrata Column Data Types
+    description: Controlled vocabulary of Socrata column data types (dataTypeName) and their XSD/FAIR mappings.
+    version: "0.1.0"
+    top_concepts:
+      - id: textual
+        pref_label: Textual Types
+      - id: numeric
+        pref_label: Numeric Types
+      - id: temporal
+        pref_label: Temporal Types
+      - id: boolean_type
+        pref_label: Boolean Types
+      - id: geospatial
+        pref_label: Geospatial Types
+      - id: contact_and_web
+        pref_label: Contact and Web Types
+      - id: media_and_document
+        pref_label: Media and Document Types
+    concepts:
+      - id: text
+        pref_label: Text
+        broader: textual
+        definition: Free-form character string value.
+        scope_note: "XSD: xsd:string; Croissant: Text"
+      - id: html
+        pref_label: HTML
+        broader: textual
+        definition: HTML-formatted text content.
+        scope_note: "XSD: xsd:string; Croissant: Text"
+      - id: number
+        pref_label: Number
+        broader: numeric
+        definition: General numeric value (integer or decimal).
+        scope_note: "XSD: xsd:decimal; Croissant: Float"
+      - id: money
+        pref_label: Money
+        broader: numeric
+        definition: Monetary/currency numeric value.
+        scope_note: "XSD: xsd:decimal; Croissant: Float"
+      - id: percent
+        pref_label: Percent
+        broader: numeric
+        definition: Percentage numeric value.
+        scope_note: "XSD: xsd:decimal; Croissant: Float"
+      - id: stars
+        pref_label: Stars
+        broader: numeric
+        definition: Star rating numeric value.
+        scope_note: "XSD: xsd:decimal; Croissant: Float"
+      - id: calendar_date
+        pref_label: Calendar Date (Floating Timestamp)
+        broader: temporal
+        definition: Date and time timestamp without timezone offset (Socrata floating_timestamp).
+        scope_note: "XSD: xsd:dateTime; Croissant: Date"
+      - id: date
+        pref_label: Date
+        broader: temporal
+        definition: Calendar date value.
+        scope_note: "XSD: xsd:date; Croissant: Date"
+      - id: checkbox
+        pref_label: Checkbox
+        broader: boolean_type
+        definition: Boolean value rendered as a checkbox.
+        scope_note: "XSD: xsd:boolean; Croissant: Text"
+      - id: boolean
+        pref_label: Boolean
+        broader: boolean_type
+        definition: Logical true/false boolean value.
+        scope_note: "XSD: xsd:boolean; Croissant: Text"
+      - id: flag
+        pref_label: Flag
+        broader: boolean_type
+        definition: Boolean indicator flag.
+        scope_note: "XSD: xsd:boolean; Croissant: Text"
+      - id: url
+        pref_label: URL
+        broader: contact_and_web
+        definition: Web hyperlink / Uniform Resource Locator.
+        scope_note: "XSD: xsd:anyURI; Croissant: URL"
+      - id: email
+        pref_label: Email
+        broader: contact_and_web
+        definition: Electronic mail address.
+        scope_note: "XSD: xsd:string; Croissant: Text"
+      - id: phone
+        pref_label: Phone
+        broader: contact_and_web
+        definition: Telephone number.
+        scope_note: "XSD: xsd:string; Croissant: Text"
+      - id: point
+        pref_label: Point
+        broader: geospatial
+        definition: 2D geographic point geometry (longitude, latitude).
+        scope_note: "XSD: xsd:string; GeoJSON Point"
+      - id: location
+        pref_label: Location
+        broader: geospatial
+        definition: Structured street address with geocoded latitude/longitude coordinates.
+        scope_note: "XSD: xsd:string"
+      - id: polygon
+        pref_label: Polygon
+        broader: geospatial
+        definition: 2D polygon geometry.
+        scope_note: "XSD: xsd:string; GeoJSON Polygon"
+      - id: line
+        pref_label: Line
+        broader: geospatial
+        definition: 2D line string geometry.
+        scope_note: "XSD: xsd:string; GeoJSON LineString"
+      - id: multipolygon
+        pref_label: MultiPolygon
+        broader: geospatial
+        definition: Collection of 2D polygon geometries.
+        scope_note: "XSD: xsd:string; GeoJSON MultiPolygon"
+      - id: multipoint
+        pref_label: MultiPoint
+        broader: geospatial
+        definition: Collection of 2D point geometries.
+        scope_note: "XSD: xsd:string; GeoJSON MultiPoint"
+      - id: multiline
+        pref_label: MultiLine
+        broader: geospatial
+        definition: Collection of 2D line string geometries.
+        scope_note: "XSD: xsd:string; GeoJSON MultiLineString"
+      - id: document
+        pref_label: Document
+        broader: media_and_document
+        definition: Attached document file reference.
+        scope_note: "XSD: xsd:string"
+      - id: photo
+        pref_label: Photo
+        broader: media_and_document
+        definition: Attached image/photograph file reference.
+        scope_note: "XSD: xsd:string"
+
+  - id: socrata-asset-types
+    uri: https://w3id.org/hvdnet/socrata/asset-types/
+    pref_label: Socrata Portal Asset Types
+    description: Controlled vocabulary of Socrata catalog assetType values.
+    version: "0.1.0"
+    concepts:
+      - id: dataset
+        pref_label: Dataset
+        definition: Tabular dataset exposed via SODA API and CSV/JSON downloads.
+        scope_note: "DCAT: dcat:Dataset; CDIF: schema:Dataset"
+      - id: chart
+        pref_label: Chart
+        definition: Visualization or chart derived from a dataset.
+        scope_note: "CDIF: schema:CreativeWork"
+      - id: map
+        pref_label: Map
+        definition: Geographic map view derived from geospatial data.
+        scope_note: "CDIF: schema:Map / schema:CreativeWork"
+      - id: file
+        pref_label: File
+        definition: Non-tabular binary or document file hosted on the portal (e.g., PDF, ZIP, GeoJSON).
+        scope_note: "DCAT: dcat:Distribution; CDIF: schema:MediaObject"
+      - id: href
+        pref_label: External Link
+        alt_labels:
+          - Federated Link
+        definition: External URL catalog entry pointing outside the Socrata portal.
+        scope_note: "CDIF: schema:WebPage"
+      - id: filter
+        pref_label: Filtered View
+        definition: Saved filtered view of an underlying Socrata dataset.
+      - id: story
+        pref_label: Data Story
+        definition: Narrative data story or report built within Socrata Perspectives.
+      - id: form
+        pref_label: Form
+        definition: Data collection form backed by a Socrata dataset.
+
+  - id: socrata-fields
+    uri: https://w3id.org/hvdnet/socrata/fields/
+    pref_label: Socrata Native Metadata Fields
+    description: Standard metadata properties returned by the Socrata View API (/api/views/{id}.json) and Discovery API (/api/catalog/v1).
+    version: "0.1.0"
+    top_concepts:
+      - id: identification
+        pref_label: Identification and Description
+      - id: classification
+        pref_label: Classification and Discovery
+      - id: dates
+        pref_label: Temporal Timestamps
+      - id: rights_and_governance
+        pref_label: Rights and Governance
+      - id: attribution
+        pref_label: Attribution and Ownership
+      - id: attachments_and_access
+        pref_label: Attachments and Access Points
+    concepts:
+      - id: id
+        pref_label: View ID (4x4)
+        broader: identification
+        definition: Unique 4x4 alphanumeric Socrata resource identifier.
+        scope_note: "DCAT: dct:identifier; CDIF: schema:identifier"
+      - id: name
+        pref_label: Name / Title
+        broader: identification
+        definition: Human-readable title of the Socrata asset.
+        scope_note: "DCAT: dct:title; CDIF: schema:name"
+      - id: description
+        pref_label: Description
+        broader: identification
+        definition: Narrative description of the dataset (often HTML).
+        scope_note: "DCAT: dct:description; CDIF: schema:description"
+      - id: rowIdentifierColumnId
+        pref_label: Row Identifier Column ID
+        broader: identification
+        definition: Column ID serving as the primary key / unit identifier for rows.
+        scope_note: "CDIF: cdif:hasPrimaryKey"
+      - id: assetType
+        pref_label: Asset Type
+        broader: classification
+        definition: Socrata resource type (dataset, chart, map, file, href, etc.).
+      - id: category
+        pref_label: Domain Category
+        broader: classification
+        definition: Portal-assigned primary topical category.
+        scope_note: "DCAT: dcat:theme; CDIF: schema:keywords"
+      - id: tags
+        pref_label: Tags
+        broader: classification
+        definition: Free-text keywords assigned to the dataset.
+        scope_note: "DCAT: dcat:keyword; CDIF: schema:keywords"
+      - id: createdAt
+        pref_label: Created At
+        broader: dates
+        definition: Unix timestamp when the view was initially created.
+      - id: publicationDate
+        pref_label: Publication Date
+        broader: dates
+        definition: Unix timestamp when the dataset was formally published.
+        close_match: https://w3id.org/hvdnet/socrata/concepts/date_issued
+        scope_note: "DCAT: dct:issued; CDIF: schema:datePublished"
+      - id: rowsUpdatedAt
+        pref_label: Rows Updated At
+        broader: dates
+        definition: Unix timestamp when dataset rows were last modified.
+        scope_note: "DCAT: dct:modified; CDIF: schema:dateModified"
+      - id: viewLastModified
+        pref_label: View Last Modified
+        broader: dates
+        definition: Unix timestamp when the view metadata or schema was last modified.
+        scope_note: "DCAT: dct:modified; CDIF: schema:dateModified"
+      - id: license
+        pref_label: License
+        broader: rights_and_governance
+        definition: Structured license object (name, termsLink) and licenseId.
+        close_match: https://w3id.org/hvdnet/socrata/concepts/license
+        scope_note: "DCAT: dct:license; CDIF: schema:license"
+      - id: grants
+        pref_label: Access Grants
+        broader: rights_and_governance
+        definition: Access control grants (e.g., public viewer flag).
+        close_match: https://w3id.org/hvdnet/socrata/concepts/access_rights
+        scope_note: "DCAT-US: dcat-us:accessRestriction; CDIF: schema:conditionsOfAccess"
+      - id: attribution
+        pref_label: Attribution
+        broader: attribution
+        definition: Name of the data owner or originating agency/author.
+        close_match: https://w3id.org/hvdnet/socrata/concepts/publisher_unit
+        scope_note: "CDIF: schema:creator"
+      - id: attributionLink
+        pref_label: Attribution Link
+        broader: attribution
+        definition: URL for the attributing agency or creator.
+        scope_note: "CDIF: schema:creator/schema:sameAs"
+      - id: attachments
+        pref_label: Attachments
+        broader: attachments_and_access
+        definition: Supporting files attached to the dataset metadata (data dictionaries, user guides).
+        close_match: https://w3id.org/hvdnet/socrata/concepts/documentation_url
+        scope_note: "CDIF: schema:relatedLink"

@@ -1,0 +1,824 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix socrata: <https://w3id.org/hvdnet/socrata/concepts/> .
+@prefix socrata-at: <https://w3id.org/hvdnet/socrata/asset-types/> .
+@prefix socrata-dt: <https://w3id.org/hvdnet/socrata/datatypes/> .
+@prefix socrata-fld: <https://w3id.org/hvdnet/socrata/fields/> .
+
+socrata-at:chart a skos:Concept ;
+    skos:definition "Visualization or chart derived from a dataset."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "chart" ;
+    skos:prefLabel "Chart"@en ;
+    skos:scopeNote "CDIF: schema:CreativeWork"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:dataset a skos:Concept ;
+    skos:definition "Tabular dataset exposed via SODA API and CSV/JSON downloads."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "dataset" ;
+    skos:prefLabel "Dataset"@en ;
+    skos:scopeNote "DCAT: dcat:Dataset; CDIF: schema:Dataset"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:file a skos:Concept ;
+    skos:definition "Non-tabular binary or document file hosted on the portal (e.g., PDF, ZIP, GeoJSON)."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "file" ;
+    skos:prefLabel "File"@en ;
+    skos:scopeNote "DCAT: dcat:Distribution; CDIF: schema:MediaObject"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:filter a skos:Concept ;
+    skos:definition "Saved filtered view of an underlying Socrata dataset."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "filter" ;
+    skos:prefLabel "Filtered View"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:form a skos:Concept ;
+    skos:definition "Data collection form backed by a Socrata dataset."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "form" ;
+    skos:prefLabel "Form"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:href a skos:Concept ;
+    skos:altLabel "Federated Link"@en ;
+    skos:definition "External URL catalog entry pointing outside the Socrata portal."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "href" ;
+    skos:prefLabel "External Link"@en ;
+    skos:scopeNote "CDIF: schema:WebPage"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:map a skos:Concept ;
+    skos:definition "Geographic map view derived from geospatial data."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "map" ;
+    skos:prefLabel "Map"@en ;
+    skos:scopeNote "CDIF: schema:Map / schema:CreativeWork"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata-at:story a skos:Concept ;
+    skos:definition "Narrative data story or report built within Socrata Perspectives."@en ;
+    skos:inScheme socrata-at: ;
+    skos:notation "story" ;
+    skos:prefLabel "Data Story"@en ;
+    skos:topConceptOf socrata-at: .
+
+socrata:alternate_identifier a skos:Concept ;
+    skos:altLabel "Inventory ID"@en,
+        "Unique Identifier"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "Secondary or internal catalog/inventory identifier assigned to the dataset by the publishing agency."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "alternate_identifier" ;
+    skos:prefLabel "Alternate Identifier"@en ;
+    skos:scopeNote "DCAT: dct:identifier; CDIF: schema:sameAs; DDI-Codebook: stdyDscr/citation/titlStmt/IDNo"@en .
+
+socrata:bureau_code a skos:Concept ;
+    skos:altLabel "OMB Bureau Code"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "Federal or administrative bureau code identifying the publishing sub-agency (e.g., US OMB bureauCode)."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "bureau_code" ;
+    skos:prefLabel "Bureau Code"@en ;
+    skos:scopeNote "DCAT: dcat-us:bureauCode; CDIF: schema:identifier; DDI-Codebook: stdyDscr/citation/prodStmt/producer"@en .
+
+socrata:collection a skos:Concept ;
+    skos:altLabel "Is Part Of"@en,
+        "System of Records"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "Parent collection, series, or system of records of which this dataset is a member."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "collection" ;
+    skos:prefLabel "Collection / Is Part Of"@en ;
+    skos:scopeNote "DCAT: dct:isPartOf; CDIF: schema:isPartOf; DDI-Codebook: stdyDscr/citation/serStmt"@en .
+
+socrata:contact_email a skos:Concept ;
+    skos:altLabel "Email"@en,
+        "Maintainer Email"@en ;
+    skos:broader socrata:provenance ;
+    skos:definition "Email address for the dataset contact point or data steward."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "contact_email" ;
+    skos:prefLabel "Contact Email"@en ;
+    skos:scopeNote "DCAT: dcat:contactPoint; CDIF: schema:contributor; DDI-Codebook: stdyDscr/citation/rspStmt/contact"@en .
+
+socrata:contact_name a skos:Concept ;
+    skos:altLabel "Contact Person"@en,
+        "Data Steward"@en,
+        "Point of Contact"@en ;
+    skos:broader socrata:provenance ;
+    skos:definition "Name of the person or organizational role responsible for answering questions about the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "contact_name" ;
+    skos:prefLabel "Contact Name"@en ;
+    skos:scopeNote "DCAT: dcat:contactPoint; CDIF: schema:contributor; DDI-Codebook: stdyDscr/citation/rspStmt/contact"@en .
+
+socrata:contact_phone a skos:Concept ;
+    skos:altLabel "Phone"@en,
+        "Telephone"@en ;
+    skos:broader socrata:provenance ;
+    skos:definition "Telephone number for the dataset contact point or data steward."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "contact_phone" ;
+    skos:prefLabel "Contact Phone"@en ;
+    skos:scopeNote "DCAT: dcat:contactPoint; CDIF: schema:contactPoint; DDI-Codebook: stdyDscr/citation/rspStmt/contact"@en .
+
+socrata:data_change_frequency a skos:Concept ;
+    skos:altLabel "Underlying Data Change Frequency"@en ;
+    skos:broader socrata:maintenance ;
+    skos:definition "How frequently the underlying source data changes, distinct from portal publishing cadence."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "data_change_frequency" ;
+    skos:prefLabel "Data Change Frequency"@en ;
+    skos:scopeNote "DCAT: dct:accrualPeriodicity; CDIF: schema:publishingPrinciples; DDI-Codebook: stdyDscr/method/dataColl/frequenc"@en .
+
+socrata:geographic_unit a skos:Concept ;
+    skos:altLabel "Geographic Granularity"@en,
+        "Granularity"@en ;
+    skos:broader socrata:coverage ;
+    skos:definition "The lowest level of geographic aggregation or spatial unit represented by records (e.g., census tract, parcel)."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "geographic_unit" ;
+    skos:prefLabel "Geographic Unit"@en ;
+    skos:scopeNote "DCAT: dct:spatial; CDIF: schema:spatialCoverage; DDI-Codebook: stdyDscr/stdyInfo/sumDscr/geogUnit"@en .
+
+socrata:language a skos:Concept ;
+    skos:altLabel "Idioma"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "Language(s) of the dataset content and metadata."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "language" ;
+    skos:prefLabel "Language"@en ;
+    skos:scopeNote "DCAT: dct:language; CDIF: schema:inLanguage; DDI-Codebook: xml:lang"@en .
+
+socrata:methodology a skos:Concept ;
+    skos:altLabel "Collection Method"@en,
+        "Data Collection"@en ;
+    skos:broader socrata:provenance ;
+    skos:definition "Description of how the data were collected, compiled, or processed."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "methodology" ;
+    skos:prefLabel "Methodology / Data Collection"@en ;
+    skos:scopeNote "DCAT: dct:provenance; CDIF: schema:measurementTechnique; DDI-Codebook: stdyDscr/method/dataColl"@en .
+
+socrata:notes a skos:Concept ;
+    skos:altLabel "Additional Metadata"@en,
+        "Publishing Notes"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "Supplementary descriptive notes, caveats, or publishing remarks for the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "notes" ;
+    skos:prefLabel "Notes / Additional Metadata"@en ;
+    skos:scopeNote "CDIF: schema:comment; DDI-Codebook: stdyDscr/notes"@en .
+
+socrata:program_code a skos:Concept ;
+    skos:altLabel "Federal Program Code"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "Code identifying the primary government program associated with the dataset (e.g., US OMB programCode)."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "program_code" ;
+    skos:prefLabel "Program Code"@en ;
+    skos:scopeNote "DCAT: dcat-us:programCode; CDIF: schema:identifier; DDI-Codebook: stdyDscr/citation/prodStmt/producer"@en .
+
+socrata:program_url a skos:Concept ;
+    skos:altLabel "Homepage"@en,
+        "Program Link"@en ;
+    skos:broader socrata:provenance ;
+    skos:definition "Web page for the originating program, initiative, or dataset homepage outside the portal."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "program_url" ;
+    skos:prefLabel "Program URL / Homepage"@en ;
+    skos:scopeNote "DCAT: foaf:page; CDIF: schema:relatedLink; DDI-Codebook: stdyDscr/othrStdyMat"@en .
+
+socrata:rights_statement a skos:Concept ;
+    skos:altLabel "Disclaimer"@en,
+        "Terms of Use"@en,
+        "Usage Limitations"@en ;
+    skos:broader socrata:rights_and_access ;
+    skos:definition "Statement about intellectual property rights, disclaimers, or conditions of use not covered by a formal license."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "rights_statement" ;
+    skos:prefLabel "Rights Statement"@en ;
+    skos:scopeNote "DCAT: dct:rights; CDIF: schema:conditionsOfAccess; DDI-Codebook: stdyDscr/dataAccs/useStmt/disclaimer"@en .
+
+socrata:spatial_coverage a skos:Concept ;
+    skos:altLabel "Geographic Coverage"@en,
+        "Spatial"@en ;
+    skos:broader socrata:coverage ;
+    skos:definition "The geographic region or spatial extent covered by the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "spatial_coverage" ;
+    skos:prefLabel "Spatial Coverage"@en ;
+    skos:scopeNote "DCAT: dct:spatial; CDIF: schema:spatialCoverage; DDI-Codebook: stdyDscr/stdyInfo/sumDscr/geogCover"@en .
+
+socrata:temporal_coverage a skos:Concept ;
+    skos:altLabel "Date Range"@en,
+        "Temporal Applicability"@en,
+        "Time Period"@en ;
+    skos:broader socrata:coverage ;
+    skos:definition "The time period or date range covered by the observations or records in the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "temporal_coverage" ;
+    skos:prefLabel "Temporal Coverage"@en ;
+    skos:scopeNote "DCAT: dct:temporal; CDIF: schema:temporalCoverage; DDI-Codebook: stdyDscr/stdyInfo/sumDscr/timePrd"@en .
+
+socrata:update_frequency a skos:Concept ;
+    skos:altLabel "Accrual Periodicity"@en,
+        "Publishing Frequency"@en,
+        "Refresh Rate"@en ;
+    skos:broader socrata:maintenance ;
+    skos:definition "The frequency with which the dataset is updated or new records are published."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "update_frequency" ;
+    skos:prefLabel "Update Frequency"@en ;
+    skos:scopeNote "DCAT: dct:accrualPeriodicity; CDIF: schema:publishingPrinciples; DDI-Codebook: stdyDscr/method/dataColl/frequenc"@en .
+
+socrata-dt:boolean a skos:Concept ;
+    skos:broader socrata-dt:boolean_type ;
+    skos:definition "Logical true/false boolean value."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "boolean" ;
+    skos:prefLabel "Boolean"@en ;
+    skos:scopeNote "XSD: xsd:boolean; Croissant: Text"@en .
+
+socrata-dt:calendar_date a skos:Concept ;
+    skos:broader socrata-dt:temporal ;
+    skos:definition "Date and time timestamp without timezone offset (Socrata floating_timestamp)."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "calendar_date" ;
+    skos:prefLabel "Calendar Date (Floating Timestamp)"@en ;
+    skos:scopeNote "XSD: xsd:dateTime; Croissant: Date"@en .
+
+socrata-dt:checkbox a skos:Concept ;
+    skos:broader socrata-dt:boolean_type ;
+    skos:definition "Boolean value rendered as a checkbox."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "checkbox" ;
+    skos:prefLabel "Checkbox"@en ;
+    skos:scopeNote "XSD: xsd:boolean; Croissant: Text"@en .
+
+socrata-dt:date a skos:Concept ;
+    skos:broader socrata-dt:temporal ;
+    skos:definition "Calendar date value."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "date" ;
+    skos:prefLabel "Date"@en ;
+    skos:scopeNote "XSD: xsd:date; Croissant: Date"@en .
+
+socrata-dt:document a skos:Concept ;
+    skos:broader socrata-dt:media_and_document ;
+    skos:definition "Attached document file reference."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "document" ;
+    skos:prefLabel "Document"@en ;
+    skos:scopeNote "XSD: xsd:string"@en .
+
+socrata-dt:email a skos:Concept ;
+    skos:broader socrata-dt:contact_and_web ;
+    skos:definition "Electronic mail address."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "email" ;
+    skos:prefLabel "Email"@en ;
+    skos:scopeNote "XSD: xsd:string; Croissant: Text"@en .
+
+socrata-dt:flag a skos:Concept ;
+    skos:broader socrata-dt:boolean_type ;
+    skos:definition "Boolean indicator flag."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "flag" ;
+    skos:prefLabel "Flag"@en ;
+    skos:scopeNote "XSD: xsd:boolean; Croissant: Text"@en .
+
+socrata-dt:html a skos:Concept ;
+    skos:broader socrata-dt:textual ;
+    skos:definition "HTML-formatted text content."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "html" ;
+    skos:prefLabel "HTML"@en ;
+    skos:scopeNote "XSD: xsd:string; Croissant: Text"@en .
+
+socrata-dt:line a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "2D line string geometry."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "line" ;
+    skos:prefLabel "Line"@en ;
+    skos:scopeNote "XSD: xsd:string; GeoJSON LineString"@en .
+
+socrata-dt:location a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "Structured street address with geocoded latitude/longitude coordinates."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "location" ;
+    skos:prefLabel "Location"@en ;
+    skos:scopeNote "XSD: xsd:string"@en .
+
+socrata-dt:money a skos:Concept ;
+    skos:broader socrata-dt:numeric ;
+    skos:definition "Monetary/currency numeric value."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "money" ;
+    skos:prefLabel "Money"@en ;
+    skos:scopeNote "XSD: xsd:decimal; Croissant: Float"@en .
+
+socrata-dt:multiline a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "Collection of 2D line string geometries."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "multiline" ;
+    skos:prefLabel "MultiLine"@en ;
+    skos:scopeNote "XSD: xsd:string; GeoJSON MultiLineString"@en .
+
+socrata-dt:multipoint a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "Collection of 2D point geometries."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "multipoint" ;
+    skos:prefLabel "MultiPoint"@en ;
+    skos:scopeNote "XSD: xsd:string; GeoJSON MultiPoint"@en .
+
+socrata-dt:multipolygon a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "Collection of 2D polygon geometries."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "multipolygon" ;
+    skos:prefLabel "MultiPolygon"@en ;
+    skos:scopeNote "XSD: xsd:string; GeoJSON MultiPolygon"@en .
+
+socrata-dt:number a skos:Concept ;
+    skos:broader socrata-dt:numeric ;
+    skos:definition "General numeric value (integer or decimal)."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "number" ;
+    skos:prefLabel "Number"@en ;
+    skos:scopeNote "XSD: xsd:decimal; Croissant: Float"@en .
+
+socrata-dt:percent a skos:Concept ;
+    skos:broader socrata-dt:numeric ;
+    skos:definition "Percentage numeric value."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "percent" ;
+    skos:prefLabel "Percent"@en ;
+    skos:scopeNote "XSD: xsd:decimal; Croissant: Float"@en .
+
+socrata-dt:phone a skos:Concept ;
+    skos:broader socrata-dt:contact_and_web ;
+    skos:definition "Telephone number."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "phone" ;
+    skos:prefLabel "Phone"@en ;
+    skos:scopeNote "XSD: xsd:string; Croissant: Text"@en .
+
+socrata-dt:photo a skos:Concept ;
+    skos:broader socrata-dt:media_and_document ;
+    skos:definition "Attached image/photograph file reference."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "photo" ;
+    skos:prefLabel "Photo"@en ;
+    skos:scopeNote "XSD: xsd:string"@en .
+
+socrata-dt:point a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "2D geographic point geometry (longitude, latitude)."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "point" ;
+    skos:prefLabel "Point"@en ;
+    skos:scopeNote "XSD: xsd:string; GeoJSON Point"@en .
+
+socrata-dt:polygon a skos:Concept ;
+    skos:broader socrata-dt:geospatial ;
+    skos:definition "2D polygon geometry."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "polygon" ;
+    skos:prefLabel "Polygon"@en ;
+    skos:scopeNote "XSD: xsd:string; GeoJSON Polygon"@en .
+
+socrata-dt:stars a skos:Concept ;
+    skos:broader socrata-dt:numeric ;
+    skos:definition "Star rating numeric value."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "stars" ;
+    skos:prefLabel "Stars"@en ;
+    skos:scopeNote "XSD: xsd:decimal; Croissant: Float"@en .
+
+socrata-dt:text a skos:Concept ;
+    skos:broader socrata-dt:textual ;
+    skos:definition "Free-form character string value."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "text" ;
+    skos:prefLabel "Text"@en ;
+    skos:scopeNote "XSD: xsd:string; Croissant: Text"@en .
+
+socrata-dt:url a skos:Concept ;
+    skos:broader socrata-dt:contact_and_web ;
+    skos:definition "Web hyperlink / Uniform Resource Locator."@en ;
+    skos:inScheme socrata-dt: ;
+    skos:notation "url" ;
+    skos:prefLabel "URL"@en ;
+    skos:scopeNote "XSD: xsd:anyURI; Croissant: URL"@en .
+
+socrata-fld:assetType a skos:Concept ;
+    skos:broader socrata-fld:classification ;
+    skos:definition "Socrata resource type (dataset, chart, map, file, href, etc.)."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "assetType" ;
+    skos:prefLabel "Asset Type"@en .
+
+socrata-fld:attachments a skos:Concept ;
+    skos:broader socrata-fld:attachments_and_access ;
+    skos:closeMatch socrata:documentation_url ;
+    skos:definition "Supporting files attached to the dataset metadata (data dictionaries, user guides)."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "attachments" ;
+    skos:prefLabel "Attachments"@en ;
+    skos:scopeNote "CDIF: schema:relatedLink"@en .
+
+socrata-fld:attributionLink a skos:Concept ;
+    skos:broader socrata-fld:attribution ;
+    skos:definition "URL for the attributing agency or creator."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "attributionLink" ;
+    skos:prefLabel "Attribution Link"@en ;
+    skos:scopeNote "CDIF: schema:creator/schema:sameAs"@en .
+
+socrata-fld:category a skos:Concept ;
+    skos:broader socrata-fld:classification ;
+    skos:definition "Portal-assigned primary topical category."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "category" ;
+    skos:prefLabel "Domain Category"@en ;
+    skos:scopeNote "DCAT: dcat:theme; CDIF: schema:keywords"@en .
+
+socrata-fld:createdAt a skos:Concept ;
+    skos:broader socrata-fld:dates ;
+    skos:definition "Unix timestamp when the view was initially created."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "createdAt" ;
+    skos:prefLabel "Created At"@en .
+
+socrata-fld:description a skos:Concept ;
+    skos:broader socrata-fld:identification ;
+    skos:definition "Narrative description of the dataset (often HTML)."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "description" ;
+    skos:prefLabel "Description"@en ;
+    skos:scopeNote "DCAT: dct:description; CDIF: schema:description"@en .
+
+socrata-fld:grants a skos:Concept ;
+    skos:broader socrata-fld:rights_and_governance ;
+    skos:closeMatch socrata:access_rights ;
+    skos:definition "Access control grants (e.g., public viewer flag)."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "grants" ;
+    skos:prefLabel "Access Grants"@en ;
+    skos:scopeNote "DCAT-US: dcat-us:accessRestriction; CDIF: schema:conditionsOfAccess"@en .
+
+socrata-fld:id a skos:Concept ;
+    skos:broader socrata-fld:identification ;
+    skos:definition "Unique 4x4 alphanumeric Socrata resource identifier."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "id" ;
+    skos:prefLabel "View ID (4x4)"@en ;
+    skos:scopeNote "DCAT: dct:identifier; CDIF: schema:identifier"@en .
+
+socrata-fld:license a skos:Concept ;
+    skos:broader socrata-fld:rights_and_governance ;
+    skos:closeMatch socrata:license ;
+    skos:definition "Structured license object (name, termsLink) and licenseId."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "license" ;
+    skos:prefLabel "License"@en ;
+    skos:scopeNote "DCAT: dct:license; CDIF: schema:license"@en .
+
+socrata-fld:name a skos:Concept ;
+    skos:broader socrata-fld:identification ;
+    skos:definition "Human-readable title of the Socrata asset."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "name" ;
+    skos:prefLabel "Name / Title"@en ;
+    skos:scopeNote "DCAT: dct:title; CDIF: schema:name"@en .
+
+socrata-fld:publicationDate a skos:Concept ;
+    skos:broader socrata-fld:dates ;
+    skos:closeMatch socrata:date_issued ;
+    skos:definition "Unix timestamp when the dataset was formally published."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "publicationDate" ;
+    skos:prefLabel "Publication Date"@en ;
+    skos:scopeNote "DCAT: dct:issued; CDIF: schema:datePublished"@en .
+
+socrata-fld:rowIdentifierColumnId a skos:Concept ;
+    skos:broader socrata-fld:identification ;
+    skos:definition "Column ID serving as the primary key / unit identifier for rows."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "rowIdentifierColumnId" ;
+    skos:prefLabel "Row Identifier Column ID"@en ;
+    skos:scopeNote "CDIF: cdif:hasPrimaryKey"@en .
+
+socrata-fld:rowsUpdatedAt a skos:Concept ;
+    skos:broader socrata-fld:dates ;
+    skos:definition "Unix timestamp when dataset rows were last modified."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "rowsUpdatedAt" ;
+    skos:prefLabel "Rows Updated At"@en ;
+    skos:scopeNote "DCAT: dct:modified; CDIF: schema:dateModified"@en .
+
+socrata-fld:tags a skos:Concept ;
+    skos:broader socrata-fld:classification ;
+    skos:definition "Free-text keywords assigned to the dataset."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "tags" ;
+    skos:prefLabel "Tags"@en ;
+    skos:scopeNote "DCAT: dcat:keyword; CDIF: schema:keywords"@en .
+
+socrata-fld:viewLastModified a skos:Concept ;
+    skos:broader socrata-fld:dates ;
+    skos:definition "Unix timestamp when the view metadata or schema was last modified."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:notation "viewLastModified" ;
+    skos:prefLabel "View Last Modified"@en ;
+    skos:scopeNote "DCAT: dct:modified; CDIF: schema:dateModified"@en .
+
+socrata:access_rights a skos:Concept ;
+    skos:altLabel "Access Level"@en,
+        "Data Classification"@en,
+        "Public Access Level"@en ;
+    skos:broader socrata:rights_and_access ;
+    skos:definition "Information about who can access the resource or an indication of its security or public access status."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "access_rights" ;
+    skos:prefLabel "Access Rights"@en ;
+    skos:scopeNote "DCAT: dct:accessRights / dcat-us:accessRestriction; CDIF: schema:conditionsOfAccess; DDI-Codebook: stdyDscr/dataAccs/useStmt"@en .
+
+socrata:date_issued a skos:Concept ;
+    skos:altLabel "Date Made Public"@en,
+        "Issued"@en,
+        "Release Date"@en ;
+    skos:broader socrata:maintenance ;
+    skos:definition "Date of formal issuance or initial public release of the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "date_issued" ;
+    skos:prefLabel "Date Issued / Made Public"@en ;
+    skos:scopeNote "DCAT: dct:issued; CDIF: schema:datePublished; Croissant: date_published; DDI-Codebook: stdyDscr/citation/distStmt/distDate"@en .
+
+socrata:documentation_url a skos:Concept ;
+    skos:altLabel "Data Dictionary"@en,
+        "Described By"@en,
+        "References"@en ;
+    skos:broader socrata:identification ;
+    skos:definition "URL pointing to external technical documentation, data dictionary, or schema specification."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "documentation_url" ;
+    skos:prefLabel "Documentation URL"@en ;
+    skos:scopeNote "DCAT: foaf:page / dct:conformsTo; CDIF: schema:relatedLink; DDI-Codebook: docDscr"@en .
+
+socrata:license a skos:Concept ;
+    skos:altLabel "Data License"@en,
+        "Licence"@en ;
+    skos:broader socrata:rights_and_access ;
+    skos:definition "Legal document giving official permission to use, reuse, or redistribute the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "license" ;
+    skos:prefLabel "License"@en ;
+    skos:scopeNote "DCAT: dct:license; CDIF: schema:license; Croissant: license; DDI-Codebook: stdyDscr/dataAccs/useStmt/conditions"@en .
+
+socrata:publisher_unit a skos:Concept ;
+    skos:altLabel "Agency"@en,
+        "Department"@en,
+        "Publisher"@en,
+        "Publishing Department"@en ;
+    skos:broader socrata:provenance ;
+    skos:definition "The specific government agency, department, or organizational unit that publishes or maintains the dataset."@en ;
+    skos:inScheme socrata: ;
+    skos:notation "publisher_unit" ;
+    skos:prefLabel "Publisher Unit / Agency"@en ;
+    skos:scopeNote "DCAT: dct:publisher / dct:creator; CDIF: schema:creator / schema:contributor; Croissant: creator; DDI-Codebook: stdyDscr/citation/prodStmt/producer"@en .
+
+socrata-fld:attachments_and_access a skos:Concept ;
+    skos:inScheme socrata-fld: ;
+    skos:narrower socrata-fld:attachments ;
+    skos:notation "attachments_and_access" ;
+    skos:prefLabel "Attachments and Access Points"@en ;
+    skos:topConceptOf socrata-fld: .
+
+socrata-dt:media_and_document a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:document,
+        socrata-dt:photo ;
+    skos:notation "media_and_document" ;
+    skos:prefLabel "Media and Document Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-dt:temporal a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:calendar_date,
+        socrata-dt:date ;
+    skos:notation "temporal" ;
+    skos:prefLabel "Temporal Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-dt:textual a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:html,
+        socrata-dt:text ;
+    skos:notation "textual" ;
+    skos:prefLabel "Textual Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-fld:rights_and_governance a skos:Concept ;
+    skos:inScheme socrata-fld: ;
+    skos:narrower socrata-fld:grants,
+        socrata-fld:license ;
+    skos:notation "rights_and_governance" ;
+    skos:prefLabel "Rights and Governance"@en ;
+    skos:topConceptOf socrata-fld: .
+
+socrata:coverage a skos:Concept ;
+    skos:inScheme socrata: ;
+    skos:narrower socrata:geographic_unit,
+        socrata:spatial_coverage,
+        socrata:temporal_coverage ;
+    skos:notation "coverage" ;
+    skos:prefLabel "Spatial and Temporal Coverage"@en ;
+    skos:topConceptOf socrata: .
+
+socrata:maintenance a skos:Concept ;
+    skos:inScheme socrata: ;
+    skos:narrower socrata:data_change_frequency,
+        socrata:date_issued,
+        socrata:update_frequency ;
+    skos:notation "maintenance" ;
+    skos:prefLabel "Maintenance and Updates"@en ;
+    skos:topConceptOf socrata: .
+
+socrata:rights_and_access a skos:Concept ;
+    skos:inScheme socrata: ;
+    skos:narrower socrata:access_rights,
+        socrata:license,
+        socrata:rights_statement ;
+    skos:notation "rights_and_access" ;
+    skos:prefLabel "Rights and Access"@en ;
+    skos:topConceptOf socrata: .
+
+socrata-dt:boolean_type a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:boolean,
+        socrata-dt:checkbox,
+        socrata-dt:flag ;
+    skos:notation "boolean_type" ;
+    skos:prefLabel "Boolean Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-dt:contact_and_web a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:email,
+        socrata-dt:phone,
+        socrata-dt:url ;
+    skos:notation "contact_and_web" ;
+    skos:prefLabel "Contact and Web Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-fld:attribution a skos:Concept ;
+    skos:broader socrata-fld:attribution ;
+    skos:closeMatch socrata:publisher_unit ;
+    skos:definition "Name of the data owner or originating agency/author."@en ;
+    skos:inScheme socrata-fld: ;
+    skos:narrower socrata-fld:attribution,
+        socrata-fld:attributionLink ;
+    skos:notation "attribution" ;
+    skos:prefLabel "Attribution"@en,
+        "Attribution and Ownership"@en ;
+    skos:scopeNote "CDIF: schema:creator"@en ;
+    skos:topConceptOf socrata-fld: .
+
+socrata-fld:classification a skos:Concept ;
+    skos:inScheme socrata-fld: ;
+    skos:narrower socrata-fld:assetType,
+        socrata-fld:category,
+        socrata-fld:tags ;
+    skos:notation "classification" ;
+    skos:prefLabel "Classification and Discovery"@en ;
+    skos:topConceptOf socrata-fld: .
+
+socrata-dt:numeric a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:money,
+        socrata-dt:number,
+        socrata-dt:percent,
+        socrata-dt:stars ;
+    skos:notation "numeric" ;
+    skos:prefLabel "Numeric Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-fld:dates a skos:Concept ;
+    skos:inScheme socrata-fld: ;
+    skos:narrower socrata-fld:createdAt,
+        socrata-fld:publicationDate,
+        socrata-fld:rowsUpdatedAt,
+        socrata-fld:viewLastModified ;
+    skos:notation "dates" ;
+    skos:prefLabel "Temporal Timestamps"@en ;
+    skos:topConceptOf socrata-fld: .
+
+socrata-fld:identification a skos:Concept ;
+    skos:inScheme socrata-fld: ;
+    skos:narrower socrata-fld:description,
+        socrata-fld:id,
+        socrata-fld:name,
+        socrata-fld:rowIdentifierColumnId ;
+    skos:notation "identification" ;
+    skos:prefLabel "Identification and Description"@en ;
+    skos:topConceptOf socrata-fld: .
+
+socrata:provenance a skos:Concept ;
+    skos:inScheme socrata: ;
+    skos:narrower socrata:contact_email,
+        socrata:contact_name,
+        socrata:contact_phone,
+        socrata:methodology,
+        socrata:program_url,
+        socrata:publisher_unit ;
+    skos:notation "provenance" ;
+    skos:prefLabel "Provenance and Attribution"@en ;
+    skos:topConceptOf socrata: .
+
+socrata:identification a skos:Concept ;
+    skos:inScheme socrata: ;
+    skos:narrower socrata:alternate_identifier,
+        socrata:bureau_code,
+        socrata:collection,
+        socrata:documentation_url,
+        socrata:language,
+        socrata:notes,
+        socrata:program_code ;
+    skos:notation "identification" ;
+    skos:prefLabel "Identification and Documentation"@en ;
+    skos:topConceptOf socrata: .
+
+socrata-dt:geospatial a skos:Concept ;
+    skos:inScheme socrata-dt: ;
+    skos:narrower socrata-dt:line,
+        socrata-dt:location,
+        socrata-dt:multiline,
+        socrata-dt:multipoint,
+        socrata-dt:multipolygon,
+        socrata-dt:point,
+        socrata-dt:polygon ;
+    skos:notation "geospatial" ;
+    skos:prefLabel "Geospatial Types"@en ;
+    skos:topConceptOf socrata-dt: .
+
+socrata-at: a skos:ConceptScheme ;
+    dct:description "Controlled vocabulary of Socrata catalog assetType values."@en ;
+    dct:title "Socrata Portal Asset Types"@en ;
+    owl:versionInfo "0.1.0" ;
+    skos:hasTopConcept socrata-at:chart,
+        socrata-at:dataset,
+        socrata-at:file,
+        socrata-at:filter,
+        socrata-at:form,
+        socrata-at:href,
+        socrata-at:map,
+        socrata-at:story ;
+    skos:prefLabel "Socrata Portal Asset Types"@en .
+
+socrata-fld: a skos:ConceptScheme ;
+    dct:description "Standard metadata properties returned by the Socrata View API (/api/views/{id}.json) and Discovery API (/api/catalog/v1)."@en ;
+    dct:title "Socrata Native Metadata Fields"@en ;
+    owl:versionInfo "0.1.0" ;
+    skos:hasTopConcept socrata-fld:attachments_and_access,
+        socrata-fld:attribution,
+        socrata-fld:classification,
+        socrata-fld:dates,
+        socrata-fld:identification,
+        socrata-fld:rights_and_governance ;
+    skos:prefLabel "Socrata Native Metadata Fields"@en .
+
+socrata: a skos:ConceptScheme ;
+    dct:description "Top-level SKOS-style concept scheme for crosswalking portal-specific Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global metadata standards (W3C DCAT / DCAT-US, CDIF, ML Croissant, DDI-Codebook)."@en ;
+    dct:title "Socrata FAIR Metadata Concepts"@en ;
+    owl:versionInfo "0.1.0" ;
+    skos:hasTopConcept socrata:coverage,
+        socrata:identification,
+        socrata:maintenance,
+        socrata:provenance,
+        socrata:rights_and_access ;
+    skos:prefLabel "Socrata FAIR Metadata Concepts"@en .
+
+socrata-dt: a skos:ConceptScheme ;
+    dct:description "Controlled vocabulary of Socrata column data types (dataTypeName) and their XSD/FAIR mappings."@en ;
+    dct:title "Socrata Column Data Types"@en ;
+    owl:versionInfo "0.1.0" ;
+    skos:hasTopConcept socrata-dt:boolean_type,
+        socrata-dt:contact_and_web,
+        socrata-dt:geospatial,
+        socrata-dt:media_and_document,
+        socrata-dt:numeric,
+        socrata-dt:temporal,
+        socrata-dt:textual ;
+    skos:prefLabel "Socrata Column Data Types"@en .

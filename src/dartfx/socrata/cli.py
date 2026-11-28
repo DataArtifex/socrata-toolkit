@@ -19,6 +19,7 @@ from dartfx.socrata.custom_fields import (
     ServerCustomFieldsProfile,
     load_concept_scheme,
     load_server_profile,
+    render_concept_scheme_turtle,
     render_custom_fields_markdown,
     save_server_profile,
     scan_known_servers,
@@ -1276,23 +1277,42 @@ app.add_typer(custom_fields_app, name="custom-fields")
 
 @custom_fields_app.command(name="concepts")
 def list_custom_field_concepts(
-    format: Annotated[OutputFormat, typer.Option("--format", "-f", help="Output format")] = OutputFormat.TABLE,
+    format: Annotated[str, typer.Option("--format", "-f", help="Output format (table, json, markdown, ttl)")] = "table",
     json_output: Annotated[bool, typer.Option("--json", help="Output as JSON")] = False,
     markdown_output: Annotated[bool, typer.Option("--markdown", "--md", help="Output as Markdown")] = False,
+    ttl_output: Annotated[bool, typer.Option("--ttl", "--turtle", help="Output as SKOS Turtle (.ttl)")] = False,
     output: Annotated[str | None, typer.Option("--output", "-o", help="Write output to a file")] = None,
-    file: Annotated[Path | None, typer.Option("--file", help="Path to custom concepts.yaml")] = None,
+    file: Annotated[Path | None, typer.Option("--file", help="Path to custom_concepts.yaml")] = None,
 ) -> None:
-    """List the top-level SKOS ConceptScheme for Socrata custom fields."""
+    """List or export the top-level SKOS ConceptScheme for Socrata custom fields."""
     scheme = load_concept_scheme(file)
-    effective_format = OutputFormat.JSON if json_output else (OutputFormat.MARKDOWN if markdown_output else format)
+    fmt_lower = format.strip().lower()
+    if json_output:
+        effective = "json"
+    elif markdown_output:
+        effective = "markdown"
+    elif ttl_output or fmt_lower in ("ttl", "turtle"):
+        effective = "ttl"
+    elif fmt_lower in ("md", "markdown"):
+        effective = "markdown"
+    elif fmt_lower == "json":
+        effective = "json"
+    else:
+        effective = "table"
+
     ext = (
-        "json"
-        if effective_format == OutputFormat.JSON
-        else ("md" if effective_format in (OutputFormat.MARKDOWN, OutputFormat.MD) else "txt")
+        "ttl"
+        if effective == "ttl"
+        else ("json" if effective == "json" else ("md" if effective == "markdown" else "txt"))
     )
     out_path = _resolve_output_path(output, "custom-fields.concepts", ext)
 
-    if effective_format == OutputFormat.JSON:
+    if effective == "ttl":
+        ttl_str = render_concept_scheme_turtle(scheme)
+        _write_or_print(ttl_str, out_path, "SKOS Turtle saved to:")
+        return
+
+    if effective == "json":
         json_str = scheme.model_dump_json(indent=2)
         if out_path:
             _write_or_print(json_str, out_path, "Concepts saved to:")
@@ -1300,7 +1320,7 @@ def list_custom_field_concepts(
             console.print_json(json_str)
         return
 
-    if effective_format in (OutputFormat.MARKDOWN, OutputFormat.MD):
+    if effective == "markdown":
         md_lines = [
             f"# {scheme.concept_scheme.pref_label}",
             "",

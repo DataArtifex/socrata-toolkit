@@ -1,7 +1,7 @@
 hostname: datos.gov.co
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -52,7 +52,11 @@ custom_fields:
   - Risaralda
   - Antioquia
   - Cauca
-  mapping: null
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
 - id: informaci-n-de-la-entidad-divipola-municipio
   section: Información de la Entidad
   field: DIVIPOLA Municipio
@@ -94,7 +98,11 @@ custom_fields:
   - Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, Bogotá D.C.
   - Ministerio de Minas y Energía - MinEnergía, Bogotá D.C.
   - Procuraduría General de la Nación - PGN, Bogotá D.C.
-  mapping: null
+  mapping:
+    concept: publisher_unit
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
 - id: informaci-n-de-la-entidad-orden
   section: Información de la Entidad
   field: Orden

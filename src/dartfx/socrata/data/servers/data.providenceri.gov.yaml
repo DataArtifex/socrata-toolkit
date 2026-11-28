@@ -1,7 +1,7 @@
 hostname: data.providenceri.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -26,7 +26,11 @@ custom_fields:
   - City of Providence Finance Department
   - Retirement
   - Tax Assessor
-  mapping: null
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: data-management-update-frequency
   section: Data Management
   field: Update Frequency

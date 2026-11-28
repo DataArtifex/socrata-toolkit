@@ -1,7 +1,7 @@
 hostname: data.transportation.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -154,7 +154,11 @@ custom_fields:
   coverage_pct: 22.0
   sample_values:
   - Public
-  mapping: null
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: common-core-3-geographic-name
   section: Common Core 3
   field: Geographic Name
@@ -167,7 +171,11 @@ custom_fields:
   - Maryland highway network
   - United States
   - United States, Puerto Rico
-  mapping: null
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: common-core-3-public-access-level
   section: Common Core 3
   field: Public Access Level
@@ -346,7 +354,11 @@ custom_fields:
   coverage_pct: 3.0
   sample_values:
   - 202-366-DATA(3282)
-  mapping: null
+  mapping:
+    concept: contact_phone
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: common-core-extensions-collectioninstrument
   section: Common Core Extensions
   field: collectionInstrument

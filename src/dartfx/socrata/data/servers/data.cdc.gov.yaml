@@ -1,7 +1,7 @@
 hostname: data.cdc.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -221,7 +221,11 @@ custom_fields:
   - RESP-NET Sites
   - RSV-NET Sites
   - COVID-NET Sites
-  mapping: null
+  mapping:
+    concept: spatial_coverage
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: common-core-publisher
   section: Common Core
   field: Publisher
@@ -355,7 +359,11 @@ custom_fields:
   - https://data.cdc.gov/dataset/DQS-Health-United-States-Dataset-Footnote-Lookup/9xt5-u42s
   - 'Note: Because IIS data are intended to capture all vaccinations administered
     within a jurisdiction rather than a sample,'
-  mapping: null
+  mapping:
+    concept: notes
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
 - id: common-core-3-restriction-status
   section: Common Core 3
   field: Restriction Status
@@ -366,7 +374,11 @@ custom_fields:
   sample_values:
   - public
   - Public
-  mapping: null
+  mapping:
+    concept: access_rights
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: common-core-3-update-frequency
   section: Common Core 3
   field: Update Frequency
@@ -573,7 +585,11 @@ custom_fields:
   - Completed
   - In-Progress
   - Archived
-  mapping: null
+  mapping:
+    concept: access_rights
+    relation: closeMatch
+    confidence: high
+    source: heuristic
 - id: common-core-collection
   section: Common Core
   field: Collection
@@ -640,7 +656,11 @@ custom_fields:
   sample_values:
   - Number of deaths reported in this table are the total number of deaths received
     and coded as of the date of analysis, an
-  mapping: null
+  mapping:
+    concept: notes
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
 - id: common-core-isqualitydata
   section: Common Core
   field: IsQualityData

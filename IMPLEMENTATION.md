@@ -84,3 +84,16 @@ Commands supporting tabular data provide structured output across 4 formats:
    - Translates column summary statistics (`sumStat` count, min, max, cardinality, valid, invalid) and code frequencies (`catgry`).
 5. **Code Generation (`templates/`)**:
    - Jinja2 templates render client code using official libraries (`sodapy`, `RSocrata`, `soda-ruby`, etc.).
+
+## Custom Fields & SKOS FAIR Concept Crosswalk (`custom_fields.py`)
+
+Socrata portals store domain-specific metadata in `metadata.custom_fields` (and flattened `classification.domain_metadata` in `/api/catalog/v1`). To document these across portals without bloating `data/servers.yaml`, `dartfx-socrata` uses a two-layer SKOS-inspired architecture:
+
+1. **Top-Level SKOS ConceptScheme (`data/custom_concepts.yaml`)**:
+   - Defines canonical FAIR metadata concepts (`license`, `access_rights`, `rights_statement`, `update_frequency`, `contact_name`, `contact_email`, `contact_phone`, `publisher_unit`, `temporal_coverage`, `spatial_coverage`, `geographic_unit`, `date_issued`, `language`, `program_url`, `documentation_url`, `methodology`, `alternate_identifier`, `collection`, etc.), each with `standard_mappings` (`dcat`, `cdif`, `croissant`, `ddi`) and `match_patterns`.
+2. **Per-Server Profiles (`data/servers/<hostname>.yaml`)**:
+   - Generated via `socrata custom-fields scan` (Catalog API sampling + greedy View API resolution) and summarized in `data/custom_fields.md`.
+   - Loaded lazily by `SocrataServer.custom_fields_profile` and inspected via `socrata custom-fields concepts|show|scan`.
+3. **FAIR Resolution & Exporter Integration**:
+   - `SocrataDataset.get_fair_metadata()` / `resolve_custom_fields()` resolves dataset `custom_fields` via the server profile and normalizes dates (`YYYY-MM-DD`), accrual frequencies (Dublin Core `cld/freq` URIs), and licenses.
+   - Wired as fallbacks/enrichments into `CdifGenerator`, `DcatGenerator`, `SocrataDataset.get_croissant()`, and `SocrataDataset.get_ddi_codebook()`.

@@ -1,7 +1,7 @@
 hostname: data.novascotia.ca
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global

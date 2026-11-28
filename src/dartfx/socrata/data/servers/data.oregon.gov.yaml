@@ -1,7 +1,7 @@
 hostname: data.oregon.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -118,7 +118,11 @@ custom_fields:
     https://www.oregon.gov/oha/PH/DiseasesCon'
   - Missing records for a given quarter may indicate that an agreement was not yet
     in effect, ended, was renewed under a new
-  mapping: null
+  mapping:
+    concept: notes
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-information-geographic-coverage
   section: Dataset Information
   field: Geographic Coverage

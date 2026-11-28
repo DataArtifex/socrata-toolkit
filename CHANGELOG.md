@@ -5,16 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.0] - 2026-11-28
 
 ### Added
+- SKOS-based FAIR ConceptScheme (`data/custom_concepts.yaml`) and additional Socrata vocabularies (`data/vocabularies.yaml`: column data types, asset types, native metadata fields) under `https://w3id.org/hvdnet/socrata/`, plus Skosmos-ready combined Turtle bundle (`data/socrata.ttl` via `render_concept_scheme_turtle()` / `socrata custom-fields concepts --ttl`).
+- Extended per-server custom-field profiles (`data/servers/<hostname>.yaml`) scanned across all 62 known Socrata portals and summarized in `data/custom_fields.md` (`551` discovered custom fields, `370` mapped).
+- `custom_fields.py` module with two-stage portal scanner (`scan_server_custom_fields()`, `scan_known_servers()`), offline profile remapper (`remap_saved_profiles()`), value normalizers (`normalize_iso_date()`, `normalize_frequency()`, `normalize_license_uri()`), and `resolve_custom_fields()`.
+- `SocrataDataset.custom_fields`, `SocrataDataset.get_custom_field()`, `SocrataDataset.get_fair_metadata()`, and `SocrataServer.custom_fields_profile`.
+- CLI `socrata custom-fields` subcommands (`concepts`, `show`, `scan`) and custom-field summary counts in `socrata info`.
 - Graceful handling of non-tabular Socrata assets (`file`, `href`) across `SocrataDataset` (`require_tabular()` guards on `get_croissant()`, `get_ddi_codebook()`, `get_code()`, and `CdifGenerator.build_data_description()`, plus clean `get_markdown()`), `DcatGenerator` (file/href `dcat:Distribution`s without SODA `DataService`), and CLI (`dataset`, `variables`, `code`).
 - Support for non-tabular Socrata assets (`file` and `href`) in `SocrataDataset` and `CdifGenerator.build_discovery()`, mapping `blobFilename`/`blobMimeType`/`blobFileSize` and `metadata.additionalAccessPoints` to `schema:DataDownload` distributions.
 - Mapping of `metadata.custom_fields` (update frequency to `dcterms:accrualPeriodicity`, ISO 8601 temporal applicability to `schema:temporalCoverage`, contact name/email to `schema:contactPoint`, publisher/agency to `schema:publisher`, and unmapped fields to `schema:additionalProperty`) and `metadata.attachments` to `schema:relatedLink`.
 - `SocrataDataset.soda_csv_url` for SoQL CSV queries (used by `get_croissant()`).
-- Graceful non-tabular asset (`file`, `href`) handling across `SocrataDataset.require_tabular()`, `get_croissant()`, `get_ddi_codebook()`, `get_code()`, `get_markdown()`, `DcatGenerator`, and CLI (`dataset`, `variables`, `metadata`, `code`).
 
 ### Changed
+- Wired `SocrataDataset.get_fair_metadata()` / `resolve_custom_fields()` into `CdifGenerator`, `DcatGenerator`, `SocrataDataset.get_croissant()`, and `SocrataDataset.get_ddi_codebook()` for unified FAIR crosswalk enrichment.
 - Updated `SocrataDataset.csv_download_url` to `/api/views/{id}/rows.csv?accessType=DOWNLOAD` for full-dataset exports and aligned CDIF variable `schema:name` to the display label (`var.label`) with `fieldName` in `schema:alternateName`.
 - Aligned CDIF conformance declarations to CDIF 2.0 (`https://w3id.org/cdif/core/2.0` + `discovery/2.0` or `data_description/2.0`).
 - Emitted `CdifInstanceVariable` (`["schema:PropertyValue", "cdi:InstanceVariable"]`) with `cdif:physicalDataType` (including `geosparql:wktLiteral` for geometry columns) in both Discovery and Data Description profiles, removing Socrata datatypes from `schema:propertyID`.

@@ -1,7 +1,7 @@
 hostname: data.texas.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -90,7 +90,11 @@ custom_fields:
     on September 1 and end on August 31.
   - Data ranges from January 1, 2000 to present.
   - 'Updated: Monday-Friday, excluding holidays, after 4pm Central'
-  mapping: null
+  mapping:
+    concept: notes
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: microsite-microsite
   section: Microsite
   field: Microsite

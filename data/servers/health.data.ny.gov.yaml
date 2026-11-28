@@ -1,7 +1,7 @@
 hostname: health.data.ny.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -40,7 +40,11 @@ custom_fields:
   - Quarterly
   - Monthly
   - As Needed
-  mapping: null
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-coverage
   section: Dataset Summary
   field: Coverage
@@ -114,7 +118,11 @@ custom_fields:
     neglect, and mistreatment in some ad
   - Available bed and census information in adult care facilities is self-reported
     and is not audited by the Department of H
-  mapping: null
+  mapping:
+    concept: notes
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-office-division
   section: Dataset Summary
   field: Office/Division
@@ -184,7 +192,11 @@ custom_fields:
   - Division of Planning and Licensure
   - Division of Adult Care Facility/Assisted Living Surveillance
   - Evaluation, Research and Surveillance Unit
-  mapping: null
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also     '
@@ -198,7 +210,11 @@ custom_fields:
   - https://www.justicecenter.ny.gov/
   - http://www.health.ny.gov/facilities/adult_care/
   - https://coronavirus.health.ny.gov/home
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-program-owner
   section: Dataset Summary
   field: Program Owner
@@ -239,7 +255,11 @@ custom_fields:
   - https://www.health.ny.gov/health_care/managed_care/
   - https://dev.socrata.com/docs/formats/csv.html
   - http://www.health.ny.gov/environmental/indoors/food_safety
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-organization
   section: Dataset Summary
   field: Organization
@@ -285,7 +305,11 @@ custom_fields:
   - Monthly
   - Annual
   - Annually beginning 2022 (semi-annually prior)
-  mapping: null
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: local-data-municipality-filter
   section: Local Data
   field: Municipality Filter
@@ -341,7 +365,11 @@ custom_fields:
   coverage_pct: 2.0
   sample_values:
   - nhinfo@health.ny.gov
-  mapping: null
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also '
@@ -351,7 +379,11 @@ custom_fields:
   coverage_pct: 0.0
   sample_values:
   - http://www.nysacho.org/i4a/member_directory/feSearchForm.cfm?directory_id=2&pageid=3289&showTitle=1
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also  '
@@ -361,7 +393,11 @@ custom_fields:
   coverage_pct: 0.0
   sample_values:
   - http://www.health.ny.gov/environmental/indoors/food_safety
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also   '
@@ -371,7 +407,11 @@ custom_fields:
   coverage_pct: 0.0
   sample_values:
   - http://www.albanycounty.com/restaurantinspections
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also    '
@@ -381,7 +421,11 @@ custom_fields:
   coverage_pct: 0.0
   sample_values:
   - http://www.rocklandrestaurantcheck.com
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also      '
@@ -391,7 +435,11 @@ custom_fields:
   coverage_pct: 0.0
   sample_values:
   - https://opendata.suffolkcountyny.gov/search?collection=Dataset&layout=grid&tags=restaurant
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also       '
@@ -401,4 +449,8 @@ custom_fields:
   coverage_pct: 0.0
   sample_values:
   - http://www.healthspace.com/erieny
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic

@@ -1,7 +1,7 @@
 hostname: data.wa.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -41,7 +41,11 @@ custom_fields:
   - Daily
   - Every 3 hours
   - Nightly
-  mapping: null
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: notes-1
   section: Notes
   field: '1.'

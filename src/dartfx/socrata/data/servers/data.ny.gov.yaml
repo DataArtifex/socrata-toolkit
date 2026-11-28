@@ -1,7 +1,7 @@
 hostname: data.ny.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -127,7 +127,11 @@ custom_fields:
   - Dos.sm.lcns.inetLCNS@dos.ny.gov
   - opendata@mtahq.org
   - dos.dl.ITServices.CorpUCC@dos.ny.gov
-  mapping: null
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-coverage
   section: Dataset Summary
   field: Coverage
@@ -159,7 +163,11 @@ custom_fields:
   - New York State (NYS) Department of State (DOS)
   - Metropolitan Transportation Authority
   - Department of State, Division of Corporations
-  mapping: null
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-granularity
   section: Dataset Summary
   field: Granularity
@@ -208,7 +216,11 @@ custom_fields:
   - Monthly
   - Weekly
   - Semi-annually
-  mapping: null
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-time-period
   section: Dataset Summary
   field: Time Period
@@ -242,7 +254,11 @@ custom_fields:
   - https://metrics.mta.info/
   - https://dol.ny.gov/
   - http://www.gaming.ny.gov/
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: disclaimers-limitations
   section: Disclaimers
   field: Limitations
@@ -347,7 +363,11 @@ custom_fields:
   - http://appext20.dos.ny.gov/lcns_public/chk_load
   - https://www.dec.ny.gov/fs/data/spills.zip
   - https://www.dec.ny.gov/fs/data/bulkstorage.zip
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: notes-notes
   section: Notes
   field: Notes
@@ -365,7 +385,11 @@ custom_fields:
   - This data does not include information on inactive corporations.
   - The information contained on these pages is believed to be accurate. In the event
     of a discrepancy between the informati
-  mapping: null
+  mapping:
+    concept: notes
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: disclaimers-disclaimer
   section: Disclaimers
   field: Disclaimer
@@ -393,7 +417,11 @@ custom_fields:
   coverage_pct: 1.0
   sample_values:
   - Semi-annually (filing periods of 1/1-6/30 and 7/1-12/31 of each year)
-  mapping: null
+  mapping:
+    concept: update_frequency
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: dataset-summary-units
   section: Dataset Summary
   field: Units
@@ -415,7 +443,11 @@ custom_fields:
   - http://www.dos.ny.gov/licensing/re_broker/re_broker.html
   - http://appext20.dos.ny.gov/lcns_public/chk_load
   - http://nylottery.ny.gov/wps/portal/Home/Lottery/home/your+lottery/drawing+results/drawingresults_numbers
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: additional-resources-see-also
   section: Additional Resources
   field: 'See Also  '
@@ -426,4 +458,8 @@ custom_fields:
   sample_values:
   - http://www.dos.ny.gov/licensing/re_salesperson/re_salesperson.html
   - http://nylottery.ny.gov/wps/portal/Home/Lottery/home/your+lottery/drawing+results/drawingresults_win4
-  mapping: null
+  mapping:
+    concept: documentation_url
+    relation: exactMatch
+    confidence: high
+    source: heuristic

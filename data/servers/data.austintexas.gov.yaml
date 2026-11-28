@@ -1,7 +1,7 @@
 hostname: data.austintexas.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -146,4 +146,8 @@ custom_fields:
   - Updates will end after 90 days from end of the program year.
   - Daily updates will end 90 days after the close of the program year, after which
     this dataset will remain published but w
-  mapping: null
+  mapping:
+    concept: notes
+    relation: exactMatch
+    confidence: high
+    source: heuristic

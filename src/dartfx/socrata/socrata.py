@@ -482,6 +482,16 @@ class SocrataDataset(BaseModel):
             return None
         return sec.get(field)
 
+    def get_fair_metadata(self) -> dict[str, list[Any]]:
+        """Resolve ``metadata.custom_fields`` into FAIR concepts using the server profile."""
+        from .custom_fields import resolve_custom_fields
+
+        resolved, _unmapped = resolve_custom_fields(
+            self.custom_fields,
+            profile=self.server.custom_fields_profile,
+        )
+        return dict(resolved)
+
     @property
     def landing_page(self) -> str:
         # category = self._data.get("category").replace(" ", "-")
@@ -701,6 +711,18 @@ class SocrataDataset(BaseModel):
         ]
         rows_updated_at = self.rows_updated_at
         publication_date = self.publication_date
+        fair_meta = self.get_fair_metadata()
+        if publication_date is None and fair_meta.get("date_issued") and fair_meta["date_issued"][0].normalized_value:
+            try:
+                publication_date = datetime.fromisoformat(fair_meta["date_issued"][0].normalized_value)
+            except ValueError:
+                publication_date = None
+        croissant_license: list[Any] | None = None
+        if self.license != "Unknown":
+            croissant_license = [self.license]
+        elif fair_meta.get("license"):
+            lic_item = fair_meta["license"][0]
+            croissant_license = [lic_item.normalized_value or lic_item.value]
         metadata_version = int(rows_updated_at.timestamp()) if rows_updated_at else int(datetime.now().timestamp())
         # distribution
         content_url = self.soda_csv_url
@@ -722,7 +744,7 @@ class SocrataDataset(BaseModel):
             cite_as=f"{self.name}, {self.server.name}, {self.landing_page}",
             date_modified=rows_updated_at,
             date_published=publication_date,
-            license=[self.license] if self.license else None,
+            license=croissant_license,
             publisher=publishers,
             version=str(metadata_version),
             distribution=distribution,
@@ -819,6 +841,7 @@ class SocrataDataset(BaseModel):
         xml += "</citation>"
         xml += "</docDscr>"
         # stdyDscr
+        fair_meta = self.get_fair_metadata()
         xml += "<stdyDscr>"
         xml += "<citation>"
         xml += "<titlStmt>"
@@ -826,13 +849,45 @@ class SocrataDataset(BaseModel):
         xml += f'<IDNo agency="socrata.com">{self.server.host}-{self.id}</IDNo>'
         xml += "</titlStmt>"
         xml += "<prodStmt>"
+        if fair_meta.get("publisher_unit"):
+            xml += f"<producer>{escape(fair_meta['publisher_unit'][0].value)}</producer>"
         xml += "<software>Socrata</software>"
         xml += "</prodStmt>"
+        if fair_meta.get("date_issued"):
+            date_val = fair_meta["date_issued"][0].normalized_value or fair_meta["date_issued"][0].value
+            xml += "<distStmt>"
+            xml += f'<distDate date="{escape(date_val)}">{escape(date_val)}</distDate>'
+            xml += "</distStmt>"
         xml += "</citation>"
-        if self.description:
+        has_sum_dscr = any(fair_meta.get(k) for k in ("temporal_coverage", "spatial_coverage", "geographic_unit"))
+        if self.description or has_sum_dscr:
             xml += "<stdyInfo>"
-            xml += f"<abstract><![CDATA[{escape(self.description)}]]></abstract>"
+            if self.description:
+                xml += f"<abstract><![CDATA[{escape(self.description)}]]></abstract>"
+            if has_sum_dscr:
+                xml += "<sumDscr>"
+                for item in fair_meta.get("temporal_coverage", []):
+                    xml += f"<timePrd>{escape(item.value)}</timePrd>"
+                for item in fair_meta.get("spatial_coverage", []):
+                    xml += f"<geogCover>{escape(item.value)}</geogCover>"
+                for item in fair_meta.get("geographic_unit", []):
+                    xml += f"<geogUnit>{escape(item.value)}</geogUnit>"
+                xml += "</sumDscr>"
             xml += "</stdyInfo>"
+        if freq_list := (fair_meta.get("update_frequency") or fair_meta.get("data_change_frequency")):
+            freq_item = freq_list[0]
+            xml += "<method><dataColl>"
+            xml += f"<frequenc>{escape(freq_item.value)}</frequenc>"
+            xml += "</dataColl></method>"
+        if any(fair_meta.get(k) for k in ("license", "access_rights", "rights_statement")):
+            xml += "<dataAccs><useStmt>"
+            for item in fair_meta.get("license", []):
+                xml += f"<conditions>{escape(item.value)}</conditions>"
+            for item in fair_meta.get("access_rights", []):
+                xml += f"<conditions>{escape(item.value)}</conditions>"
+            for item in fair_meta.get("rights_statement", []):
+                xml += f"<disclaimer>{escape(item.value)}</disclaimer>"
+            xml += "</useStmt></dataAccs>"
         xml += "</stdyDscr>"
         # fileDscr
         xml += '<fileDscr ID="F1">'

@@ -181,6 +181,30 @@ class DcatGenerator:
                 for spatial in socrata_ds.server.spatial:
                     dataset.spatial.append(spatial)
 
+            # Enrich from resolved FAIR custom fields
+            fair_meta = socrata_ds.get_fair_metadata()
+            if not (socrata_ds.license_id or socrata_ds.license_name or socrata_ds.license_link) and fair_meta.get(
+                "license"
+            ):
+                lic_item = fair_meta["license"][0]
+                dataset.add_license(lic_item.normalized_value or lic_item.value)
+            if fair_meta.get("publisher_unit"):
+                pub_unit = fair_meta["publisher_unit"][0].value
+                if pub_unit not in dataset.publisher:
+                    dataset.add_publisher(pub_unit)
+            if fair_meta.get("spatial_coverage"):
+                for sp in fair_meta["spatial_coverage"]:
+                    if sp.value not in dataset.spatial:
+                        dataset.spatial.append(sp.value)
+            if freq_list := (fair_meta.get("update_frequency") or fair_meta.get("data_change_frequency")):
+                freq_item = freq_list[0]
+                freq_val = freq_item.normalized_value or freq_item.value
+                dataset.add_accrual_periodicity(URIRef(freq_val) if freq_val.startswith("http") else freq_val)
+            if fair_meta.get("language"):
+                dataset.add_language(fair_meta["language"][0].value)
+            if fair_meta.get("date_issued") and fair_meta["date_issued"][0].normalized_value:
+                dataset.add_release_date(fair_meta["date_issued"][0].normalized_value)
+
             # DCAT-US 3.0 accessRestriction from Socrata grants
             if active_profile == DcatProfile.US:
                 grants = socrata_ds.data.get("grants")

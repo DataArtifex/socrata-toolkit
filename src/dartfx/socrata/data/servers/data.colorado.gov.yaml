@@ -1,7 +1,7 @@
 hostname: data.colorado.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -398,7 +398,11 @@ custom_fields:
   - https://cdor.colorado.gov/data-and-reports/liquor-data
   - http://www.afdc.energy.gov/fuels/data_methods_stations.html
   - https://ccdgishub.maps.arcgis.com/sharing/rest/content/items/827277791994450f847e782b639c2244/info/metadata/metadata.xml
-  mapping: null
+  mapping:
+    concept: notes
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: data-description-date-of-initial-dataset-creation
   section: Data Description
   field: Date of Initial Dataset Creation
@@ -530,7 +534,11 @@ custom_fields:
   - Chris Kadel, 970-244-1760
   - User Services National Snow and Ice Data Center - CIRES, 449 UCB, University of
     Colorado Boulder, CO 80309-0449 - 303-49
-  mapping: null
+  mapping:
+    concept: contact_phone
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
 - id: additional-dataset-documentation-technical-documentation
   section: Additional Dataset Documentation
   field: Technical Documentation

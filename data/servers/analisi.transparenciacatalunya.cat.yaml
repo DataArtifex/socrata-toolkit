@@ -1,7 +1,7 @@
 hostname: analisi.transparenciacatalunya.cat
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -122,7 +122,11 @@ custom_fields:
   - Presidència
   - Empresa i Treball
   - Interior i Seguretat Pública
-  mapping: null
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: mbit-geogr-fic-informaci-geogr-fica
   section: Àmbit geogràfic
   field: Informació geogràfica
@@ -162,7 +166,11 @@ custom_fields:
   - Comissió de Garantia del Dret d’Accés a la Informació Pública
   - Consorci AOC
   - IDESCAT
-  mapping: null
+  mapping:
+    concept: publisher_unit
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: enlla-os-relacionats-nom
   section: Enllaços relacionats
   field: Nom

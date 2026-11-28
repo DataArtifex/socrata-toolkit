@@ -13,6 +13,8 @@ from typing import Any
 import requests
 import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, Field
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 
 class SkosMappingRelation(StrEnum):
@@ -152,25 +154,25 @@ def load_concept_scheme(path: str | Path | None = None) -> ConceptScheme:
 
     # 3. Package resources
     try:
-        pkg_yaml = importlib.resources.files("dartfx.socrata").joinpath("data", "concepts.yaml")
+        pkg_yaml = importlib.resources.files("dartfx.socrata").joinpath("data", "custom_concepts.yaml")
         if pkg_yaml.is_file():
             data = yaml.safe_load(pkg_yaml.read_text(encoding="utf-8"))
             return ConceptScheme.model_validate(data)
     except Exception as e:
-        logging.debug(f"Failed loading packaged concepts.yaml: {e}")
+        logging.debug(f"Failed loading packaged custom_concepts.yaml: {e}")
 
     # 4. Source repository root
-    repo_file = Path(__file__).resolve().parents[3].joinpath("data", "concepts.yaml")
+    repo_file = Path(__file__).resolve().parents[3].joinpath("data", "custom_concepts.yaml")
     if repo_file.is_file():
         return ConceptScheme.model_validate(_load_yaml_file(repo_file))
 
     # 5. Current working directory
-    for rel in [("data", "concepts.yaml"), ("concepts.yaml",)]:
+    for rel in [("data", "custom_concepts.yaml"), ("custom_concepts.yaml",)]:
         cwd_file = Path.cwd().joinpath(*rel)
         if cwd_file.is_file():
             return ConceptScheme.model_validate(_load_yaml_file(cwd_file))
 
-    raise FileNotFoundError("Could not locate concepts.yaml in package data, repository data/, or cwd.")
+    raise FileNotFoundError("Could not locate custom_concepts.yaml in package data, repository data/, or cwd.")
 
 
 def load_server_profile(hostname: str, profiles_dir: str | Path | None = None) -> ServerCustomFieldsProfile | None:
@@ -589,3 +591,356 @@ def render_custom_fields_markdown(profiles: list[ServerCustomFieldsProfile], sch
 
     lines.append("")
     return "\n".join(lines)
+
+
+class ResolvedFairField(BaseModel):
+    """A resolved dataset custom-field value mapped to a FAIR concept."""
+
+    concept: str
+    value: str
+    normalized_value: str | None = Field(default=None)
+    source_section: str
+    source_field: str
+    relation: SkosMappingRelation = Field(default=SkosMappingRelation.CLOSE_MATCH)
+    mapping_source: str = Field(default="heuristic")
+
+
+_ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$")
+_US_DATE_RE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
+
+
+def normalize_iso_date(value: str) -> str | None:
+    """Normalize common date strings (ISO-8601, MM/DD/YYYY) to ``YYYY-MM-DD``."""
+    text = value.strip()
+    if not text:
+        return None
+    m_iso = _ISO_DATE_RE.match(text)
+    if m_iso:
+        return m_iso.group(1)
+    m_us = _US_DATE_RE.match(text)
+    if m_us:
+        month, day, year = int(m_us.group(1)), int(m_us.group(2)), int(m_us.group(3))
+        if 1 <= month <= 12 and 1 <= day <= 31:
+            return f"{year:04d}-{month:02d}-{day:02d}"
+    return None
+
+
+_FREQ_URIS: dict[str, str] = {
+    "continuous": "http://purl.org/cld/freq/continuous",
+    "continuously": "http://purl.org/cld/freq/continuous",
+    "hourly": "http://purl.org/cld/freq/continuous",
+    "multiple times per hour": "http://purl.org/cld/freq/continuous",
+    "daily": "http://purl.org/cld/freq/daily",
+    "r/p1d": "http://purl.org/cld/freq/daily",
+    "weekly": "http://purl.org/cld/freq/weekly",
+    "r/p1w": "http://purl.org/cld/freq/weekly",
+    "biweekly": "http://purl.org/cld/freq/biweekly",
+    "semimonthly": "http://purl.org/cld/freq/semimonthly",
+    "monthly": "http://purl.org/cld/freq/monthly",
+    "r/p1m": "http://purl.org/cld/freq/monthly",
+    "bimonthly": "http://purl.org/cld/freq/bimonthly",
+    "quarterly": "http://purl.org/cld/freq/quarterly",
+    "r/p3m": "http://purl.org/cld/freq/quarterly",
+    "semiannual": "http://purl.org/cld/freq/semiannual",
+    "semi-annual": "http://purl.org/cld/freq/semiannual",
+    "biannual": "http://purl.org/cld/freq/semiannual",
+    "annual": "http://purl.org/cld/freq/annual",
+    "annually": "http://purl.org/cld/freq/annual",
+    "yearly": "http://purl.org/cld/freq/annual",
+    "r/p1y": "http://purl.org/cld/freq/annual",
+    "as needed": "http://purl.org/cld/freq/irregular",
+    "irregular": "http://purl.org/cld/freq/irregular",
+    "ad hoc": "http://purl.org/cld/freq/irregular",
+    "historical": "http://purl.org/cld/freq/completelyIrregular",
+    "historical data": "http://purl.org/cld/freq/completelyIrregular",
+    "static": "http://purl.org/cld/freq/completelyIrregular",
+    "never": "http://purl.org/cld/freq/completelyIrregular",
+}
+
+
+def normalize_frequency(value: str) -> str | None:
+    """Map common update/accrual frequency strings to Dublin Core frequency URIs."""
+    text = re.sub(r"\s+", " ", value.strip().lower())
+    if not text:
+        return None
+    if text in _FREQ_URIS:
+        return _FREQ_URIS[text]
+    if text.startswith("http://") or text.startswith("https://"):
+        return value.strip()
+    return None
+
+
+_LICENSE_URIS: dict[str, str] = {
+    "public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "us government work": "https://www.usa.gov/government-works",
+    "cc0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "cc0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "cc-by": "https://creativecommons.org/licenses/by/4.0/",
+    "cc by": "https://creativecommons.org/licenses/by/4.0/",
+    "cc-by-4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "cc by 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "mit": "https://opensource.org/licenses/MIT",
+}
+
+
+def normalize_license_uri(value: str) -> str | None:
+    """Normalize a license string or URL to a canonical URI when known."""
+    text = value.strip()
+    if not text:
+        return None
+    if text.startswith("http://") or text.startswith("https://"):
+        return text
+    key = re.sub(r"\s+", " ", text.lower())
+    return _LICENSE_URIS.get(key)
+
+
+def _normalize_concept_value(concept_id: str, value: str) -> str | None:
+    if concept_id == "date_issued":
+        return normalize_iso_date(value)
+    if concept_id in ("update_frequency", "data_change_frequency"):
+        return normalize_frequency(value)
+    if concept_id == "license":
+        return normalize_license_uri(value)
+    return None
+
+
+def resolve_custom_fields(
+    custom_fields: dict[str, dict[str, Any]],
+    profile: ServerCustomFieldsProfile | None = None,
+    scheme: ConceptScheme | None = None,
+) -> tuple[dict[str, list[ResolvedFairField]], list[tuple[str, str, str]]]:
+    """Resolve ``metadata.custom_fields`` into FAIR concepts plus unmapped triples.
+
+    Uses explicit/profiled mappings from ``profile`` first, falling back to
+    ``suggest_concept_mapping`` against ``scheme``.
+    """
+    if not custom_fields:
+        return {}, []
+
+    active_scheme = scheme or load_concept_scheme()
+    profile_lookup: dict[tuple[str, str], ConceptMapping] = {}
+    if profile is not None:
+        for spec in profile.custom_fields:
+            if spec.mapping is not None:
+                profile_lookup[(spec.section.strip().lower(), spec.field.strip().lower())] = spec.mapping
+
+    resolved: dict[str, list[ResolvedFairField]] = {}
+    unmapped: list[tuple[str, str, str]] = []
+
+    for section, fields in custom_fields.items():
+        if not isinstance(fields, dict):
+            continue
+        sec_str = str(section)
+        for field_name, raw_val in fields.items():
+            if raw_val is None:
+                continue
+            val_str = str(raw_val).strip()
+            if not val_str:
+                continue
+            fld_str = str(field_name)
+            mapping = profile_lookup.get((sec_str.strip().lower(), fld_str.strip().lower()))
+            if mapping is None:
+                mapping = suggest_concept_mapping(sec_str, fld_str, active_scheme)
+            if mapping is None:
+                unmapped.append((sec_str, fld_str, val_str))
+                continue
+
+            resolved.setdefault(mapping.concept, []).append(
+                ResolvedFairField(
+                    concept=mapping.concept,
+                    value=val_str,
+                    normalized_value=_normalize_concept_value(mapping.concept, val_str),
+                    source_section=sec_str,
+                    source_field=fld_str,
+                    relation=mapping.relation,
+                    mapping_source=mapping.source,
+                )
+            )
+
+    return resolved, unmapped
+
+
+def remap_saved_profiles(
+    profiles_dir: str | Path,
+    scheme: ConceptScheme | None = None,
+    mirror_dir: str | Path | None = None,
+    markdown_path: str | Path | None = None,
+) -> list[ServerCustomFieldsProfile]:
+    """Re-run heuristic mapping on saved server YAML profiles without network calls."""
+    active_scheme = scheme or load_concept_scheme()
+    in_dir = Path(profiles_dir)
+    profiles: list[ServerCustomFieldsProfile] = []
+
+    for yaml_path in sorted(in_dir.glob("*.yaml")):
+        profile = ServerCustomFieldsProfile.model_validate(_load_yaml_file(yaml_path))
+        profile.concept_scheme = active_scheme.concept_scheme
+        for spec in profile.custom_fields:
+            if spec.mapping is not None and spec.mapping.source == "curated":
+                continue
+            spec.mapping = suggest_concept_mapping(spec.section, spec.field, active_scheme)
+        save_server_profile(profile, in_dir)
+        if mirror_dir is not None:
+            save_server_profile(profile, mirror_dir)
+        profiles.append(profile)
+
+    if markdown_path is not None:
+        md_path = Path(markdown_path)
+        md_path.parent.mkdir(parents=True, exist_ok=True)
+        md_path.write_text(render_custom_fields_markdown(profiles, active_scheme), encoding="utf-8")
+
+    return profiles
+
+
+_BROADER_LABELS: dict[str, str] = {
+    "rights_and_access": "Rights and Access",
+    "maintenance": "Maintenance and Updates",
+    "provenance": "Provenance and Attribution",
+    "identification": "Identification and Documentation",
+    "coverage": "Spatial and Temporal Coverage",
+}
+
+
+def _load_extra_vocabularies(path: str | Path | None = None) -> list[dict[str, Any]]:
+    """Load additional Socrata SKOS ConceptSchemes from data/vocabularies.yaml."""
+    candidates: list[Path] = []
+    if path:
+        candidates.append(Path(path))
+    try:
+        pkg_yaml = importlib.resources.files("dartfx.socrata").joinpath("data", "vocabularies.yaml")
+        if pkg_yaml.is_file():
+            data = yaml.safe_load(pkg_yaml.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("concept_schemes"), list):
+                return list(data["concept_schemes"])
+    except Exception as e:
+        logging.debug(f"Failed loading packaged vocabularies.yaml: {e}")
+
+    candidates.append(Path(__file__).resolve().parents[3].joinpath("data", "vocabularies.yaml"))
+    candidates.append(Path.cwd().joinpath("data", "vocabularies.yaml"))
+    for cand in candidates:
+        if cand.is_file():
+            data = _load_yaml_file(cand)
+            if isinstance(data, dict) and isinstance(data.get("concept_schemes"), list):
+                return list(data["concept_schemes"])
+    return []
+
+
+def render_concept_scheme_turtle(
+    scheme: ConceptScheme | None = None,
+    include_vocabularies: bool = True,
+) -> str:
+    """Serialize the Socrata FAIR ConceptScheme (and optionally all Socrata vocabularies) as Skosmos-ready Turtle."""
+    active_scheme = scheme or load_concept_scheme()
+    base_uri = active_scheme.concept_scheme.uri.rstrip("/") + "/"
+    vocab = Namespace(base_uri)
+
+    g = Graph()
+    g.bind("skos", SKOS)
+    g.bind("dct", DCTERMS)
+    g.bind("owl", OWL)
+    g.bind("socrata", vocab)
+    g.bind("socrata-dt", Namespace("https://w3id.org/hvdnet/socrata/datatypes/"))
+    g.bind("socrata-at", Namespace("https://w3id.org/hvdnet/socrata/asset-types/"))
+    g.bind("socrata-fld", Namespace("https://w3id.org/hvdnet/socrata/fields/"))
+
+    scheme_uri = URIRef(base_uri)
+    g.add((scheme_uri, RDF.type, SKOS.ConceptScheme))
+    g.add((scheme_uri, DCTERMS.title, Literal(active_scheme.concept_scheme.pref_label, lang="en")))
+    g.add((scheme_uri, SKOS.prefLabel, Literal(active_scheme.concept_scheme.pref_label, lang="en")))
+    if active_scheme.concept_scheme.description:
+        g.add((scheme_uri, DCTERMS.description, Literal(active_scheme.concept_scheme.description, lang="en")))
+    if active_scheme.concept_scheme.version:
+        g.add((scheme_uri, OWL.versionInfo, Literal(active_scheme.concept_scheme.version)))
+
+    # Emit broader grouping concepts as SKOS topConcepts
+    broader_ids: list[str] = []
+    for c in active_scheme.concepts:
+        if c.broader and c.broader not in broader_ids:
+            broader_ids.append(c.broader)
+
+    for b_id in broader_ids:
+        b_uri = URIRef(f"{base_uri}{b_id}")
+        b_label = _BROADER_LABELS.get(b_id, b_id.replace("_", " ").title())
+        g.add((b_uri, RDF.type, SKOS.Concept))
+        g.add((b_uri, SKOS.inScheme, scheme_uri))
+        g.add((b_uri, SKOS.topConceptOf, scheme_uri))
+        g.add((scheme_uri, SKOS.hasTopConcept, b_uri))
+        g.add((b_uri, SKOS.notation, Literal(b_id)))
+        g.add((b_uri, SKOS.prefLabel, Literal(b_label, lang="en")))
+
+    for c in active_scheme.concepts:
+        c_uri = URIRef(c.uri)
+        g.add((c_uri, RDF.type, SKOS.Concept))
+        g.add((c_uri, SKOS.inScheme, scheme_uri))
+        g.add((c_uri, SKOS.notation, Literal(c.id)))
+        g.add((c_uri, SKOS.prefLabel, Literal(c.pref_label, lang="en")))
+        for alt in c.alt_labels:
+            g.add((c_uri, SKOS.altLabel, Literal(alt, lang="en")))
+        if c.definition:
+            g.add((c_uri, SKOS.definition, Literal(c.definition, lang="en")))
+        if c.broader:
+            b_uri = URIRef(f"{base_uri}{c.broader}")
+            g.add((c_uri, SKOS.broader, b_uri))
+            g.add((b_uri, SKOS.narrower, c_uri))
+        else:
+            g.add((c_uri, SKOS.topConceptOf, scheme_uri))
+            g.add((scheme_uri, SKOS.hasTopConcept, c_uri))
+
+        sm = c.standard_mappings
+        mapping_notes: list[str] = []
+        if sm.dcat:
+            mapping_notes.append(f"DCAT: {sm.dcat}")
+        if sm.cdif:
+            mapping_notes.append(f"CDIF: {sm.cdif}")
+        if sm.croissant:
+            mapping_notes.append(f"Croissant: {sm.croissant}")
+        if sm.ddi:
+            mapping_notes.append(f"DDI-Codebook: {sm.ddi}")
+        if mapping_notes:
+            g.add((c_uri, SKOS.scopeNote, Literal("; ".join(mapping_notes), lang="en")))
+
+    if include_vocabularies:
+        for extra in _load_extra_vocabularies():
+            ex_base = str(extra["uri"]).rstrip("/") + "/"
+            ex_scheme = URIRef(ex_base)
+            g.add((ex_scheme, RDF.type, SKOS.ConceptScheme))
+            g.add((ex_scheme, DCTERMS.title, Literal(str(extra["pref_label"]), lang="en")))
+            g.add((ex_scheme, SKOS.prefLabel, Literal(str(extra["pref_label"]), lang="en")))
+            if extra.get("description"):
+                g.add((ex_scheme, DCTERMS.description, Literal(str(extra["description"]), lang="en")))
+            if extra.get("version"):
+                g.add((ex_scheme, OWL.versionInfo, Literal(str(extra["version"]))))
+
+            for tc in extra.get("top_concepts") or []:
+                tc_id = str(tc["id"])
+                tc_uri = URIRef(f"{ex_base}{tc_id}")
+                g.add((tc_uri, RDF.type, SKOS.Concept))
+                g.add((tc_uri, SKOS.inScheme, ex_scheme))
+                g.add((tc_uri, SKOS.topConceptOf, ex_scheme))
+                g.add((ex_scheme, SKOS.hasTopConcept, tc_uri))
+                g.add((tc_uri, SKOS.notation, Literal(tc_id)))
+                g.add((tc_uri, SKOS.prefLabel, Literal(str(tc["pref_label"]), lang="en")))
+
+            for item in extra.get("concepts") or []:
+                item_id = str(item["id"])
+                item_uri = URIRef(f"{ex_base}{item_id}")
+                g.add((item_uri, RDF.type, SKOS.Concept))
+                g.add((item_uri, SKOS.inScheme, ex_scheme))
+                g.add((item_uri, SKOS.notation, Literal(item_id)))
+                g.add((item_uri, SKOS.prefLabel, Literal(str(item["pref_label"]), lang="en")))
+                for alt in item.get("alt_labels") or []:
+                    g.add((item_uri, SKOS.altLabel, Literal(str(alt), lang="en")))
+                if item.get("definition"):
+                    g.add((item_uri, SKOS.definition, Literal(str(item["definition"]), lang="en")))
+                if item.get("scope_note"):
+                    g.add((item_uri, SKOS.scopeNote, Literal(str(item["scope_note"]), lang="en")))
+                if item.get("close_match"):
+                    g.add((item_uri, SKOS.closeMatch, URIRef(str(item["close_match"]))))
+                if item.get("broader"):
+                    b_uri = URIRef(f"{ex_base}{item['broader']}")
+                    g.add((item_uri, SKOS.broader, b_uri))
+                    g.add((b_uri, SKOS.narrower, item_uri))
+                else:
+                    g.add((item_uri, SKOS.topConceptOf, ex_scheme))
+                    g.add((ex_scheme, SKOS.hasTopConcept, item_uri))
+
+    return g.serialize(format="turtle")

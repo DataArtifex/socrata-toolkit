@@ -1,7 +1,7 @@
 hostname: datacatalog.cookcountyil.gov
 concept_scheme:
   id: socrata-fair-concepts
-  uri: https://vocab.dataartifex.org/socrata/concepts/
+  uri: https://w3id.org/hvdnet/socrata/concepts/
   pref_label: Socrata FAIR Metadata Concepts
   description: Top-level SKOS-style concept scheme for crosswalking portal-specific
     Socrata custom fields (metadata.custom_fields / domain_metadata) to FAIR global
@@ -199,7 +199,11 @@ custom_fields:
     including Cook County). We have chosen to
   - Source data does not differentiate between gender and sex assigned at birth. For
     clarity and brevity, metadata descripti
-  mapping: null
+  mapping:
+    concept: notes
+    relation: closeMatch
+    confidence: medium
+    source: heuristic
 - id: detailed-descriptive-ordinance-text
   section: Detailed Descriptive
   field: Ordinance Text
@@ -226,7 +230,11 @@ custom_fields:
   coverage_pct: 1.0
   sample_values:
   - Performance Management Office
-  mapping: null
+  mapping:
+    concept: contact_name
+    relation: exactMatch
+    confidence: high
+    source: heuristic
 - id: metadata-dataset-source
   section: Metadata
   field: Dataset Source
