@@ -1,4 +1,5 @@
 import os
+from typing import Any
 from xml.dom import minidom
 
 import pytest
@@ -28,20 +29,22 @@ def test_sfo_311_ddi_codebook(sfo_server, sfo_dataset_311, ddi_schema, tmp_path)
 
     # Verify title is present
     titles = xml_doc.xpath("//d:titlStmt/d:titl/text()", namespaces=ns)
+    assert isinstance(titles, list)
     assert len(titles) > 0, "No title found in DDI codebook"
     assert sfo_dataset_311.name in titles, f"Expected title '{sfo_dataset_311.name}' not found"
 
     # Verify IDNo is correct
     idnos = xml_doc.xpath("//d:titlStmt/d:IDNo/text()", namespaces=ns)
+    assert isinstance(idnos, list)
     expected_id = f"{sfo_server.host}-{sfo_dataset_311.id}"
     assert expected_id in idnos, f"Expected ID '{expected_id}' not found"
 
     # Verify variables are present
-    vars = xml_doc.xpath("//d:dataDscr/d:var", namespaces=ns)
-    assert len(vars) > 0, "No variables found in DDI codebook"
+    vars_list: list[Any] = xml_doc.xpath("//d:dataDscr/d:var", namespaces=ns)  # type: ignore[assignment]
+    assert len(vars_list) > 0, "No variables found in DDI codebook"
 
     # Verify at least one variable has correct attributes
-    var_names = [v.get("name") for v in vars]
+    var_names = [v.get("name") for v in vars_list]
     assert len(var_names) > 0, "No variable names found"
     # Check that first visible variable is included
     first_var = next((v for v in sfo_dataset_311.variables if not v.is_hidden), None)

@@ -13,6 +13,10 @@ mappings:
     match: unmapped
     requirement: optional
     loss_note: "Socrata views do not have a native DOI field."
+  - ir_path: identification.identifiers
+    target_path: "metadata.custom_fields (alternate_identifier)"
+    match: closeMatch
+    requirement: optional
   - ir_path: identification.landing_page
     target_path: "https://{host}/d/{id}"
     match: exactMatch
@@ -33,22 +37,50 @@ mappings:
     target_path: "category"
     match: closeMatch
     requirement: optional
+  - ir_path: descriptive.languages
+    target_path: "metadata.custom_fields (language)"
+    match: closeMatch
+    requirement: optional
   - ir_path: agents.creators
     target_path: "attribution | owner.displayName"
     match: closeMatch
     requirement: optional
   - ir_path: agents.publishers
-    target_path: "metadata.custom_fields (SKOS FAIR) | host"
+    target_path: "metadata.custom_fields (publisher_unit) | host"
+    match: closeMatch
+    requirement: optional
+  - ir_path: agents.contact_points
+    target_path: "metadata.custom_fields (contact_name, contact_email)"
+    match: closeMatch
+    requirement: optional
+  - ir_path: coverage.temporal
+    target_path: "metadata.custom_fields (temporal_coverage)"
+    match: closeMatch
+    requirement: optional
+  - ir_path: coverage.spatial
+    target_path: "metadata.custom_fields (spatial_coverage, geographic_unit)"
     match: closeMatch
     requirement: optional
   - ir_path: access_and_rights.license
-    target_path: "license.termsLink | license.name"
+    target_path: "license.termsLink | license.name | metadata.custom_fields (license)"
     match: exactMatch
+    requirement: optional
+  - ir_path: access_and_rights.access_rights
+    target_path: "metadata.custom_fields (access_rights, rights_statement)"
+    match: closeMatch
+    requirement: optional
+  - ir_path: methodology.sampling
+    target_path: "metadata.custom_fields (methodology)"
+    match: narrowMatch
     requirement: optional
   - ir_path: distributions.files
     target_path: "rows.csv / resource/{id}.json"
     match: exactMatch
     requirement: required
+  - ir_path: distributions.external_resources
+    target_path: "metadata.custom_fields (program_url, documentation_url)"
+    match: closeMatch
+    requirement: optional
   - ir_path: structure.tables
     target_path: "view (assetType=dataset)"
     match: closeMatch
@@ -57,13 +89,18 @@ mappings:
     target_path: "columns[]"
     match: exactMatch
     requirement: required
-  - ir_path: statistics.summary
-    target_path: "columns[].cachedContents (min/max/count)"
+  - ir_path: codelists.categories
+    target_path: "columns[].cachedContents.top[]"
     match: narrowMatch
     requirement: optional
-    loss_note: "Socrata cachedContents provides basic min/max/count/nulls on sampled rows."
+    loss_note: "Socrata cachedContents.top captures only the most frequent sampled values, not an exhaustive code list."
+  - ir_path: statistics.summary
+    target_path: "columns[].cachedContents (smallest/largest/average/non_null/null)"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Socrata cachedContents provides basic min/max/mean/valid/null counts on sampled rows."
   - ir_path: provenance.date_created
-    target_path: "createdAt"
+    target_path: "createdAt | metadata.custom_fields (date_issued)"
     match: exactMatch
     requirement: optional
   - ir_path: provenance.date_modified
