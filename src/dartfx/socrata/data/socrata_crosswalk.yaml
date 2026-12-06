@@ -1,0 +1,72 @@
+spec: socrata
+label: Socrata SODA / View API
+versions: ["2.1"]
+default_version: "2.1"
+profiles: {}
+mappings:
+  - ir_path: identification.id
+    target_path: "id"
+    match: exactMatch
+    requirement: required
+  - ir_path: identification.doi
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata views do not have a native DOI field."
+  - ir_path: identification.landing_page
+    target_path: "https://{host}/d/{id}"
+    match: exactMatch
+    requirement: required
+  - ir_path: descriptive.title
+    target_path: "name"
+    match: exactMatch
+    requirement: required
+  - ir_path: descriptive.abstract
+    target_path: "description"
+    match: exactMatch
+    requirement: recommended
+  - ir_path: descriptive.keywords
+    target_path: "tags"
+    match: exactMatch
+    requirement: optional
+  - ir_path: descriptive.themes
+    target_path: "category"
+    match: closeMatch
+    requirement: optional
+  - ir_path: agents.creators
+    target_path: "attribution | owner.displayName"
+    match: closeMatch
+    requirement: optional
+  - ir_path: agents.publishers
+    target_path: "metadata.custom_fields (SKOS FAIR) | host"
+    match: closeMatch
+    requirement: optional
+  - ir_path: access_and_rights.license
+    target_path: "license.termsLink | license.name"
+    match: exactMatch
+    requirement: optional
+  - ir_path: distributions.files
+    target_path: "rows.csv / resource/{id}.json"
+    match: exactMatch
+    requirement: required
+  - ir_path: structure.tables
+    target_path: "view (assetType=dataset)"
+    match: closeMatch
+    requirement: required
+  - ir_path: structure.variables
+    target_path: "columns[]"
+    match: exactMatch
+    requirement: required
+  - ir_path: statistics.summary
+    target_path: "columns[].cachedContents (min/max/count)"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Socrata cachedContents provides basic min/max/count/nulls on sampled rows."
+  - ir_path: provenance.date_created
+    target_path: "createdAt"
+    match: exactMatch
+    requirement: optional
+  - ir_path: provenance.date_modified
+    target_path: "rowsUpdatedAt | viewLastModified"
+    match: exactMatch
+    requirement: optional

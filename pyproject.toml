@@ -35,6 +35,12 @@ dependencies = [
 dartfx-socrata = "dartfx.socrata.cli:app"
 socrata = "dartfx.socrata.cli:app"
 
+[project.entry-points."dartfx.crosswalk.readers"]
+socrata = "dartfx.socrata.crosswalk:SocrataCrosswalkReader"
+
+[project.entry-points."dartfx.crosswalk.mappings"]
+socrata = "dartfx.socrata.crosswalk:get_socrata_mapping_path"
+
 [project.urls]
 Documentation = "https://github.com/DataArtifex/socrata-toolkit#readme"
 Issues = "https://github.com/DataArtifex/socrata-toolkit/issues"
@@ -52,6 +58,7 @@ path = "src/dartfx/socrata/__about__.py"
 [dependency-groups]
 dev = [
   "coverage[toml]>=7.0.0",
+  "dartfx-crosswalk @ git+https://github.com/DataArtifex/crosswalk-toolkit.git",
   "lxml>=6.0.2",
   "pre-commit>=4.0.0",
   "pyrefly>=1.0.0",
