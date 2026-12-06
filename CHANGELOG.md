@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `SocrataCrosswalkReader` and declarative `socrata_crosswalk.yaml` mapping registered via `dartfx.crosswalk.readers` / `dartfx.crosswalk.mappings` entry points for `dartfx-crosswalk` (`socrata@2.1`).
+- Extraction of SKOS custom-field FAIR metadata (`publisher_unit`, `contact_name`/`contact_email`, `spatial_coverage`, `temporal_coverage`, `license`, `access_rights`, `language`, `methodology`, `program_url`/`documentation_url`, `date_issued`, `alternate_identifier`) and column `cachedContents` statistics & `top` value code lists in `SocrataCrosswalkReader`.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added
