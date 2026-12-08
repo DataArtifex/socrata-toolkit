@@ -690,7 +690,12 @@ class SocrataDataset(BaseModel):
         raise ValueError(f"Unsupported CDIF profile: {profile}. Use 'discovery' or 'data_description'.")
 
     def get_croissant(
-        self, include_computed: bool = False, include_codes: bool = True, max_codes: int = 100
+        self,
+        include_computed: bool = False,
+        include_codes: bool = True,
+        max_codes: int = 100,
+        include_variables: bool = True,
+        max_variables: int | None = None,
     ) -> mlc.Metadata:
         self.require_tabular("Croissant metadata")
         context = mlc.Context()
@@ -698,13 +703,18 @@ class SocrataDataset(BaseModel):
         # selected variables
         selected_variables = []
         selected_variables_names = []
-        for variable in self.variables:
-            if variable.is_deleted:
-                continue
-            if variable.is_computed and not include_computed:
-                continue
-            selected_variables.append(variable)
-            selected_variables_names.append(variable.name)
+        if include_variables:
+            for variable in self.variables:
+                if variable.is_deleted:
+                    continue
+                if variable.is_computed and not include_computed:
+                    continue
+                selected_variables.append(variable)
+                selected_variables_names.append(variable.name)
+            if max_variables is not None:
+                limit = max(0, max_variables)
+                selected_variables = selected_variables[:limit]
+                selected_variables_names = selected_variables_names[:limit]
         # metadata
         publishers: list[mlc.Organization | mlc.Person] = [
             mlc.Organization(name=pub, url=self.server.host) for pub in self.server.publisher
@@ -806,14 +816,21 @@ class SocrataDataset(BaseModel):
                         classifications_record_sets.append(classification_record_set)
                         # add classification reference to the variable
                         field.references = mlc.Source(id=f"{classification_id}/value")
-        # create data file record set
-        data_record_set = mlc.RecordSet(fields=fields)
-        record_sets = [data_record_set] + classifications_record_sets
-        metadata.record_sets = record_sets
+        # create data file record set (only when variables/fields are included)
+        if fields:
+            data_record_set = mlc.RecordSet(fields=fields)
+            record_sets = [data_record_set] + classifications_record_sets
+            metadata.record_sets = record_sets
 
         return metadata
 
-    def get_ddi_codebook(self, category_count_threshold: int = 500, codebook_version: str = "2.5") -> str:
+    def get_ddi_codebook(
+        self,
+        category_count_threshold: int = 500,
+        codebook_version: str = "2.5",
+        include_variables: bool = True,
+        max_variables: int | None = None,
+    ) -> str:
         """Generate DDI-Codebook XML for this dataset.
 
         Returns:
@@ -901,45 +918,49 @@ class SocrataDataset(BaseModel):
         xml += "</fileTxt>"
         xml += "</fileDscr>"
         # dataDscr
-        xml += "<dataDscr>"
-        for var in self.variables:
-            if var.is_hidden:
-                continue
-            xml += f'<var ID="V{var.id}" name="{var.name}" files="F1">'
-            xml += f"<labl>{escape(var.label)}</labl>"
-            if var.socrata_data_type == "number":
-                type = "numeric"
-            else:
-                type = "character"
-            if var.cached_content:
-                # summary statistics
-                xml += f'<sumStat type="other" otherType="count">{var.count}</sumStat>' if var.count else ""
-                xml += f'<sumStat type="min">{escape(var.smallest)}</sumStat>' if var.smallest else ""
-                xml += f'<sumStat type="max">{escape(var.largest)}</sumStat>' if var.largest else ""
+        if include_variables:
+            visible_vars = [var for var in self.variables if not var.is_hidden]
+            if max_variables is not None:
+                visible_vars = visible_vars[: max(0, max_variables)]
+            xml += "<dataDscr>"
+            for var in visible_vars:
+                xml += f'<var ID="V{var.id}" name="{var.name}" files="F1">'
+                xml += f"<labl>{escape(var.label)}</labl>"
+                if var.socrata_data_type == "number":
+                    type = "numeric"
+                else:
+                    type = "character"
+                if var.cached_content:
+                    # summary statistics
+                    xml += f'<sumStat type="other" otherType="count">{var.count}</sumStat>' if var.count else ""
+                    xml += f'<sumStat type="min">{escape(var.smallest)}</sumStat>' if var.smallest else ""
+                    xml += f'<sumStat type="max">{escape(var.largest)}</sumStat>' if var.largest else ""
+                    xml += (
+                        f'<sumStat type="other" otherType="cardinality">{var.cardinality}</sumStat>'
+                        if var.cardinality
+                        else ""
+                    )
+                    xml += f'<sumStat type="vald">{var.non_null}</sumStat>' if var.non_null else ""
+                    xml += f'<sumStat type="invd">{var.null}</sumStat>' if var.null else ""
+                    if var.top and var.cardinality is not None and var.cardinality <= category_count_threshold:
+                        for item in var.top:
+                            xml += "<catgry>"
+                            xml += f"<catValu>{escape(str(item['item']))}</catValu>"
+                            xml += f"<labl>{escape(str(item['item']))}</labl>"
+                            xml += f'<catStat type="freq">{item["count"]}</catStat>'
+                            xml += "</catgry>"
                 xml += (
-                    f'<sumStat type="other" otherType="cardinality">{var.cardinality}</sumStat>'
-                    if var.cardinality
-                    else ""
+                    f'<varFormat type="{type}" schema="other" formatname="socrata">{var.socrata_data_type}</varFormat>'
                 )
-                xml += f'<sumStat type="vald">{var.non_null}</sumStat>' if var.non_null else ""
-                xml += f'<sumStat type="invd">{var.null}</sumStat>' if var.null else ""
-                if var.top and var.cardinality is not None and var.cardinality <= category_count_threshold:
-                    for item in var.top:
-                        xml += "<catgry>"
-                        xml += f"<catValu>{escape(str(item['item']))}</catValu>"
-                        xml += f"<labl>{escape(str(item['item']))}</labl>"
-                        xml += f'<catStat type="freq">{item["count"]}</catStat>'
-                        xml += "</catgry>"
-            xml += f'<varFormat type="{type}" schema="other" formatname="socrata">{var.socrata_data_type}</varFormat>'
-            xml += "</var>"
-        xml += (
-            '<notes type="dartfx" subject="variables">'
-            "Be wary that Socrata does not provide category labels and by default "
-            "only lists information on the top/most used codes. The DDI var/catgry "
-            "sets may therefore be incomplete."
-            "</notes>"
-        )
-        xml += "</dataDscr>"
+                xml += "</var>"
+            xml += (
+                '<notes type="dartfx" subject="variables">'
+                "Be wary that Socrata does not provide category labels and by default "
+                "only lists information on the top/most used codes. The DDI var/catgry "
+                "sets may therefore be incomplete."
+                "</notes>"
+            )
+            xml += "</dataDscr>"
         xml += "</codeBook>"
         return xml
 
