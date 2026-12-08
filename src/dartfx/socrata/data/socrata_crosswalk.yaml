@@ -13,10 +13,19 @@ mappings:
     match: unmapped
     requirement: optional
     loss_note: "Socrata views do not have a native DOI field."
+  - ir_path: identification.urn
+    target_path: "urn:socrata:{host}:{id}"
+    match: closeMatch
+    requirement: optional
   - ir_path: identification.identifiers
     target_path: "metadata.custom_fields (alternate_identifier)"
     match: closeMatch
     requirement: optional
+  - ir_path: identification.version
+    target_path: "rowsUpdatedAt | publicationGroup"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Socrata uses update timestamps/publication group rather than semantic version strings."
   - ir_path: identification.landing_page
     target_path: "https://{host}/d/{id}"
     match: exactMatch
@@ -49,10 +58,20 @@ mappings:
     target_path: "metadata.custom_fields (publisher_unit) | host"
     match: closeMatch
     requirement: optional
+  - ir_path: agents.funders
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API has no native funder field."
   - ir_path: agents.contact_points
     target_path: "metadata.custom_fields (contact_name, contact_email)"
     match: closeMatch
     requirement: optional
+  - ir_path: agents.identifiers
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not expose ROR/ORCID identifiers for agents."
   - ir_path: coverage.temporal
     target_path: "metadata.custom_fields (temporal_coverage)"
     match: closeMatch
@@ -61,6 +80,16 @@ mappings:
     target_path: "metadata.custom_fields (spatial_coverage, geographic_unit)"
     match: closeMatch
     requirement: optional
+  - ir_path: coverage.bboxes
+    target_path: "metadata.geo.bboxCrs"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Socrata only exposes geo bounding metadata on geospatial layers."
+  - ir_path: coverage.universe
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API has no native statistical universe field."
   - ir_path: access_and_rights.license
     target_path: "license.termsLink | license.name | metadata.custom_fields (license)"
     match: exactMatch
@@ -69,14 +98,30 @@ mappings:
     target_path: "metadata.custom_fields (access_rights, rights_statement)"
     match: closeMatch
     requirement: optional
-  - ir_path: methodology.sampling
-    target_path: "metadata.custom_fields (methodology)"
+  - ir_path: access_and_rights.citation
+    target_path: "attribution | attributionLink"
     match: narrowMatch
     requirement: optional
+    loss_note: "Socrata provides attribution text/link rather than a formal bibliographic citation."
+  - ir_path: access_and_rights.applicable_legislation
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not have a native EU ELI applicable legislation field."
+  - ir_path: access_and_rights.hvd_categories
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not have a native EU HVD category field."
   - ir_path: distributions.files
     target_path: "rows.csv / resource/{id}.json"
     match: exactMatch
     requirement: required
+  - ir_path: distributions.checksums
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not publish cryptographic file checksums."
   - ir_path: distributions.external_resources
     target_path: "metadata.custom_fields (program_url, documentation_url)"
     match: closeMatch
@@ -85,20 +130,145 @@ mappings:
     target_path: "view (assetType=dataset)"
     match: closeMatch
     requirement: required
+  - ir_path: structure.relations
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata views are single flat tables without foreign-key relation metadata."
   - ir_path: structure.variables
     target_path: "columns[]"
     match: exactMatch
     requirement: required
+  - ir_path: structure.variables.name
+    target_path: "columns[].fieldName"
+    match: exactMatch
+    requirement: required
+  - ir_path: structure.variables.label
+    target_path: "columns[].name"
+    match: exactMatch
+    requirement: recommended
+  - ir_path: structure.variables.description
+    target_path: "columns[].description"
+    match: exactMatch
+    requirement: optional
+  - ir_path: structure.variables.data_type
+    target_path: "columns[].dataTypeName"
+    match: exactMatch
+    requirement: required
+  - ir_path: structure.variables.concept_ref
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata column metadata does not carry ontology/concept URIs."
+  - ir_path: structure.variables.unit
+    target_path: "columns[].format.precisionStyle | currencyStyle"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Socrata format hints cover numeric/currency display rather than formal UCUM/QUDT units."
+  - ir_path: structure.variables.measurement_level
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata columns do not distinguish nominal/ordinal/interval/ratio scales."
+  - ir_path: structure.variables.weight_var
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API has no survey weight variable concept."
+  - ir_path: structure.variables.universe
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata columns have no per-variable universe field."
+  - ir_path: structure.variable_groups
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata columns are a flat list without logical variable groups."
+  - ir_path: questions.literal
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not store survey questionnaire text."
+  - ir_path: questions.context
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not store question context."
+  - ir_path: questions.intent
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not store question intent."
+  - ir_path: questions.response_domains
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not model response domains."
+  - ir_path: questions.grids
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not model question grids."
+  - ir_path: questions.flow
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not model questionnaire routing."
   - ir_path: codelists.categories
     target_path: "columns[].cachedContents.top[]"
     match: narrowMatch
     requirement: optional
     loss_note: "Socrata cachedContents.top captures only the most frequent sampled values, not an exhaustive code list."
+  - ir_path: codelists.missing_flags
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata cachedContents counts nulls separately but lacks sentinel missing-value codes."
+  - ir_path: codelists.sentinel_domains
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API lacks sentinel value domains."
+  - ir_path: codelists.frequencies
+    target_path: "columns[].cachedContents.top[].count"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Socrata cachedContents.top[].count reflects top sampled values only."
   - ir_path: statistics.summary
     target_path: "columns[].cachedContents (smallest/largest/average/non_null/null)"
     match: narrowMatch
     requirement: optional
     loss_note: "Socrata cachedContents provides basic min/max/mean/valid/null counts on sampled rows."
+  - ir_path: statistics.weighted
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not compute weighted statistics."
+  - ir_path: validation_constraints.pattern
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API does not expose regex validation constraints."
+  - ir_path: validation_constraints.bounds
+    target_path: "columns[].cachedContents.smallest | largest"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Observed min/max from cachedContents rather than formal schema bounds."
+  - ir_path: methodology.sampling
+    target_path: "metadata.custom_fields (methodology)"
+    match: narrowMatch
+    requirement: optional
+  - ir_path: methodology.collection_mode
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API has no standard collection mode field."
+  - ir_path: methodology.weighting
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API has no weighting methodology field."
   - ir_path: provenance.date_created
     target_path: "createdAt | metadata.custom_fields (date_issued)"
     match: exactMatch
@@ -107,3 +277,38 @@ mappings:
     target_path: "rowsUpdatedAt | viewLastModified"
     match: exactMatch
     requirement: optional
+  - ir_path: provenance.lineage
+    target_path: "metadata.custom_fields (source)"
+    match: narrowMatch
+    requirement: optional
+    loss_note: "Prose source attribution rather than machine-actionable PROV-O lineage."
+  - ir_path: multilingual.i18n
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata View API returns single-locale strings."
+  - ir_path: practices.variable_cascade
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata columns are flat table fields without DDI variable cascade."
+  - ir_path: practices.reusable_codelists
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata does not publish reusable code lists."
+  - ir_path: practices.reusable_categories
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata does not publish reusable categories."
+  - ir_path: practices.reusable_concepts
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata does not publish reusable concept schemes."
+  - ir_path: practices.reusable_questions
+    target_path: null
+    match: unmapped
+    requirement: optional
+    loss_note: "Socrata does not publish reusable questions."
