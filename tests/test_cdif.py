@@ -85,8 +85,8 @@ def test_data_description_variables_pk_and_stats(
     assert len(model.variable_measured) == sfo_dataset_311.get_variable_count()
     first_var = model.variable_measured[0]
     assert isinstance(first_var, CdifInstanceVariable)
-    assert first_var.name == "CaseID"
-    assert first_var.alternate_name == "service_request_id"
+    assert first_var.name == "service_request_id"
+    assert first_var.alternate_name == "CaseID"
     assert first_var.property_id is None
     assert first_var.physical_data_type == [XsdDataType.DECIMAL]
     assert first_var.min_value == 240215
@@ -216,13 +216,11 @@ def test_cdif_issue1_variables_timestamps_wkt_and_conforms_to(
     first_var = disc_dict["schema:variableMeasured"][0]
     assert set(first_var["@type"]) == {"schema:PropertyValue", "cdi:InstanceVariable"}
     assert "schema:propertyID" not in first_var
-    assert first_var["schema:name"] == "CaseID"
-    assert first_var["schema:alternateName"] == "service_request_id"
+    assert first_var["schema:name"] == "service_request_id"
+    assert first_var["schema:alternateName"] == "CaseID"
 
     # Geometry column (point) uses geosparql:wktLiteral
-    geom_vars = [
-        v for v in disc.variable_measured if isinstance(v, CdifInstanceVariable) and v.alternate_name == "point_geom"
-    ]
+    geom_vars = [v for v in disc.variable_measured if isinstance(v, CdifInstanceVariable) and v.name == "point_geom"]
     if geom_vars:
         assert geom_vars[0].physical_data_type == ["geosparql:wktLiteral"]
 

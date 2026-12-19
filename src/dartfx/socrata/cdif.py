@@ -689,8 +689,8 @@ class CdifGenerator:
                 _typed(
                     CdifInstanceVariable(
                         id=f"{dataset.landing_page}#var-{var.name}",
-                        name=var.label,
-                        alternate_name=var.name if var.name != var.label else None,
+                        name=var.name or var.label,
+                        alternate_name=var.label if var.label and var.label != var.name else None,
                         description=var.description,
                         physical_data_type=[_resolve_physical_data_type(var.socrata_data_type)],
                     )
@@ -811,8 +811,8 @@ class CdifGenerator:
                 _typed(
                     CdifInstanceVariable(
                         id=var_uri,
-                        name=var.label,
-                        alternate_name=var.name if var.name != var.label else None,
+                        name=var.name or var.label,
+                        alternate_name=var.label if var.label and var.label != var.name else None,
                         description=var.description,
                         physical_data_type=[phys_type],
                         role="UnitIdentifier" if is_pk else None,
@@ -925,8 +925,8 @@ class CdifGenerator:
                 _typed(
                     CdifInstanceVariable(
                         id=f"{landing_page}#var-{field_str}",
-                        name=label or field_str,
-                        alternate_name=field_str if label and label != field_str else None,
+                        name=field_str or label,
+                        alternate_name=label if label and label != field_str else None,
                         description=desc,
                         physical_data_type=[_resolve_physical_data_type(dtype)] if dtype else None,
                     )

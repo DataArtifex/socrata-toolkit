@@ -223,6 +223,8 @@ class DcatGenerator:
                 distribution = distribution_cls(id=socrata_ds.csv_download_url)
                 distribution.add_download_url(URIRef(socrata_ds.csv_download_url))
                 distribution.add_media_type(URIRef("http://www.iana.org/assignments/media-types/text/csv"))
+                for lic in dataset.license:
+                    distribution.add_license(lic)
 
                 if active_profile == DcatProfile.AP_HVD:
                     distribution.add_access_url(URIRef(socrata_ds.csv_download_url))
@@ -236,6 +238,8 @@ class DcatGenerator:
                 service.endpointURL.append(URIRef(socrata_ds.api_endpoint_url))
                 service.servesDataset.append(dataset)
                 service.conformsTo.append(URIRef(socrata_ds.api_foundry_url))
+                for lic in dataset.license:
+                    service.license.append(lic)
 
                 service_type_uri = URIRef("https://highvaluedata.net/vocab/service_type#SocrataOpenDataAPI")
                 service.type.append(service_type_uri)
@@ -251,6 +255,8 @@ class DcatGenerator:
                     distribution.add_media_type(
                         URIRef(f"http://www.iana.org/assignments/media-types/{socrata_ds.blob_mime_type}")
                     )
+                for lic in dataset.license:
+                    distribution.add_license(lic)
                 if active_profile == DcatProfile.AP_HVD:
                     distribution.add_access_url(URIRef(socrata_ds.file_download_url))
                     distribution.make_hvd_compliant()
@@ -271,6 +277,8 @@ class DcatGenerator:
                             distribution.add_media_type(
                                 URIRef(f"http://www.iana.org/assignments/media-types/{str(media_or_label).strip()}")
                             )
+                        for lic in dataset.license:
+                            distribution.add_license(lic)
                         if active_profile == DcatProfile.AP_HVD:
                             distribution.make_hvd_compliant()
                             dataset.add_applicable_legislation(dcat_ap_hvd.HVD_REGULATION)

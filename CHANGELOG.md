@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-19
+
+### Added
+- Added `SocrataServer.check_health(level="health", timeout=10.0) -> ServerHealthReport` and `is_healthy()` backed by `dartfx-utils` (`dartfx.utils.health` and `dartfx.utils.network`) with `requests-cache` bypass, AIA intermediate CA repair, WAF/bot/parked-domain diagnostics, and TLS/availability reporting.
+- Added `dartfx-utils` dependency to `pyproject.toml` and unit tests in `tests/test_health.py`.
+
+### Changed
+- Propagated dataset licenses to DCAT CSV/file/href distributions and SODA `DataService` in `DcatGenerator`.
+- Aligned CDIF `CdifInstanceVariable` `name` to field name (`var.name`) and `alternate_name` to display label (`var.label`).
+
 ## [0.5.0] - 2026-12-06
 
 ### Added

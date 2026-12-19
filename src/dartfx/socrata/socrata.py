@@ -2,6 +2,7 @@ import importlib.resources
 import json
 import logging
 import os
+import time
 import typing
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,6 +16,23 @@ import yaml  # type: ignore[import-untyped]
 from jinja2 import Environment, FileSystemLoader
 from markdownify import markdownify
 from pydantic import BaseModel, Field, PrivateAttr
+
+from dartfx.utils.health import (
+    ProbeCheck,
+    ProbeLevel,
+    ServerHealthReport,
+    derive_status_from_checks,
+)
+from dartfx.utils.network import (
+    HealthErrorCategory,
+    TlsStatus,
+    bypass_requests_cache,
+    classify_availability,
+    classify_exception,
+    classify_ssl_error,
+    diagnose_http_response,
+    resolve_aia_intermediate_ca,
+)
 
 jinja_env = Environment(loader=FileSystemLoader(os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")))
 
@@ -390,6 +408,221 @@ class SocrataServer(BaseModel):
             return data
         else:
             raise SocrataApiError("Search error", url, results.status_code, results.text)
+
+    def check_health(self, level: ProbeLevel = "health", timeout: float = 10.0) -> ServerHealthReport:
+        """Probe this Socrata portal and return a harmonized :class:`ServerHealthReport`.
+
+        Uses ``bypass_requests_cache()`` so probes always hit the live upstream server.
+        """
+        base_url = self.host_url
+        discovery_url = f"{base_url}/api/catalog/v1?search_context={self.host}&limit=0"
+        checks: dict[str, ProbeCheck] = {}
+        extended: dict[str, Any] = {
+            "country_code": self.country_code,
+            "domains": list(self.domains),
+            "has_custom_fields_profile": self.custom_fields_profile is not None,
+        }
+
+        reachable = False
+        tls_valid: bool | None = None
+        tls_status: TlsStatus = "unknown"
+        tls_error: str | None = None
+        requires_auth = False
+        blocking_provider: str | None = None
+        error_category: HealthErrorCategory | None = None
+        error: str | None = None
+        http_status: int | None = None
+        latency_ms: float | None = None
+        dataset_count: int | None = None
+        asset_count: int | None = None
+
+        with bypass_requests_cache():
+            t0 = time.perf_counter()
+            try:
+                try:
+                    resp = requests.get(discovery_url, timeout=timeout)
+                    tls_valid = True
+                    tls_status = "valid"
+                except Exception as ssl_exc:
+                    cat, msg, is_ssl = classify_exception(ssl_exc)
+                    if is_ssl and classify_ssl_error(ssl_exc) == "incomplete_chain":
+                        bundle = resolve_aia_intermediate_ca(self.host, timeout=min(5.0, timeout))
+                        if bundle is not None:
+                            resp = requests.get(discovery_url, timeout=timeout, verify=str(bundle))
+                            tls_valid = True
+                            tls_status = "repaired_aia"
+                            tls_error = msg
+                            extended["aia_repaired"] = True
+                            checks["tls"] = ProbeCheck(
+                                status="warn",
+                                endpoint=base_url,
+                                message="Incomplete TLS chain repaired via AIA intermediate CA",
+                            )
+                        else:
+                            raise
+                    else:
+                        raise
+
+                latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                http_status = resp.status_code
+                reachable = True
+                body = resp.text or ""
+                final_url = str(getattr(resp, "url", discovery_url))
+                resp_headers = getattr(resp, "headers", None) or {}
+
+                diag = diagnose_http_response(self.host, resp.status_code, resp_headers, body, final_url=final_url)
+                if diag is not None:
+                    error_category = diag.error_category
+                    blocking_provider = diag.blocking_provider
+                    error = diag.message
+                    if diag.error_category == "auth_required":
+                        requires_auth = True
+                    checks["discovery_api"] = ProbeCheck(
+                        status="warn" if diag.error_category == "auth_required" else "fail",
+                        endpoint=discovery_url,
+                        http_status=resp.status_code,
+                        latency_ms=latency_ms,
+                        message=error,
+                    )
+                elif resp.status_code == 200:
+                    try:
+                        data = resp.json()
+                    except Exception:
+                        error_category = "invalid_response"
+                        error = "Discovery API did not return valid JSON"
+                        checks["discovery_api"] = ProbeCheck(
+                            status="fail",
+                            endpoint=discovery_url,
+                            http_status=resp.status_code,
+                            latency_ms=latency_ms,
+                            message=error,
+                        )
+                    else:
+                        if isinstance(data, dict) and ("results" in data or "resultSetSize" in data):
+                            raw_size = data.get("resultSetSize")
+                            if isinstance(raw_size, int):
+                                asset_count = raw_size
+                                extended["asset_count"] = asset_count
+                            checks["discovery_api"] = ProbeCheck(
+                                status="pass",
+                                endpoint=discovery_url,
+                                http_status=resp.status_code,
+                                latency_ms=latency_ms,
+                                observed_value=asset_count,
+                                observed_unit="assets" if asset_count is not None else None,
+                            )
+                        else:
+                            error_category = "invalid_response"
+                            error = "Discovery API JSON missing expected keys ('results' / 'resultSetSize')"
+                            checks["discovery_api"] = ProbeCheck(
+                                status="fail",
+                                endpoint=discovery_url,
+                                http_status=resp.status_code,
+                                latency_ms=latency_ms,
+                                message=error,
+                            )
+                else:
+                    error_category = "http_error"
+                    error = f"HTTP {resp.status_code} from Socrata Discovery API"
+                    checks["discovery_api"] = ProbeCheck(
+                        status="fail",
+                        endpoint=discovery_url,
+                        http_status=resp.status_code,
+                        latency_ms=latency_ms,
+                        message=error,
+                    )
+            except Exception as exc:
+                latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                cat, msg, is_ssl = classify_exception(exc)
+                error_category = cat
+                error = msg
+                if is_ssl:
+                    tls_valid = False
+                    tls_status = classify_ssl_error(exc)
+                    tls_error = msg
+                checks["discovery_api"] = ProbeCheck(
+                    status="fail",
+                    endpoint=discovery_url,
+                    latency_ms=latency_ms,
+                    message=msg,
+                )
+
+            if level == "status" and reachable and error_category is None:
+                ds_url = f"{base_url}/api/catalog/v1?search_context={self.host}&only=datasets&limit=0"
+                t_ds = time.perf_counter()
+                try:
+                    ds_resp = requests.get(ds_url, timeout=timeout)
+                    ds_latency = round((time.perf_counter() - t_ds) * 1000.0, 2)
+                    if ds_resp.status_code == 200:
+                        ds_data = ds_resp.json()
+                        if isinstance(ds_data, dict) and isinstance(ds_data.get("resultSetSize"), int):
+                            dataset_count = ds_data["resultSetSize"]
+                            checks["datasets"] = ProbeCheck(
+                                status="pass",
+                                endpoint=ds_url,
+                                http_status=ds_resp.status_code,
+                                latency_ms=ds_latency,
+                                observed_value=dataset_count,
+                                observed_unit="datasets",
+                            )
+                    else:
+                        checks["datasets"] = ProbeCheck(
+                            status="warn",
+                            endpoint=ds_url,
+                            http_status=ds_resp.status_code,
+                            latency_ms=ds_latency,
+                            message=f"HTTP {ds_resp.status_code}",
+                        )
+                except Exception as exc:
+                    ds_latency = round((time.perf_counter() - t_ds) * 1000.0, 2)
+                    checks["datasets"] = ProbeCheck(
+                        status="warn",
+                        endpoint=ds_url,
+                        latency_ms=ds_latency,
+                        message=str(exc),
+                    )
+
+        status = derive_status_from_checks(
+            checks,
+            reachable=reachable,
+            requires_auth=requires_auth,
+            tls_valid=tls_valid,
+            tls_status=tls_status,
+        )
+        availability = classify_availability(
+            reachable=reachable,
+            status=status,
+            error_category=error_category,
+            requires_auth=requires_auth,
+        )
+        return ServerHealthReport(
+            server_id=self.host,
+            host=self.host,
+            url=base_url,
+            platform="socrata",
+            status=status,
+            healthy=status in ("pass", "warn"),
+            availability=availability,
+            level=level,
+            source="live",
+            reachable=reachable,
+            http_status=http_status,
+            latency_ms=latency_ms,
+            tls_valid=tls_valid,
+            tls_status=tls_status,
+            tls_error=tls_error,
+            requires_auth=requires_auth,
+            blocking_provider=blocking_provider,
+            error_category=error_category,
+            error=error,
+            dataset_count=dataset_count,
+            checks=checks,
+            extended=extended,
+        )
+
+    def is_healthy(self, timeout: float = 5.0) -> bool:
+        """Return ``True`` when the Socrata Discovery API responds with a healthy status."""
+        return self.check_health(level="liveness", timeout=timeout).healthy
 
 
 class SocrataDataset(BaseModel):
