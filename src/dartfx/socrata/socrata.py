@@ -26,10 +26,10 @@ from dartfx.utils.health import (
 from dartfx.utils.network import (
     HealthErrorCategory,
     TlsStatus,
-    bypass_requests_cache,
     classify_availability,
     classify_exception,
     classify_ssl_error,
+    create_uncached_session,
     diagnose_http_response,
     resolve_aia_intermediate_ca,
 )
@@ -436,11 +436,11 @@ class SocrataServer(BaseModel):
         dataset_count: int | None = None
         asset_count: int | None = None
 
-        with bypass_requests_cache():
+        with create_uncached_session() as http:
             t0 = time.perf_counter()
             try:
                 try:
-                    resp = requests.get(discovery_url, timeout=timeout)
+                    resp = http.get(discovery_url, timeout=timeout)
                     tls_valid = True
                     tls_status = "valid"
                 except Exception as ssl_exc:
@@ -448,7 +448,7 @@ class SocrataServer(BaseModel):
                     if is_ssl and classify_ssl_error(ssl_exc) == "incomplete_chain":
                         bundle = resolve_aia_intermediate_ca(self.host, timeout=min(5.0, timeout))
                         if bundle is not None:
-                            resp = requests.get(discovery_url, timeout=timeout, verify=str(bundle))
+                            resp = http.get(discovery_url, timeout=timeout, verify=str(bundle))
                             tls_valid = True
                             tls_status = "repaired_aia"
                             tls_error = msg
@@ -551,7 +551,7 @@ class SocrataServer(BaseModel):
                 ds_url = f"{base_url}/api/catalog/v1?search_context={self.host}&only=datasets&limit=0"
                 t_ds = time.perf_counter()
                 try:
-                    ds_resp = requests.get(ds_url, timeout=timeout)
+                    ds_resp = http.get(ds_url, timeout=timeout)
                     ds_latency = round((time.perf_counter() - t_ds) * 1000.0, 2)
                     if ds_resp.status_code == 200:
                         ds_data = ds_resp.json()

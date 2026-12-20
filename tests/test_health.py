@@ -21,15 +21,27 @@ def _mock_response(status_code: int = 200, json_data: dict | None = None, text: 
     return resp
 
 
+def _mock_session(side_effect: list | Exception | None = None, return_value: MagicMock | None = None) -> MagicMock:
+    session = MagicMock()
+    if side_effect is not None:
+        session.get.side_effect = side_effect
+    if return_value is not None:
+        session.get.return_value = return_value
+    session.__enter__.return_value = session
+    session.__exit__.return_value = False
+    return session
+
+
 def test_socrata_check_health_pass_and_status() -> None:
     server = SocrataServer(host="data.example.org")
     all_resp = _mock_response(200, {"results": [], "resultSetSize": 250})
     ds_resp = _mock_response(200, {"results": [], "resultSetSize": 180})
+    session = _mock_session(side_effect=[all_resp, ds_resp])
 
-    with patch("dartfx.socrata.socrata.requests.get", side_effect=[all_resp, ds_resp]) as mock_get:
+    with patch("dartfx.socrata.socrata.create_uncached_session", return_value=session):
         report = server.check_health(level="status", timeout=5.0)
 
-    assert mock_get.call_count == 2
+    assert session.get.call_count == 2
     assert report.platform == "socrata"
     assert report.status == "pass"
     assert report.healthy is True
@@ -42,7 +54,10 @@ def test_socrata_check_health_pass_and_status() -> None:
 
 def test_socrata_check_health_timeout() -> None:
     server = SocrataServer(host="slow.example.org")
-    with patch("dartfx.socrata.socrata.requests.get", side_effect=requests.exceptions.ReadTimeout("timed out")):
+    with patch(
+        "dartfx.socrata.socrata.create_uncached_session",
+        return_value=_mock_session(side_effect=requests.exceptions.ReadTimeout("timed out")),
+    ):
         report = server.check_health(level="health", timeout=1.0)
 
     assert report.status == "fail"
@@ -53,7 +68,10 @@ def test_socrata_check_health_timeout() -> None:
 
 def test_socrata_check_health_auth_required() -> None:
     server = SocrataServer(host="private.example.org")
-    with patch("dartfx.socrata.socrata.requests.get", return_value=_mock_response(401, text="Unauthorized")):
+    with patch(
+        "dartfx.socrata.socrata.create_uncached_session",
+        return_value=_mock_session(return_value=_mock_response(401, text="Unauthorized")),
+    ):
         report = server.check_health(level="liveness")
 
     assert report.status == "warn"
@@ -64,7 +82,10 @@ def test_socrata_check_health_auth_required() -> None:
 
 def test_socrata_is_healthy() -> None:
     server = SocrataServer(host="data.example.org")
-    with patch("dartfx.socrata.socrata.requests.get", return_value=_mock_response(200, {"resultSetSize": 1})):
+    with patch(
+        "dartfx.socrata.socrata.create_uncached_session",
+        return_value=_mock_session(return_value=_mock_response(200, {"resultSetSize": 1})),
+    ):
         assert server.is_healthy() is True
 
 
@@ -76,8 +97,10 @@ def test_socrata_check_health_aia_repair(tmp_path) -> None:
 
     with (
         patch(
-            "dartfx.socrata.socrata.requests.get",
-            side_effect=[requests.exceptions.SSLError("unable to get local issuer certificate"), ok_resp],
+            "dartfx.socrata.socrata.create_uncached_session",
+            return_value=_mock_session(
+                side_effect=[requests.exceptions.SSLError("unable to get local issuer certificate"), ok_resp]
+            ),
         ),
         patch("dartfx.socrata.socrata.resolve_aia_intermediate_ca", return_value=fake_bundle),
     ):
@@ -96,7 +119,7 @@ def test_socrata_check_health_cloudflare_challenge() -> None:
     cf_resp = _mock_response(403, text="<html>Just a moment...</html>")
     cf_resp.headers = {"Server": "cloudflare", "cf-mitigated": "challenge"}
 
-    with patch("dartfx.socrata.socrata.requests.get", return_value=cf_resp):
+    with patch("dartfx.socrata.socrata.create_uncached_session", return_value=_mock_session(return_value=cf_resp)):
         report = server.check_health(level="health")
 
     assert report.availability == "restricted"
