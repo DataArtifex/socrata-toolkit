@@ -1,9 +1,10 @@
 import os
 from typing import Any
-from xml.dom import minidom
 
 import pytest
 from lxml import etree as ET
+
+from dartfx.utils import xml as safe_xml
 
 
 @pytest.fixture
@@ -18,8 +19,7 @@ def test_sfo_311_ddi_codebook(sfo_server, sfo_dataset_311, ddi_schema, tmp_path)
     assert xml_str
     # save to tmp_path (pretty printed)
     with open(tmp_path / "sfo_311.ddic.xml", "w") as f:
-        dom = minidom.parseString(xml_str)
-        f.write(dom.toprettyxml())
+        f.write(safe_xml.pretty_xml(safe_xml.fromstring(xml_str)))
     # validate codebook
     xml_doc = ET.fromstring(xml_str)
     ddi_schema.assertValid(xml_doc)

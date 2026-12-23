@@ -8,7 +8,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
-from xml.sax.saxutils import escape
 
 import mlcroissant as mlc
 import requests
@@ -33,6 +32,7 @@ from dartfx.utils.network import (
     diagnose_http_response,
     resolve_aia_intermediate_ca,
 )
+from dartfx.utils.xml import escape
 
 jinja_env = Environment(loader=FileSystemLoader(os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")))
 
